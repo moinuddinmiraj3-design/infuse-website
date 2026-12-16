@@ -41,30 +41,31 @@ export const productTabs = {
 
 // Four reasons to shop, around one shaped photo. Hover or tap a point to switch the photo.
 export const showcase = {
+  // Order: left column top to bottom, then right column. The photo cycles through them in this order.
   items: [
     {
+      icon: "shield",
+      title: "No Fakes, Ever",
+      text: "We never sell counterfeits or pass off copies as originals. What it says on the label is what you get.",
+      imageNote: "Close-up of a bottle and its packaging",
+    },
+    {
       icon: "bottle",
-      title: "For Him & For Her",
-      text: "Fresh, woody, sweet or soft. Scents picked for every mood and every day of the week.",
-      imageNote: "Photo for him & her",
+      title: "Decants of the Real Thing",
+      text: "Poured from original designer bottles, so you can live with a scent before buying the full size.",
+      imageNote: "Decant next to its original bottle",
     },
     {
       icon: "drop",
-      title: "Combo Packs",
-      text: "Pair your favourites in one pack, made for gifting or for keeping a scent for every occasion.",
-      imageNote: "Combo pack photo",
-    },
-    {
-      icon: "shield",
-      title: "Never Fake",
-      text: "No counterfeits and no copies passed off as originals. What you order is what you get.",
-      imageNote: "Authenticity photo",
+      title: "Premium Perfume Oils",
+      text: "Rich oils you dab on instead of spraying. A touch on the wrist and neck is all it takes.",
+      imageNote: "Perfume oil being dabbed on the wrist",
     },
     {
       icon: "chat",
-      title: "Help on WhatsApp",
-      text: "Not sure which one is yours? Message us and we'll help you pick the right scent.",
-      imageNote: "WhatsApp help photo",
+      title: "Find Yours on WhatsApp",
+      text: "Tell us what you like to wear and we'll match you with a scent that suits you. No guessing.",
+      imageNote: "Someone chatting with Infuse on their phone",
     },
   ],
 };

@@ -64,12 +64,27 @@ export const collections = {
   ],
 };
 
-export const featureBanner = {
-  eyebrow: "New In",
-  title: "[Hawas Fire,] the Warmer Side of Hawas",
-  text: "The same Hawas you know, turned up with warm spice. Made for evenings, weddings and cooler days.",
-  cta: { label: "Shop Now", href: "/products/hawas-fire" },
-  imageNote: "Feature banner image (wide)",
+// Brand promise: editorial section, adapted from Infuse's own brand announcement.
+export const brandPromise = {
+  eyebrow: "Our promise",
+  title: "No Fake Perfumes. Just the [Real Thing.]",
+  text: "Fragrance is more than a scent. It's how you show your personality, your confidence and your culture. So we keep it honest, with two ways to wear it.",
+  points: [
+    {
+      n: "01",
+      title: "Premium Perfume Oils",
+      text: "Carefully picked oils for anyone who loves a beautiful scent that lasts.",
+    },
+    {
+      n: "02",
+      title: "Decants of Original Perfumes",
+      text: "Real fragrance taken from original branded bottles, in smaller sizes, so you can enjoy the scents you love.",
+    },
+  ],
+  promise: "We never sell counterfeit perfumes or pass off fakes as originals.",
+  cta: { label: "Discover Your Fragrance", href: "/shop" },
+  signature: "Fragrance by the culture, for the culture.",
+  imageNote: "Brand photo (tall, editorial)",
 };
 
 export const favourites = {

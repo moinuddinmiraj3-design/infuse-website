@@ -1,7 +1,7 @@
 import Hero from "@/components/sections/home/Hero";
 import ProductTabs from "@/components/sections/home/ProductTabs";
 import CollectionPanels from "@/components/sections/home/CollectionPanels";
-import FeatureBanner from "@/components/sections/home/FeatureBanner";
+import BrandPromise from "@/components/sections/home/BrandPromise";
 import Favourites from "@/components/sections/home/Favourites";
 import ShopTheLook from "@/components/sections/home/ShopTheLook";
 import CollectionBand from "@/components/sections/home/CollectionBand";
@@ -15,7 +15,7 @@ export default function HomePage() {
       <Hero />
       <ProductTabs />
       <CollectionPanels />
-      <FeatureBanner />
+      <BrandPromise />
       <Favourites />
       <ShopTheLook />
       <CollectionBand />

@@ -44,15 +44,15 @@ export default function ShopTheLook() {
           ))}
         </div>
 
-        {/* On desktop this column is pinned to the photo's height: title at the top edge,
-            text at the bottom edge, and the product card scales to fit between them. */}
-        <div className="relative">
-          <div className="flex flex-col items-center text-center lg:absolute lg:inset-0 lg:justify-between">
+        {/* Right column stretches to the photo's height. Title, card and text are spaced evenly
+            inside it, with a fixed-size card so nothing grows past the photo. */}
+        <div>
+          <div className="flex h-full flex-col items-center text-center lg:justify-between lg:py-10">
             <Heading
               text={shopTheLook.title}
-              className="text-[2rem] sm:text-[40px] lg:-mt-1.5 lg:text-[44px]"
+              className="mx-auto max-w-[520px] text-[2rem] sm:text-[40px] lg:text-[40px] xl:text-[44px]"
             />
-            <div className="mt-10 flex w-full items-center justify-center gap-4 lg:my-8 lg:min-h-0 lg:flex-1">
+            <div className="mt-10 flex w-full max-w-[560px] items-center justify-between gap-4 lg:my-8">
               <ArrowButton
                 dir="prev"
                 onClick={() => show(i - 1)}
@@ -60,7 +60,7 @@ export default function ShopTheLook() {
               />
               <div
                 ref={track}
-                className="no-scrollbar flex w-full min-w-0 max-w-[360px] snap-x snap-mandatory overflow-x-hidden lg:aspect-[5/7] lg:h-full lg:w-auto lg:max-w-full"
+                className="no-scrollbar flex w-full min-w-0 max-w-[300px] snap-x snap-mandatory overflow-x-hidden lg:w-[clamp(200px,20vw,320px)] lg:max-w-none"
               >
                 {items.map((p) => (
                   <div key={p.slug} className="w-full shrink-0 snap-start px-2">

@@ -44,15 +44,15 @@ export default function ShopTheLook() {
           ))}
         </div>
 
-        {/* Right column stretches to the photo's height. Title, card and text are spaced evenly
-            inside it, with a fixed-size card so nothing grows past the photo. */}
+        {/* Right column: title, card and text grouped tightly and centred on the photo,
+            with a fixed-size card so nothing grows past the photo. */}
         <div>
-          <div className="flex h-full flex-col items-center text-center lg:justify-between lg:py-10">
+          <div className="flex h-full flex-col items-center justify-center text-center">
             <Heading
               text={shopTheLook.title}
               className="mx-auto max-w-[520px] text-[2rem] sm:text-[40px] lg:text-[40px] xl:text-[44px]"
             />
-            <div className="mt-10 flex w-full max-w-[560px] items-center justify-between gap-4 lg:my-8">
+            <div className="mt-10 flex w-full max-w-[560px] items-center justify-between gap-4 lg:mt-8">
               <ArrowButton
                 dir="prev"
                 onClick={() => show(i - 1)}
@@ -74,7 +74,7 @@ export default function ShopTheLook() {
                 className="shrink-0"
               />
             </div>
-            <p className="mt-8 max-w-sm text-sm leading-relaxed text-black/80 lg:mt-0">
+            <p className="mt-8 max-w-sm text-sm leading-relaxed text-black/80 lg:mt-6">
               {shopTheLook.text}
             </p>
           </div>

@@ -1,4 +1,5 @@
 // Small line above a heading, with an optional icon slot.
+// Use this for every eyebrow on the site so they all match: 13px, medium weight, sentence case.
 export default function Eyebrow({
   children,
   icon,

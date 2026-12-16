@@ -1,5 +1,7 @@
 import { brandPromise } from "@/content/home";
 import Button from "@/components/ui/Button";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Icon from "@/components/ui/Icon";
 import Heading from "@/components/ui/Heading";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
@@ -10,7 +12,7 @@ export default function BrandPromise() {
     <section className="py-16 lg:py-28">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0">
         <div className="order-2 flex flex-col justify-center px-4 lg:order-1 lg:py-10 lg:pl-8 lg:pr-16">
-          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-primary">{brandPromise.eyebrow}</p>
+          <Eyebrow icon={<Icon name="bottle" size={16} className="text-primary" />}>{brandPromise.eyebrow}</Eyebrow>
           <Heading text={brandPromise.title} className="mt-4 text-[2.1rem] sm:text-[44px] lg:text-[48px]" />
           <p className="mt-6 max-w-md text-[15px] leading-relaxed text-black/80">{brandPromise.text}</p>
 

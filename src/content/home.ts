@@ -118,6 +118,20 @@ export const brandPromise = {
   imageNote: "Brand photo (tall, editorial)",
 };
 
+// Comparison table under Our Promise. Each value is either a yes/no tick or a short phrase.
+export const compare = {
+  eyebrow: "Why Infuse",
+  title: "Know What You're [Paying For]",
+  sticker: "The real deal",
+  columns: ["Infuse", "Replica sellers", "Full bottles"],
+  rows: [
+    { label: "Real, not a copy", values: [true, false, true] },
+    { label: "Real scent in a small size", values: [true, false, false] },
+    { label: "What you get", values: ["As labelled", "Guesswork", "As labelled"] },
+    { label: "Your money goes on", values: ["What you'll wear", "A copy", "The full bottle"] },
+  ],
+  cta: { label: "Shop Now", href: "/shop" },
+};
 export const favourites = {
   eyebrow: "From our customers",
   title: "[Favourites] From the First Dab",

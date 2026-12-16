@@ -35,7 +35,7 @@ export default function CartDrawer() {
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="text-xl font-medium text-primary">Your cart ({count})</h2>
-          <button onClick={close} aria-label="Close cart" className="rounded-full p-2 text-primary hover:bg-sand">
+          <button onClick={close} aria-label="Close cart" className="p-2 text-black hover:text-primary">
             <Icon name="close" />
           </button>
         </div>
@@ -53,7 +53,7 @@ export default function CartDrawer() {
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
               {items.map(({ product, qty }) => (
                 <li key={product.slug} className="flex gap-4 py-4">
-                  <ImagePlaceholder className="h-24 w-20 shrink-0 rounded-lg" />
+                  <ImagePlaceholder className="h-24 w-20 shrink-0" />
                   <div className="flex flex-1 flex-col">
                     <p className="font-heading text-lg leading-tight text-primary">{product.name}</p>
                     <p className="text-sm text-muted">{formatPrice(product.price)}</p>
@@ -89,7 +89,7 @@ export default function CartDrawer() {
                 <span className="font-semibold">{formatPrice(subtotal || null)}</span>
               </div>
               <p className="mb-4 text-xs text-muted">Delivery is calculated at checkout.</p>
-              <Link href="/checkout" onClick={close} className={buttonClass("primary", "lg", "w-full")}>
+              <Link href="/checkout" onClick={close} className={buttonClass("primary", "w-full")}>
                 Checkout
               </Link>
             </div>

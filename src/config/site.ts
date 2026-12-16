@@ -11,11 +11,10 @@ export const site = {
     tiktok: "#",
   },
   nav: [
-    { label: "Shop All", href: "/shop" },
+    { label: "Shop", href: "/shop" },
     { label: "For Him", href: "/shop/men" },
     { label: "For Her", href: "/shop/women" },
     { label: "Combos", href: "/shop/combos" },
-    { label: "Find Your Scent", href: "/#find-your-scent" },
   ],
 } as const;
 

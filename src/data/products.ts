@@ -73,6 +73,9 @@ export const products: Product[] = [
 ];
 
 export const bestSellers = products.filter((x) => x.badge === "Best Seller");
+export const newIn = products.filter((x) => x.badge === "New");
+export const bySlugs = (slugs: string[]) =>
+  slugs.map((s) => products.find((p) => p.slug === s)).filter((p): p is Product => Boolean(p));
 export const forHim = products.filter((x) => x.for === "men");
 export const forHer = products.filter((x) => x.for === "women");
 

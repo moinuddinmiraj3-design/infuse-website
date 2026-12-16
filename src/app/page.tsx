@@ -1,26 +1,24 @@
 import Hero from "@/components/sections/home/Hero";
-import ProductCollection from "@/components/sections/home/ProductCollection";
-import ShopByCategory from "@/components/sections/home/ShopByCategory";
-import ScentProfile from "@/components/sections/home/ScentProfile";
-import FindYourScent from "@/components/sections/home/FindYourScent";
-import ComboBanner from "@/components/sections/home/ComboBanner";
-import Reviews from "@/components/sections/home/Reviews";
-import WhyInfuse from "@/components/sections/home/WhyInfuse";
+import ProductTabs from "@/components/sections/home/ProductTabs";
+import CollectionPanels from "@/components/sections/home/CollectionPanels";
+import FeatureBanner from "@/components/sections/home/FeatureBanner";
+import Favourites from "@/components/sections/home/Favourites";
+import ShopTheLook from "@/components/sections/home/ShopTheLook";
+import CollectionBand from "@/components/sections/home/CollectionBand";
 import Reels from "@/components/sections/home/Reels";
 
-// Home page. Sections are listed in the order they appear.
+// Home page, following the Teddy theme's section order.
 // To move a section, move its line. To hide one, delete or comment out its line.
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <ProductCollection />
-      <ShopByCategory />
-      <ScentProfile />
-      <FindYourScent />
-      <ComboBanner />
-      <Reviews />
-      <WhyInfuse />
+      <ProductTabs />
+      <CollectionPanels />
+      <FeatureBanner />
+      <Favourites />
+      <ShopTheLook />
+      <CollectionBand />
       <Reels />
     </>
   );

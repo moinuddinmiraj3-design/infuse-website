@@ -1,38 +1,68 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { hero } from "@/content/home";
 import Button from "@/components/ui/Button";
-import Container from "@/components/ui/Container";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import Icon from "@/components/ui/Icon";
 
+// Full-width slideshow: big highlighted headline centred near the bottom, one button,
+// arrows and a 1 / 3 counter. Auto-advances unless the visitor interacts.
 export default function Hero() {
+  const slides = hero.slides;
+  const [i, setI] = useState(0);
+  const paused = useRef(false);
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      if (!paused.current) setI((n) => (n + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(t);
+  }, [slides.length]);
+
+  const go = (d: number) => {
+    paused.current = true;
+    setI((n) => (n + d + slides.length) % slides.length);
+  };
+
   return (
-    <section className="pt-2 sm:pt-4">
-      <Container>
-        <div className="relative flex min-h-[640px] flex-col justify-end overflow-hidden rounded-3xl sm:aspect-[16/10] sm:min-h-0 lg:aspect-[16/8] lg:justify-center">
-          <ImagePlaceholder
-            label={hero.imageNote}
-            tone="dark"
-            labelPosition="top"
-            className="absolute inset-0 h-full w-full"
-          />
-          {/* Gradient keeps text readable on any photo */}
-          <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/30 to-transparent lg:bg-gradient-to-r lg:from-primary-dark/85 lg:via-primary-dark/40" />
-          <div className="relative p-6 sm:p-10 lg:max-w-2xl lg:p-16">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-secondary/75">{hero.eyebrow}</p>
-            <h1 className="text-[2.6rem] leading-[0.98] font-medium tracking-[-0.04em] text-secondary sm:text-6xl lg:text-7xl">
-              {hero.title}
-            </h1>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-secondary/85 sm:text-lg">{hero.subtitle}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href={hero.primaryCta.href} variant="secondary" size="lg">
-                {hero.primaryCta.label}
-              </Button>
-              <Button href={hero.secondaryCta.href} variant="outline-light" size="lg">
-                {hero.secondaryCta.label}
+    <section className="px-4 lg:px-8" aria-roledescription="carousel" aria-label="Featured">
+      <div className="relative h-[78svh] min-h-[520px] overflow-hidden lg:h-[calc(100svh-110px)] lg:min-h-[640px]">
+        {slides.map((s, n) => (
+          <div
+            key={n}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${n + 1} / ${slides.length}`}
+            aria-hidden={n !== i}
+            className={`absolute inset-0 transition-opacity duration-700 ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          >
+            <ImagePlaceholder label={s.imageNote} tone="dark" labelPosition="top" className="absolute inset-0 h-full w-full" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-16 flex flex-col items-center px-4 text-center sm:bottom-20">
+              <p className="mb-4 text-[13px] font-medium text-secondary">{s.eyebrow}</p>
+              <h2 className="display max-w-[14ch] text-[3.2rem] leading-[1.18] sm:text-7xl lg:max-w-[12ch] lg:text-[100px]">
+                <span className="mark bg-secondary text-primary">{s.title}</span>
+              </h2>
+              <Button href={s.cta.href} variant="cream" className="mt-8">
+                {s.cta.label}
               </Button>
             </div>
           </div>
+        ))}
+
+        <div className="absolute bottom-5 right-5 flex items-center gap-3 text-secondary">
+          <button onClick={() => go(-1)} aria-label="Previous slide" className="p-1 hover:opacity-70">
+            <Icon name="arrowLeft" size={18} />
+          </button>
+          <span className="text-[13px] font-medium tabular-nums">
+            {i + 1} / {slides.length}
+          </span>
+          <button onClick={() => go(1)} aria-label="Next slide" className="p-1 hover:opacity-70">
+            <Icon name="arrow" size={18} />
+          </button>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

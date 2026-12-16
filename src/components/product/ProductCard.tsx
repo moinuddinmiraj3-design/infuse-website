@@ -6,75 +6,70 @@ import { useCart } from "@/components/cart/CartProvider";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import Icon from "@/components/ui/Icon";
 
-const moodLabel: Record<Product["mood"], string> = {
-  fresh: "Fresh",
-  sweet: "Sweet",
-  woody: "Woody",
-  bold: "Bold",
+const badgeStyle: Record<NonNullable<Product["badge"]>, string> = {
+  "Best Seller": "bg-primary text-secondary",
+  New: "bg-secondary text-primary",
+  Limited: "bg-black text-white",
 };
 
-export default function ProductCard({ product }: { product: Product }) {
+// Teddy-style card: square-cornered image on a sand background, small square badges,
+// centred name and price. "boxed" adds a cream frame for use on top of photos.
+export default function ProductCard({ product, boxed = false }: { product: Product; boxed?: boolean }) {
   const { add } = useCart();
   const href = `/products/${product.slug}`;
 
   return (
-    <article className="group flex flex-col">
-      <div className="relative overflow-hidden rounded-2xl">
+    <article className={`group flex flex-col ${boxed ? "bg-cream-light p-2.5" : ""}`}>
+      <div className="relative overflow-hidden">
         <Link href={href} aria-label={product.name}>
           <ImagePlaceholder
             label="Product image"
-            className="aspect-[4/5] w-full transition-transform duration-500 group-hover:scale-[1.03]"
+            className="aspect-[5/6] w-full transition-transform duration-700 group-hover:scale-[1.04]"
           />
         </Link>
-        {product.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-secondary">
-            {product.badge}
-          </span>
-        )}
-        {!product.inStock && (
-          <span className="absolute right-3 top-3 rounded-full bg-black/80 px-3 py-1 text-[11px] font-semibold text-white">
-            Out of stock
-          </span>
-        )}
-        {/* Desktop: quick add slides up on hover */}
+        <div className="absolute left-2.5 top-2.5 flex gap-1">
+          {product.badge && (
+            <span className={`px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide ${badgeStyle[product.badge]}`}>
+              {product.badge}
+            </span>
+          )}
+          {!product.inStock && (
+            <span className="bg-black px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide text-white">
+              Sold out
+            </span>
+          )}
+        </div>
+        {/* Desktop: quick add button slides up on hover */}
         <button
           onClick={() => add(product)}
           disabled={!product.inStock}
-          className="absolute inset-x-3 bottom-3 hidden h-11 translate-y-3 items-center justify-center gap-2 rounded-full bg-cream-light/95 text-sm font-semibold text-primary opacity-0 shadow-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-primary hover:text-secondary disabled:cursor-not-allowed disabled:opacity-60 lg:flex"
+          className="absolute inset-x-2.5 bottom-2.5 hidden h-11 translate-y-2 items-center justify-center rounded-full bg-cream-light font-heading text-[15px] font-medium tracking-[-0.03em] text-black opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-primary hover:text-secondary disabled:hidden lg:flex"
         >
-          <Icon name="plus" size={16} /> {product.inStock ? "Quick add" : "Sold out"}
+          Quick Add
+        </button>
+        {/* Mobile: round icon button, always visible */}
+        <button
+          onClick={() => add(product)}
+          disabled={!product.inStock}
+          aria-label={`Add ${product.name} to cart`}
+          className="absolute bottom-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-cream-light text-black shadow-sm disabled:hidden lg:hidden"
+        >
+          <Icon name="plus" size={16} />
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col pt-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-primary-soft">
-          {moodLabel[product.mood]} · {product.for === "men" ? "For him" : "For her"}
-        </p>
-        <h3 className="mt-1 text-lg leading-tight font-medium text-primary sm:text-xl">
-          <Link href={href} className="hover:underline">
+      <div className="px-1 pb-1 pt-3 text-center">
+        <h3 className="font-sans text-sm font-medium text-black">
+          <Link href={href} className="hover:text-primary">
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1 line-clamp-2 text-sm text-muted">{product.tagline}</p>
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <p className="text-base font-bold text-black">
-            {formatPrice(product.price)}
-            {product.compareAtPrice ? (
-              <span className="ml-2 text-sm font-normal text-muted line-through">
-                {formatPrice(product.compareAtPrice)}
-              </span>
-            ) : null}
-          </p>
-          {/* Mobile: always-visible add button */}
-          <button
-            onClick={() => add(product)}
-            disabled={!product.inStock}
-            aria-label={`Add ${product.name} to cart`}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-secondary disabled:opacity-40 lg:hidden"
-          >
-            <Icon name="plus" size={18} />
-          </button>
-        </div>
+        <p className="mt-1 text-sm text-black">
+          {formatPrice(product.price)}
+          {product.compareAtPrice ? (
+            <span className="ml-1.5 text-muted line-through">{formatPrice(product.compareAtPrice)}</span>
+          ) : null}
+        </p>
       </div>
     </article>
   );

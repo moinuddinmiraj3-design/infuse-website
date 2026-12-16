@@ -17,13 +17,13 @@ export const hero = {
     },
     {
       eyebrow: "Premium perfume oils",
-      title: "One Dab and They'll Ask What You're Wearing",
+      title: "One Dab. All Eyes on You.",
       cta: { label: "Shop Perfume Oils", href: "/shop?type=oils" },
       imageNote: "Hero slide 2 image",
     },
     {
       eyebrow: "Decants of original perfumes",
-      title: "Wear the Icons Without Buying the Full Bottle",
+      title: "The Icons, Without the Full Bottle",
       cta: { label: "Shop Decants", href: "/shop?type=decants" },
       imageNote: "Hero slide 3 image",
     },

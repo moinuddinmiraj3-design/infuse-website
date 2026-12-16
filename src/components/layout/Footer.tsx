@@ -1,20 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { site } from "@/config/site";
+import { site, whatsappLink } from "@/config/site";
 import { footer } from "@/content/home";
-import Heading from "@/components/ui/Heading";
+import { buttonClass } from "@/components/ui/Button";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import Icon from "@/components/ui/Icon";
 import Logo from "./Logo";
 
+const socials = [
+  { name: "facebook", label: "Facebook", href: site.social.facebook },
+  { name: "instagram", label: "Instagram", href: site.social.instagram },
+  { name: "tiktok", label: "TikTok", href: site.social.tiktok },
+  { name: "whatsapp", label: "WhatsApp", href: whatsappLink() },
+];
+
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-cream-light text-black">
-      {/* Brand tagline + links */}
+      {/* Brand block + links */}
       <div className="grid gap-12 px-4 py-14 lg:grid-cols-[1fr_auto] lg:px-8 lg:py-20">
-        <div className="max-w-xl">
-          <Heading text={footer.tagline} as="h2" className="text-3xl sm:text-[40px]" />
+        <div className="max-w-md">
+          <Logo className="w-[150px] text-primary" />
+          <p className="mt-5 text-lg leading-snug">{footer.tagline}</p>
+
+          <ul className="mt-8 space-y-3">
+            {footer.points.map((pt) => (
+              <li key={pt.text} className="flex items-center gap-3 text-[15px] font-medium">
+                <Icon name={pt.icon} size={20} className="shrink-0 text-primary" />
+                {pt.text}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
+            {socials.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                aria-label={s.label}
+                {...(s.name === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-black transition-colors hover:border-primary hover:text-primary"
+              >
+                <Icon name={s.name} size={20} />
+              </a>
+            ))}
+            <Link href={footer.cta.href} className={buttonClass("primary")}>
+              {footer.cta.label}
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-x-16 gap-y-10 sm:grid-cols-3">
@@ -58,13 +92,6 @@ export default function Footer() {
         <p>
           © {site.copyrightYear} {site.name}.
         </p>
-        <div className="flex gap-1">
-          {(["facebook", "instagram", "tiktok"] as const).map((s) => (
-            <a key={s} href={site.social[s]} aria-label={s} className="p-2 hover:text-primary">
-              <Icon name={s} size={18} />
-            </a>
-          ))}
-        </div>
       </div>
     </footer>
   );

@@ -126,8 +126,16 @@ export const reels = {
 };
 
 export const footer = {
-  // Brand tagline in place of a newsletter (Infuse doesn't run an email list).
-  tagline: "Fragrance by the Culture, [For the Culture.]",
+  // Left side of the footer: tagline, what Infuse offers, socials and a shop button.
+  // No newsletter (Infuse doesn't run an email list). Payment/delivery badges go here once confirmed.
+  tagline: "Fragrance by the culture, for the culture.",
+  points: [
+    { icon: "bottle", text: "Premium perfume oils" },
+    { icon: "drop", text: "Decants of original perfumes" },
+    { icon: "shield", text: "No counterfeits, ever" },
+    { icon: "chat", text: "Order easily on WhatsApp" },
+  ],
+  cta: { label: "Shop Now", href: "/shop" },
   columns: [
     {
       title: "Shop",

@@ -41,7 +41,7 @@ export default function Hero() {
             <ImagePlaceholder label={s.imageNote} tone="dark" labelPosition="top" className="absolute inset-0 h-full w-full" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-16 flex flex-col items-center px-4 text-center sm:bottom-20">
-              <Eyebrow light className="mb-4">{s.eyebrow}</Eyebrow>
+              <Eyebrow light className="mb-3">{s.eyebrow}</Eyebrow>
               <h2 className="display max-w-[14ch] text-[2.6rem] leading-[1.04] sm:text-[60px] lg:max-w-[13ch] lg:text-[76px]">
                 <span className="text-secondary">{s.title}</span>
               </h2>

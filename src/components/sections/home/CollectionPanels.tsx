@@ -35,7 +35,7 @@ export default function CollectionPanels() {
                   className={`grid transition-[grid-template-rows,opacity] duration-500 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[1fr] opacity-100 lg:grid-rows-[0fr] lg:opacity-0"}`}
                 >
                   <div className="overflow-hidden">
-                    <p className="mx-auto mt-5 max-w-sm text-sm text-secondary">{c.text}</p>
+                    <p className="mx-auto mt-3 max-w-sm text-sm text-secondary">{c.text}</p>
                     <Button href={c.href} variant="cream" className="pointer-events-auto mt-6">
                       {c.cta}
                     </Button>

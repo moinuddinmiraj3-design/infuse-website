@@ -52,7 +52,7 @@ export default function ShopTheLook() {
               text={shopTheLook.title}
               className="mx-auto max-w-[520px] text-[2rem] sm:text-[40px] lg:text-[40px] xl:text-[44px]"
             />
-            <div className="mt-10 flex w-full max-w-[560px] items-center justify-between gap-4 lg:mt-8">
+            <div className="mt-10 flex w-full max-w-[560px] items-center justify-between gap-4 lg:mt-10">
               <ArrowButton
                 dir="prev"
                 onClick={() => show(i - 1)}
@@ -74,7 +74,7 @@ export default function ShopTheLook() {
                 className="shrink-0"
               />
             </div>
-            <p className="mt-8 max-w-sm text-sm leading-relaxed text-black/80 lg:mt-6">
+            <p className="mt-8 max-w-sm text-sm leading-relaxed text-black/80 lg:mt-5">
               {shopTheLook.text}
             </p>
           </div>

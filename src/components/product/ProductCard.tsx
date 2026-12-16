@@ -64,7 +64,7 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1 text-sm text-black">
+        <p className="mt-0.5 text-sm text-black">
           {formatPrice(product.price)}
           {product.compareAtPrice ? (
             <span className="ml-1.5 text-muted line-through">{formatPrice(product.compareAtPrice)}</span>

@@ -13,24 +13,24 @@ export default function BrandPromise() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0">
         <div className="order-2 flex flex-col justify-center px-4 lg:order-1 lg:py-10 lg:pl-8 lg:pr-16">
           <Eyebrow icon={<Icon name="bottle" size={16} className="text-primary" />}>{brandPromise.eyebrow}</Eyebrow>
-          <Heading text={brandPromise.title} className="mt-4 text-[2.1rem] sm:text-[44px] lg:text-[48px]" />
-          <p className="mt-6 max-w-md text-[15px] leading-relaxed text-black/80">{brandPromise.text}</p>
+          <Heading text={brandPromise.title} className="mt-3 text-[2.1rem] sm:text-[44px] lg:text-[48px]" />
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-black/80">{brandPromise.text}</p>
 
-          <ol className="mt-10 max-w-md border-t border-line">
+          <ol className="mt-12 max-w-md border-t border-line">
             {brandPromise.points.map((pt) => (
-              <li key={pt.n} className="flex gap-5 border-b border-line py-5">
+              <li key={pt.n} className="flex gap-5 border-b border-line py-6">
                 <span className="display w-7 shrink-0 pt-0.5 text-lg text-primary">{pt.n}</span>
                 <div>
                   <h3 className="display text-[22px] leading-tight">{pt.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-black/75">{pt.text}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-black/75">{pt.text}</p>
                 </div>
               </li>
             ))}
           </ol>
 
-          <p className="mt-6 max-w-md text-sm font-semibold leading-relaxed">{brandPromise.promise}</p>
+          <p className="mt-12 max-w-md text-sm font-semibold leading-relaxed">{brandPromise.promise}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button href={brandPromise.cta.href}>{brandPromise.cta.label}</Button>
             <p className="font-heading text-[15px] italic tracking-[-0.02em] text-primary">{brandPromise.signature}</p>
           </div>

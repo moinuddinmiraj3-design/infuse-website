@@ -27,10 +27,10 @@ export default function Reels() {
         >
           {reels.eyebrow}
         </Eyebrow>
-        <Heading text={reels.title} className="mt-4 text-[2rem] sm:text-[40px] lg:text-[44px]" />
+        <Heading text={reels.title} className="mt-3 text-[2rem] sm:text-[40px] lg:text-[44px]" />
       </div>
 
-      <Carousel className="mt-10" trackClassName="gap-3 px-4 scroll-px-4 lg:px-8 lg:scroll-px-8">
+      <Carousel className="mt-12" trackClassName="gap-3 px-4 scroll-px-4 lg:px-8 lg:scroll-px-8">
         {reels.items.map((r) => {
           const p = products.find((x) => x.slug === r.productSlug);
           if (!p) return null;

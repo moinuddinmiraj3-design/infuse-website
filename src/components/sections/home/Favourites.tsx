@@ -11,7 +11,7 @@ import { slideClass } from "./ProductTabs";
 // TODO: replace the eyebrow with your real review rating once you have one.
 export default function Favourites() {
   return (
-    <section className="pb-16 lg:pb-24">
+    <section className="pb-16 lg:pb-28">
       <div className="flex flex-col items-center px-4 text-center">
         <Eyebrow
           icon={
@@ -24,9 +24,9 @@ export default function Favourites() {
         >
           {favourites.eyebrow}
         </Eyebrow>
-        <Heading text={favourites.title} className="mt-4 text-[2rem] sm:text-[40px] lg:text-[44px]" />
+        <Heading text={favourites.title} className="mt-3 text-[2rem] sm:text-[40px] lg:text-[44px]" />
       </div>
-      <Carousel className="mt-10" trackClassName="gap-3 px-4 scroll-px-4 lg:px-8 lg:scroll-px-8">
+      <Carousel className="mt-12" trackClassName="gap-3 px-4 scroll-px-4 lg:px-8 lg:scroll-px-8">
         {products.slice(0, 10).map((p) => (
           <div key={p.slug} className={slideClass}>
             <ProductCard product={p} />

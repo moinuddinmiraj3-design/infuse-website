@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="max-w-xl">
           <Heading text={footer.newsletterTitle} as="h2" className="text-3xl sm:text-[40px]" />
           <form
-            className="mt-8 flex max-w-md gap-2"
+            className="mt-6 flex max-w-md gap-2"
             onSubmit={(e) => {
               e.preventDefault();
             }}
@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-16 gap-y-10 sm:grid-cols-3">
           {footer.columns.map((col) => (
             <div key={col.title}>
-              <h3 className="mb-4 font-sans text-sm font-semibold">{col.title}</h3>
+              <h3 className="mb-3 font-sans text-sm font-semibold">{col.title}</h3>
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>

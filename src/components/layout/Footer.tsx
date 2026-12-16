@@ -21,7 +21,10 @@ export default function Footer() {
       {/* Brand block + links */}
       <div className="grid gap-14 px-4 py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20 lg:px-8 lg:py-20">
         <div className="max-w-md">
-          <p className="display text-[28px] leading-[1.1] sm:text-[34px]">{footer.tagline}</p>
+          <p className="display text-[28px] leading-[1.1] sm:text-[34px]">
+            <span className="block">{footer.tagline[0]}</span>
+            <span className="block text-primary">{footer.tagline[1]}</span>
+          </p>
 
           <ul className="mt-8 space-y-3">
             {footer.points.map((pt) => (

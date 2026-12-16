@@ -1,3 +1,4 @@
+// Not on the home page for the first launch. To bring it back, import it in src/app/page.tsx and add <Compare /> after <BrandPromise />.
 import { compare } from "@/content/home";
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";

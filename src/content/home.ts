@@ -150,20 +150,20 @@ export const footer = {
       ],
     },
     {
+      title: "Company",
+      links: [
+        { label: "About Infuse", href: "/about" },
+        { label: "Privacy policy", href: "/privacy-policy" },
+        { label: "Terms of service", href: "/terms" },
+      ],
+    },
+    {
       title: "Help",
       links: [
         { label: "Shipping & delivery", href: "/delivery" },
         { label: "Returns & refunds", href: "/refund-policy" },
         { label: "FAQ", href: "/faq" },
         { label: "Contact us", href: "/contact" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { label: "About Infuse", href: "/about" },
-        { label: "Privacy policy", href: "/privacy-policy" },
-        { label: "Terms of service", href: "/terms" },
       ],
     },
   ],

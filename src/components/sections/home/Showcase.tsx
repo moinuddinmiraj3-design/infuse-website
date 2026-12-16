@@ -47,6 +47,7 @@ export default function Showcase() {
   return (
     <section className="mb-16 px-4 lg:mb-28 lg:px-8">
       <div className="rounded-2xl bg-primary px-6 py-14 lg:rounded-[20px] lg:px-12 lg:py-20">
+        <h2 className="display mb-12 text-center text-xl text-secondary lg:mb-16 lg:text-2xl">{showcase.title}</h2>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)_minmax(0,1fr)] lg:gap-10">
           {/* Photo first on phones, centre column on desktop */}
           <div className="relative mx-auto aspect-square w-full max-w-[340px] lg:order-2 lg:max-w-[460px]">

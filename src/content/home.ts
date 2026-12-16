@@ -41,31 +41,32 @@ export const productTabs = {
 
 // Four reasons to shop, around one shaped photo. Hover or tap a point to switch the photo.
 export const showcase = {
+  title: "What Makes Us Different?",
   // Order: left column top to bottom, then right column. The photo cycles through them in this order.
   items: [
     {
       icon: "shield",
-      title: "No Fakes, Ever",
-      text: "We never sell counterfeits or pass off copies as originals. What it says on the label is what you get.",
-      imageNote: "Close-up of a bottle and its packaging",
+      title: "Honest, Always",
+      text: "We'd rather lose a sale than sell you a fake. Every bottle we send is exactly what we say it is.",
+      imageNote: "Infuse bottle held up close",
     },
     {
-      icon: "bottle",
-      title: "Decants of the Real Thing",
-      text: "Poured from original designer bottles, so you can live with a scent before buying the full size.",
-      imageNote: "Decant next to its original bottle",
-    },
-    {
-      icon: "drop",
-      title: "Premium Perfume Oils",
-      text: "Rich oils you dab on instead of spraying. A touch on the wrist and neck is all it takes.",
-      imageNote: "Perfume oil being dabbed on the wrist",
+      icon: "spark",
+      title: "Made for the Culture",
+      text: "Scent is part of how we dress up here, from office days to weddings and dawats. We pick for those moments.",
+      imageNote: "Getting ready for an event",
     },
     {
       icon: "chat",
-      title: "Find Yours on WhatsApp",
-      text: "Tell us what you like to wear and we'll match you with a scent that suits you. No guessing.",
+      title: "Real People, Real Advice",
+      text: "You talk to us, not a bot. If a scent isn't right for you, we'll tell you, and point you to one that is.",
       imageNote: "Someone chatting with Infuse on their phone",
+    },
+    {
+      icon: "glow",
+      title: "Wear Your Confidence",
+      text: "Fragrance speaks before you do. Every Infuse scent is chosen to make you feel more like yourself.",
+      imageNote: "Confident portrait wearing an Infuse scent",
     },
   ],
 };

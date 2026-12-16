@@ -3,6 +3,8 @@ const paths: Record<string, React.ReactNode> = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  glow: <path d="M12 3c.8 4.6 2.4 6.2 7 9-4.6.8-6.2 2.4-7 9-.8-6.6-2.4-8.2-7-9 4.6-2.8 6.2-4.4 7-9z" strokeLinejoin="round" />,
+  spark: <path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M5.6 18.4l3.5-3.5M14.9 9.1l3.5-3.5" />,
   search: (
     <>
       <circle cx="11" cy="11" r="6.5" />

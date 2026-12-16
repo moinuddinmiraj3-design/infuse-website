@@ -20,7 +20,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: "Infuse Fragrance | Perfume Oils for Him and Her",
-  description: "Shop 12 perfume oils from Infuse Fragrance. Fresh, sweet, woody and bold scents for men and women.",
+  description: "Shop perfume oils from Infuse Fragrance. Fresh, sweet, woody and bold scents for men and women.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

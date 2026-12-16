@@ -33,7 +33,7 @@ export default function ProductTabs() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setTab(t.id as TabId)}
-                className={`border-b pb-1.5 pt-1 text-xs font-medium uppercase tracking-[0.02em] ${active ? "border-black text-black" : "border-transparent text-black/60 hover:text-black"}`}
+                className={`border-b pb-1.5 pt-1 text-sm font-medium uppercase tracking-[0.02em] ${active ? "border-black text-black" : "border-transparent text-black/60 hover:text-black"}`}
               >
                 {t.label}
               </button>

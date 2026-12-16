@@ -2,7 +2,7 @@
 // In headings, wrap a word in [square brackets] to put the highlight box behind it.
 
 export const announcement = {
-  messages: ["12 signature scents for him and her", "Not sure which one? Chat with us on WhatsApp"],
+  messages: ["Signature scents for him and her", "Not sure which one? Chat with us on WhatsApp"],
   link: { label: "Shop Now", href: "/shop" },
 };
 
@@ -30,7 +30,7 @@ export const hero = {
 };
 
 export const productTabs = {
-  eyebrow: "12 scents, one favourite waiting",
+  eyebrow: "Your next favourite is waiting",
   title: "Picked by You, [Loved] by Everyone",
   tabs: [
     { id: "best", label: "Best Sellers" },

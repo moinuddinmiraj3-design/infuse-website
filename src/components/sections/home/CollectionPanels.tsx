@@ -29,7 +29,7 @@ export default function CollectionPanels() {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center p-8 text-center lg:inset-y-0 lg:justify-center">
                 <h3 className="display text-5xl lg:text-6xl">
-                  <span className="mark bg-secondary text-primary">{c.title}</span>
+                  <span className="text-secondary">{c.title}</span>
                 </h3>
                 <div
                   className={`grid transition-[grid-template-rows,opacity] duration-500 ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[1fr] opacity-100 lg:grid-rows-[0fr] lg:opacity-0"}`}

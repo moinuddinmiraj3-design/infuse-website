@@ -41,8 +41,8 @@ export default function Hero() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-16 flex flex-col items-center px-4 text-center sm:bottom-20">
               <p className="mb-4 text-[13px] font-medium text-secondary">{s.eyebrow}</p>
-              <h2 className="display max-w-[14ch] text-[3.2rem] leading-[1.18] sm:text-7xl lg:max-w-[12ch] lg:text-[100px]">
-                <span className="mark bg-secondary text-primary">{s.title}</span>
+              <h2 className="display max-w-[14ch] text-[3.2rem] leading-[1.02] sm:text-7xl lg:max-w-[12ch] lg:text-[100px]">
+                <span className="text-secondary">{s.title}</span>
               </h2>
               <Button href={s.cta.href} variant="cream" className="mt-8">
                 {s.cta.label}

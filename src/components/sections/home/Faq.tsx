@@ -17,7 +17,7 @@ export default function Faq() {
         <div className="flex flex-col justify-center lg:px-10 lg:py-12 xl:px-20">
           <Heading text={faq.title} className="text-center text-[2.4rem] sm:text-[48px] lg:text-[56px]" />
 
-          <ul className="mt-10 lg:mt-12">
+          <ul className="mt-6 lg:mt-8">
             {faq.items.map((it, n) => {
               const on = open === n;
               return (
@@ -27,7 +27,7 @@ export default function Faq() {
                     onClick={() => setOpen(on ? null : n)}
                     aria-expanded={on}
                     aria-controls={`faq-${n}`}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left outline-none focus-visible:underline"
                   >
                     <span className="display text-lg leading-snug sm:text-[22px]">{it.q}</span>
                     <Icon name={on ? "minus" : "plus"} size={22} className="shrink-0" />

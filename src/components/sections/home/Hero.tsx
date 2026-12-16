@@ -42,8 +42,13 @@ export default function Hero() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-16 flex flex-col items-center px-4 text-center sm:bottom-20">
               <Eyebrow light className="mb-3">{s.eyebrow}</Eyebrow>
-              <h2 className="display text-balance max-w-[14ch] text-[2.6rem] leading-[1.04] sm:text-[60px] lg:max-w-[13ch] lg:text-[76px]">
-                <span className="text-secondary">{s.title}</span>
+              <h2 className="display text-balance max-w-[22ch] text-[clamp(1.6rem,7.8vw,1.9rem)] leading-[1.06] sm:text-[60px] sm:max-w-[22ch] lg:max-w-[24ch] lg:text-[76px]">
+                {/* "\n" in a title forces the line break; every hook is written to sit on two lines */}
+                {s.title.split("\n").map((line, k) => (
+                  <span key={k} className="block text-secondary">
+                    {line}
+                  </span>
+                ))}
               </h2>
               <Button href={s.cta.href} variant="cream" className="mt-8">
                 {s.cta.label}

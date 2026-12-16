@@ -11,19 +11,19 @@ export const hero = {
   slides: [
     {
       eyebrow: "Fragrance by the culture, for the culture",
-      title: "Real Fragrance. Never Fake.",
+      title: "Real Fragrance,\nand Everyone Can Tell",
       cta: { label: "Shop Now", href: "/shop" },
       imageNote: "Hero slide 1 image",
     },
     {
       eyebrow: "Premium perfume oils",
-      title: "One Dab. All Eyes on You.",
+      title: "One Dab and They'll Ask What You're Wearing",
       cta: { label: "Shop Perfume Oils", href: "/shop?type=oils" },
       imageNote: "Hero slide 2 image",
     },
     {
       eyebrow: "Decants of original perfumes",
-      title: "The Icons, Without the Full Bottle",
+      title: "Wear the Icons Without Buying the Full Bottle",
       cta: { label: "Shop Decants", href: "/shop?type=decants" },
       imageNote: "Hero slide 3 image",
     },

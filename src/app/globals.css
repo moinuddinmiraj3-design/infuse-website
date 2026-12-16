@@ -1,5 +1,56 @@
 @import "tailwindcss";
 
-/* Brand colours and fonts will be added here once provided. */
+/* Infuse Fragrance brand tokens, from the brand guideline in Figma. */
 @theme {
+  --color-primary: #5b0301;   /* Maroon */
+  --color-secondary: #f7f1d1; /* Cream */
+  --color-black: #111111;
+
+  /* Supporting shades derived from the brand colours */
+  --color-primary-dark: #3d0201;
+  --color-primary-soft: #7a1f1c;
+  --color-cream-light: #fcf9ec;
+  --color-sand: #ece3bf;
+  --color-line: #e3d9b5;
+  --color-muted: #5e5a52;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;     /* body text, labels, buttons */
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif; /* headings */
+}
+
+body {
+  color: var(--color-black);
+}
+
+/* All headings, titles and product names use Bricolage automatically.
+   For a title that isn't an h1-h6 tag (e.g. a product name), add the class "font-heading". */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream-light);
+}
+
+/* Hide scrollbars on horizontal sliders while keeping them scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
 }

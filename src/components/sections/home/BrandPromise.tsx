@@ -32,7 +32,6 @@ export default function BrandPromise() {
 
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button href={brandPromise.cta.href}>{brandPromise.cta.label}</Button>
-            <p className="font-heading text-[15px] italic tracking-[-0.02em] text-primary">{brandPromise.signature}</p>
           </div>
         </div>
 

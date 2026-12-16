@@ -11,30 +11,10 @@ import Logo from "./Logo";
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-cream-light text-black">
-      {/* Newsletter + links */}
+      {/* Brand tagline + links */}
       <div className="grid gap-12 px-4 py-14 lg:grid-cols-[1fr_auto] lg:px-8 lg:py-20">
         <div className="max-w-xl">
-          <Heading text={footer.newsletterTitle} as="h2" className="text-3xl sm:text-[40px]" />
-          <form
-            className="mt-6 flex max-w-md gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-            }}
-          >
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              required
-              placeholder={footer.newsletterPlaceholder}
-              className="h-12 min-w-0 flex-1 rounded-full bg-sand px-5 text-base text-black placeholder:text-black/50 focus:outline-2 focus:outline-primary"
-            />
-            <button className="h-12 shrink-0 rounded-full bg-primary px-6 font-heading font-medium tracking-[-0.03em] text-secondary hover:bg-primary-dark">
-              {footer.newsletterButton}
-            </button>
-          </form>
+          <Heading text={footer.tagline} as="h2" className="text-3xl sm:text-[40px]" />
         </div>
 
         <div className="grid grid-cols-2 gap-x-16 gap-y-10 sm:grid-cols-3">

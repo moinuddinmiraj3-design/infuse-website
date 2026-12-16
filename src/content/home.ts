@@ -83,7 +83,6 @@ export const brandPromise = {
   ],
   promise: "We never sell counterfeit perfumes or pass off fakes as originals.",
   cta: { label: "Discover Your Fragrance", href: "/shop" },
-  signature: "Fragrance by the culture, for the culture.",
   imageNote: "Brand photo (tall, editorial)",
 };
 
@@ -127,9 +126,8 @@ export const reels = {
 };
 
 export const footer = {
-  newsletterTitle: "Be the First to Know About [New Scents]",
-  newsletterPlaceholder: "Email",
-  newsletterButton: "Subscribe",
+  // Brand tagline in place of a newsletter (Infuse doesn't run an email list).
+  tagline: "Fragrance by the Culture, [For the Culture.]",
   columns: [
     {
       title: "Shop",

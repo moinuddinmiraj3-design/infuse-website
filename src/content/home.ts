@@ -218,3 +218,35 @@ export const footer = {
   followHandle: "Infuse Fragrance",
   followImageNote: "Facebook page photo",
 };
+
+// FAQ above the footer. Answers in [square brackets] are waiting on real details from Infuse.
+export const faq = {
+  title: "FAQs",
+  imageNote: "Close-up portrait wearing an Infuse scent",
+  items: [
+    {
+      q: "What's the difference between a perfume oil and a decant?",
+      a: "Our perfume oils are our own scents in oil form, made to be dabbed on. A decant is a smaller bottle of an original designer perfume, poured straight from the real bottle so you can wear it without buying the full size.",
+    },
+    {
+      q: "Are your decants really from original perfumes?",
+      a: "Yes. Every decant is poured from an original branded bottle. We never sell counterfeits or pass off copies as originals.",
+    },
+    {
+      q: "How do I wear a perfume oil?",
+      a: "Dab a little on your pulse points: the inside of your wrists, your neck and behind your ears. Let it sit instead of rubbing it in, so the scent stays as it should.",
+    },
+    {
+      q: "Not sure which scent to pick?",
+      a: "Message us on WhatsApp and tell us what you usually wear or what you like. We'll suggest a few scents that suit you.",
+    },
+    {
+      q: "How long does delivery take?",
+      a: "[Add delivery areas, charges and how long delivery takes inside and outside Dhaka.]",
+    },
+    {
+      q: "What payment methods do you accept?",
+      a: "[Add the payment methods you accept.]",
+    },
+  ],
+};

@@ -7,23 +7,24 @@ export const announcement = {
 };
 
 export const hero = {
+  // Slide 1 = the brand hook. Slides 2 and 3 = the two things Infuse sells.
   slides: [
     {
-      eyebrow: "Perfume oils by Infuse",
-      title: "Smell Good All Day Long",
-      cta: { label: "Shop Perfumes", href: "/shop" },
+      eyebrow: "Fragrance by the culture, for the culture",
+      title: "Real Fragrance. Never Fake.",
+      cta: { label: "Shop Now", href: "/shop" },
       imageNote: "Hero slide 1 image",
     },
     {
-      eyebrow: "For him",
-      title: "Bold Scents for Big Nights",
-      cta: { label: "Shop For Him", href: "/shop/men" },
+      eyebrow: "Premium perfume oils",
+      title: "One Dab and They'll Ask What You're Wearing",
+      cta: { label: "Shop Perfume Oils", href: "/shop?type=oils" },
       imageNote: "Hero slide 2 image",
     },
     {
-      eyebrow: "For her",
-      title: "Soft, Sweet and All Yours",
-      cta: { label: "Shop For Her", href: "/shop/women" },
+      eyebrow: "Decants of original perfumes",
+      title: "Wear the Icons Without Buying the Full Bottle",
+      cta: { label: "Shop Decants", href: "/shop?type=decants" },
       imageNote: "Hero slide 3 image",
     },
   ],

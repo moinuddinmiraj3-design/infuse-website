@@ -39,6 +39,36 @@ export const productTabs = {
   ],
 };
 
+// Four reasons to shop, around one shaped photo. Hover or tap a point to switch the photo.
+export const showcase = {
+  items: [
+    {
+      icon: "bottle",
+      title: "For Him & For Her",
+      text: "Fresh, woody, sweet or soft. Scents picked for every mood and every day of the week.",
+      imageNote: "Photo for him & her",
+    },
+    {
+      icon: "drop",
+      title: "Combo Packs",
+      text: "Pair your favourites in one pack, made for gifting or for keeping a scent for every occasion.",
+      imageNote: "Combo pack photo",
+    },
+    {
+      icon: "shield",
+      title: "Never Fake",
+      text: "No counterfeits and no copies passed off as originals. What you order is what you get.",
+      imageNote: "Authenticity photo",
+    },
+    {
+      icon: "chat",
+      title: "Help on WhatsApp",
+      text: "Not sure which one is yours? Message us and we'll help you pick the right scent.",
+      imageNote: "WhatsApp help photo",
+    },
+  ],
+};
+
 export const collections = {
   items: [
     {

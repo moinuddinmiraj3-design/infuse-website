@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/home/Hero";
 import ProductTabs from "@/components/sections/home/ProductTabs";
+import Showcase from "@/components/sections/home/Showcase";
 import CollectionPanels from "@/components/sections/home/CollectionPanels";
 import BrandPromise from "@/components/sections/home/BrandPromise";
 import Favourites from "@/components/sections/home/Favourites";
@@ -14,6 +15,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ProductTabs />
+      <Showcase />
       <CollectionPanels />
       <BrandPromise />
       <Favourites />

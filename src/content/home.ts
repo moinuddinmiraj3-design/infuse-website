@@ -136,36 +136,38 @@ export const footer = {
     { icon: "chat", text: "Order easily on WhatsApp" },
   ],
   cta: { label: "Shop Now", href: "/shop" },
+  // Links: only pages Infuse will actually have. Add more here as pages go live.
   columns: [
     {
       title: "Shop",
       links: [
-        { label: "All Perfumes", href: "/shop" },
-        { label: "For Him", href: "/shop/men" },
-        { label: "For Her", href: "/shop/women" },
+        { label: "Best sellers", href: "/shop?sort=best" },
+        { label: "New in", href: "/shop?sort=new" },
+        { label: "For him", href: "/shop/men" },
+        { label: "For her", href: "/shop/women" },
         { label: "Combos", href: "/shop/combos" },
-        { label: "Best Sellers", href: "/shop?sort=best" },
+        { label: "All perfumes", href: "/shop" },
       ],
     },
     {
       title: "Help",
       links: [
-        { label: "Contact Us", href: "/contact" },
-        { label: "Delivery Info", href: "/delivery" },
-        { label: "Track Order", href: "/track-order" },
+        { label: "Shipping & delivery", href: "/delivery" },
+        { label: "Returns & refunds", href: "/refund-policy" },
         { label: "FAQ", href: "/faq" },
+        { label: "Contact us", href: "/contact" },
       ],
     },
     {
-      title: "Information",
+      title: "Company",
       links: [
-        { label: "About Us", href: "/about" },
-        { label: "Privacy Policy", href: "/privacy-policy" },
-        { label: "Refund Policy", href: "/refund-policy" },
-        { label: "Terms of Service", href: "/terms" },
+        { label: "About Infuse", href: "/about" },
+        { label: "Privacy policy", href: "/privacy-policy" },
+        { label: "Terms of service", href: "/terms" },
       ],
     },
   ],
-  followTitle: "Follow Us on Instagram",
-  followHandle: "@infuse.fragrance",
+  followTitle: "Follow Us on Facebook",
+  followHandle: "Infuse Fragrance",
+  followImageNote: "Facebook page photo",
 };

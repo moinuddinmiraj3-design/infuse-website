@@ -19,10 +19,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-cream-light text-black">
       {/* Brand block + links */}
-      <div className="grid gap-12 px-4 py-14 lg:grid-cols-[1fr_auto] lg:px-8 lg:py-20">
+      <div className="grid gap-14 px-4 py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20 lg:px-8 lg:py-20">
         <div className="max-w-md">
-          <Logo className="w-[150px] text-primary" />
-          <p className="mt-5 text-lg leading-snug">{footer.tagline}</p>
+          <p className="display text-[28px] leading-[1.1] sm:text-[34px]">{footer.tagline}</p>
 
           <ul className="mt-8 space-y-3">
             {footer.points.map((pt) => (
@@ -51,14 +50,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-16 gap-y-10 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-3 lg:gap-x-20">
           {footer.columns.map((col) => (
             <div key={col.title}>
-              <h3 className="mb-3 font-sans text-sm font-semibold">{col.title}</h3>
-              <ul className="space-y-2.5">
+              <h3 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-black/50">{col.title}</h3>
+              <ul className="space-y-3.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="text-sm text-black/80 hover:text-primary">
+                    <Link href={l.href} className="text-base text-black hover:text-primary">
                       {l.label}
                     </Link>
                   </li>
@@ -69,22 +68,16 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant logo + Instagram strip */}
-      <div className="grid items-end gap-8 px-4 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8">
-        <Logo className="w-full text-primary" />
-        <div className="pb-2">
-          <div className="grid grid-cols-4 gap-2">
-            {[0, 1, 2, 3].map((i) => (
-              <ImagePlaceholder key={i} className="aspect-square w-full rounded-lg" />
-            ))}
-          </div>
-          <div className="mt-3 flex items-center justify-between">
+      {/* Logo + one Facebook image, Teddy-style */}
+      <div className="grid items-end gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-20 lg:px-8">
+        <Logo className="w-full max-w-[720px] text-primary" />
+        <a href={site.social.facebook} className="group block">
+          <ImagePlaceholder label={footer.followImageNote} className="aspect-[16/9] w-full rounded-xl" />
+          <div className="mt-3 flex items-center justify-between gap-4">
             <span className="display text-xl">{footer.followTitle}</span>
-            <a href={site.social.instagram} className="text-sm font-medium underline underline-offset-4">
-              {footer.followHandle}
-            </a>
+            <span className="text-sm font-medium underline underline-offset-4 group-hover:text-primary">{footer.followHandle}</span>
           </div>
-        </div>
+        </a>
       </div>
 
       {/* Bottom bar */}

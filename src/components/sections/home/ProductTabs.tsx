@@ -23,7 +23,7 @@ export default function ProductTabs() {
     <section className="py-16 lg:py-24">
       <div className="flex flex-col items-center px-4 text-center">
         <Eyebrow icon={<Icon name="bottle" size={16} className="text-primary" />}>{productTabs.eyebrow}</Eyebrow>
-        <Heading text={productTabs.title} className="mt-4 text-[2.4rem] sm:text-5xl lg:text-[54px]" />
+        <Heading text={productTabs.title} className="mt-4 text-[2rem] sm:text-[40px] lg:text-[44px]" />
         <div role="tablist" aria-label="Product groups" className="mt-6 flex gap-5">
           {productTabs.tabs.map((t) => {
             const active = tab === t.id;

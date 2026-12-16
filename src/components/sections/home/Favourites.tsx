@@ -24,7 +24,7 @@ export default function Favourites() {
         >
           {favourites.eyebrow}
         </Eyebrow>
-        <Heading text={favourites.title} className="mt-4 text-[2.4rem] sm:text-5xl lg:text-[54px]" />
+        <Heading text={favourites.title} className="mt-4 text-[2rem] sm:text-[40px] lg:text-[44px]" />
       </div>
       <Carousel className="mt-10" trackClassName="gap-3 px-4 scroll-px-4 lg:px-8 lg:scroll-px-8">
         {products.slice(0, 10).map((p) => (

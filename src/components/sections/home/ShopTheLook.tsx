@@ -25,7 +25,7 @@ export default function ShopTheLook() {
     <section className="pb-16 lg:pb-28">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 px-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 lg:px-8">
         <div className="relative">
-          <ImagePlaceholder label={shopTheLook.imageNote} className="aspect-[4/5] w-full lg:aspect-[5/6]" />
+          <ImagePlaceholder label={shopTheLook.imageNote} className="aspect-[4/5] w-full rounded-xl lg:aspect-[5/6] lg:rounded-2xl" />
           {shopTheLook.hotspots.map((h, n) => (
             <button
               key={n}
@@ -40,7 +40,7 @@ export default function ShopTheLook() {
         </div>
 
         <div className="flex flex-col items-center justify-center text-center">
-          <Heading text={shopTheLook.title} className="text-[2.4rem] sm:text-5xl lg:text-[54px]" />
+          <Heading text={shopTheLook.title} className="text-[2rem] sm:text-[40px] lg:text-[44px]" />
           <div className="mt-10 flex w-full max-w-md items-center gap-4">
             <ArrowButton dir="prev" onClick={() => show(i - 1)} className="shrink-0" />
             <div ref={track} className="no-scrollbar flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-hidden">

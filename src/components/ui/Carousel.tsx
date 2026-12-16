@@ -21,7 +21,7 @@ export function ArrowButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={dir === "prev" ? "Previous" : "Next"}
-      className={`flex h-11 w-11 items-center justify-center bg-primary text-secondary transition-opacity hover:bg-primary-dark disabled:opacity-0 ${className}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-secondary transition-opacity hover:bg-primary-dark disabled:opacity-0 ${className}`}
     >
       <Icon name={dir === "prev" ? "arrowLeft" : "arrow"} size={18} />
     </button>

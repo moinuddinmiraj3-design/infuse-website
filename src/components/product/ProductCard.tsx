@@ -19,8 +19,8 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
   const href = `/products/${product.slug}`;
 
   return (
-    <article className={`group flex flex-col ${boxed ? "bg-cream-light p-2.5" : ""}`}>
-      <div className="relative overflow-hidden">
+    <article className={`group flex flex-col ${boxed ? "rounded-xl bg-cream-light p-2.5" : ""}`}>
+      <div className={`relative overflow-hidden ${boxed ? "rounded-lg" : "rounded-xl"}`}>
         <Link href={href} aria-label={product.name}>
           <ImagePlaceholder
             label="Product image"
@@ -29,12 +29,12 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
         </Link>
         <div className="absolute left-2.5 top-2.5 flex gap-1">
           {product.badge && (
-            <span className={`px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide ${badgeStyle[product.badge]}`}>
+            <span className={`rounded px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide ${badgeStyle[product.badge]}`}>
               {product.badge}
             </span>
           )}
           {!product.inStock && (
-            <span className="bg-black px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide text-white">
+            <span className="rounded bg-black px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide text-white">
               Sold out
             </span>
           )}

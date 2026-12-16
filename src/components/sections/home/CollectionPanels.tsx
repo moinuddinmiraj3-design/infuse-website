@@ -13,7 +13,7 @@ export default function CollectionPanels() {
 
   return (
     <section className="px-4 lg:px-8">
-      <div className="flex flex-col gap-1 lg:h-[640px] lg:flex-row lg:gap-0">
+      <div className="flex flex-col gap-2 lg:h-[600px] lg:flex-row lg:gap-0 lg:overflow-hidden lg:rounded-2xl">
         {collections.items.map((c, i) => {
           const open = i === active;
           return (
@@ -21,14 +21,14 @@ export default function CollectionPanels() {
               key={c.title}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className={`relative h-[440px] overflow-hidden transition-[flex-grow] duration-700 ease-out lg:h-auto lg:border-l lg:border-white/20 lg:first:border-l-0 ${open ? "lg:flex-[2.2]" : "lg:flex-1"}`}
+              className={`relative h-[440px] overflow-hidden rounded-xl lg:rounded-none transition-[flex-grow] duration-700 ease-out lg:h-auto lg:border-l lg:border-white/20 lg:first:border-l-0 ${open ? "lg:flex-[2.2]" : "lg:flex-1"}`}
             >
               <Link href={c.href} aria-label={c.title} className="absolute inset-0">
                 <ImagePlaceholder label={c.imageNote} tone="dark" labelPosition="top" className="absolute inset-0 h-full w-full" />
               </Link>
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center p-8 text-center lg:inset-y-0 lg:justify-center">
-                <h3 className="display text-5xl lg:text-6xl">
+                <h3 className="display text-[40px] lg:text-[44px]">
                   <span className="text-secondary">{c.title}</span>
                 </h3>
                 <div

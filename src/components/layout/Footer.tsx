@@ -14,7 +14,7 @@ export default function Footer() {
       {/* Newsletter + links */}
       <div className="grid gap-12 px-4 py-14 lg:grid-cols-[1fr_auto] lg:px-8 lg:py-20">
         <div className="max-w-xl">
-          <Heading text={footer.newsletterTitle} as="h2" className="text-4xl sm:text-5xl" />
+          <Heading text={footer.newsletterTitle} as="h2" className="text-3xl sm:text-[40px]" />
           <form
             className="mt-8 flex max-w-md gap-2"
             onSubmit={(e) => {
@@ -56,16 +56,16 @@ export default function Footer() {
       </div>
 
       {/* Giant logo + Instagram strip */}
-      <div className="grid items-end gap-6 px-4 lg:grid-cols-[1.4fr_1fr] lg:px-8">
+      <div className="grid items-end gap-8 px-4 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:px-8">
         <Logo className="w-full text-primary" />
         <div className="pb-2">
-          <div className="grid grid-cols-4 gap-1.5">
+          <div className="grid grid-cols-4 gap-2">
             {[0, 1, 2, 3].map((i) => (
-              <ImagePlaceholder key={i} className="aspect-square w-full" />
+              <ImagePlaceholder key={i} className="aspect-square w-full rounded-lg" />
             ))}
           </div>
           <div className="mt-3 flex items-center justify-between">
-            <span className="display text-2xl">{footer.followTitle}</span>
+            <span className="display text-xl">{footer.followTitle}</span>
             <a href={site.social.instagram} className="text-sm font-medium underline underline-offset-4">
               {footer.followHandle}
             </a>

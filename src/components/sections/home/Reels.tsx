@@ -27,7 +27,7 @@ export default function Reels() {
         >
           {reels.eyebrow}
         </Eyebrow>
-        <Heading text={reels.title} className="mt-4 text-[2.4rem] sm:text-5xl lg:text-[54px]" />
+        <Heading text={reels.title} className="mt-4 text-[2rem] sm:text-[40px] lg:text-[44px]" />
       </div>
 
       <Carousel className="mt-10" trackClassName="gap-3 px-4 scroll-px-4 lg:px-8 lg:scroll-px-8">
@@ -36,7 +36,7 @@ export default function Reels() {
           if (!p) return null;
           return (
             <div key={r.id} className="w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3*0.75rem)/4)]">
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden rounded-t-xl">
                 <ImagePlaceholder label="Reel video (9:16)" tone="dark" className="aspect-[9/16] w-full" />
                 <div className="absolute inset-x-3 top-3 flex items-center justify-between text-[13px] font-medium text-secondary">
                   <span>{r.handle}</span>
@@ -46,8 +46,8 @@ export default function Reels() {
                 </div>
               </div>
               {/* Product attached to the reel */}
-              <div className="flex items-center gap-3 bg-sand/60 p-2.5">
-                <ImagePlaceholder className="h-14 w-12 shrink-0" />
+              <div className="flex items-center gap-3 rounded-b-xl bg-sand/60 p-2.5">
+                <ImagePlaceholder className="h-14 w-12 shrink-0 rounded-md" />
                 <Link href={`/products/${p.slug}`} className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{p.name}</p>
                   <p className="text-sm">{formatPrice(p.price)}</p>

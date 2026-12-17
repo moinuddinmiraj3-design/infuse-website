@@ -14,10 +14,10 @@ export default function CollectionBand() {
         <ImagePlaceholder label={collectionBand.imageNote} tone="dark" labelPosition="top" className="absolute inset-0 h-full w-full" />
         <div className="relative">
           <Heading text={collectionBand.title} tone="cream" className="px-4 text-center text-[2rem] text-secondary sm:text-[40px] lg:text-[44px]" />
-          {/* Three fixed cards, no slider. Phones show the first two side by side. */}
+          {/* The trio: three fixed cards, no slider. Phones show two side by side and the third centred below. */}
           <div className="mx-auto mt-10 grid max-w-[880px] grid-cols-2 gap-3 px-4 sm:grid-cols-3 sm:gap-5 lg:mt-12">
             {items.slice(0, 3).map((p, n) => (
-              <div key={p.slug} className={n === 2 ? "hidden sm:block" : ""}>
+              <div key={p.slug} className={n === 2 ? "col-span-2 mx-auto w-[calc(50%-6px)] sm:col-span-1 sm:w-auto" : ""}>
                 <ProductCard product={p} boxed />
               </div>
             ))}

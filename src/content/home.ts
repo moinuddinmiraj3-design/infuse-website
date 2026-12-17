@@ -152,9 +152,10 @@ export const shopTheLook = {
 };
 
 export const collectionBand = {
-  title: "Sweet Scents, [Big] Compliments",
-  productSlugs: ["kyle-marshmallow", "pink-chiffon", "blueberry-musk", "swy", "ultra-male"],
-  cta: { label: "Shop Collection", href: "/shop?mood=sweet" },
+  // Our most-loved combo: three scents sold together.
+  title: "Meet the [Super Trio]",
+  productSlugs: ["hawas-fire", "vampire-blood", "blueberry-musk"],
+  cta: { label: "Shop the Trio", href: "/shop/combos" },
   imageNote: "Full-width background image",
 };
 

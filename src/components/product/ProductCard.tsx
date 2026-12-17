@@ -1,3 +1,4 @@
+// Product images are 4:5 everywhere (card, shop page, product page). Export at 1600 x 2000 px.
 "use client";
 
 import Link from "next/link";
@@ -24,7 +25,7 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
         <Link href={href} aria-label={product.name}>
           <ImagePlaceholder
             label="Product image"
-            className="aspect-[5/6] w-full transition-transform duration-700 group-hover:scale-[1.04]"
+            className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-[1.04]"
           />
         </Link>
         <div className="absolute left-2.5 top-2.5 flex gap-1">

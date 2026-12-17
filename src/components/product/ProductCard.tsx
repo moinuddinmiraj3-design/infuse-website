@@ -23,10 +23,26 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
     <article className={`group flex flex-col ${boxed ? "rounded-xl bg-cream-light p-2.5" : ""}`}>
       <div className={`relative overflow-hidden ${boxed ? "rounded-lg" : "rounded-xl"}`}>
         <Link href={href} aria-label={product.name}>
-          <ImagePlaceholder
-            label="Product image"
-            className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-[1.04]"
-          />
+          {product.image ? (
+            // Pre-sized WebP files (600px and 1200px wide, about 15-60 KB each). The browser picks one by screen size.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`${product.image}-600.webp`}
+              srcSet={`${product.image}-600.webp 600w, ${product.image}-1200.webp 1200w`}
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              width={600}
+              height={750}
+              alt={product.name}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] w-full bg-sand object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+          ) : (
+            <ImagePlaceholder
+              label="Product image"
+              className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+          )}
         </Link>
         <div className="absolute left-2.5 top-2.5 flex gap-1">
           {product.badge && (

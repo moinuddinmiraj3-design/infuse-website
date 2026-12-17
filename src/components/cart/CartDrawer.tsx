@@ -53,7 +53,12 @@ export default function CartDrawer() {
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
               {items.map(({ product, qty }) => (
                 <li key={product.slug} className="flex gap-4 py-4">
-                  <ImagePlaceholder className="h-24 w-20 shrink-0 rounded-lg" />
+                  {product.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={`${product.image}-600.webp`} alt="" width={80} height={96} className="h-24 w-20 shrink-0 rounded-lg bg-sand object-cover" />
+                  ) : (
+                    <ImagePlaceholder className="h-24 w-20 shrink-0 rounded-lg" />
+                  )}
                   <div className="flex flex-1 flex-col">
                     <p className="font-heading text-lg leading-tight text-primary">{product.name}</p>
                     <p className="text-sm text-muted">{formatPrice(product.price)}</p>

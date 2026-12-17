@@ -15,7 +15,7 @@ export type Product = {
   bestFor: string[];
   strength: number; // 1-5
   longevity: number; // 1-5
-  image?: string; // e.g. "/products/vampire-blood.jpg"
+  image?: string; // base path without size, e.g. "/images/products/vampire-blood" (files: -600.webp and -1200.webp)
   badge?: "Best Seller" | "New" | "Limited";
   inStock: boolean;
   price: number | null; // BDT, null until set
@@ -40,6 +40,7 @@ const p = (
   bestFor: ["Day", "Night"],
   strength: 3,
   longevity: 3,
+  image: `/images/products/${slug}`,
   inStock: true,
   price: null,
   ...extra,

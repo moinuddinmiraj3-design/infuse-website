@@ -22,6 +22,9 @@ export default function BrandPromise() {
                 <span className="display w-7 shrink-0 pt-0.5 text-lg text-primary">{pt.n}</span>
                 <div>
                   <h3 className="display text-[22px] leading-tight">{pt.title}</h3>
+                  {"soon" in pt && pt.soon && (
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary">Coming soon</p>
+                  )}
                   <p className="mt-1 text-sm leading-relaxed text-black/75">{pt.text}</p>
                 </div>
               </li>

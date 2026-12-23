@@ -22,9 +22,10 @@ export const hero = {
       imageNote: "Hero slide 2 image",
     },
     {
-      eyebrow: "Decants of original perfumes",
+      // Decants launch later: no shop link yet, the slide teases them.
+      eyebrow: "Coming soon: decants of original perfumes",
       title: "Wear the Icons Without Buying the Full Bottle",
-      cta: { label: "Shop Decants", href: "/shop?type=decants" },
+      cta: { label: "Shop Perfume Oils", href: "/shop?type=oils" },
       imageNote: "Hero slide 3 image",
     },
   ],
@@ -111,6 +112,7 @@ export const brandPromise = {
     {
       n: "02",
       title: "Decants of Original Perfumes",
+      soon: true, // shows a "Coming soon" label under the title
       text: "Real fragrance taken from original branded bottles, in smaller sizes, so you can enjoy the scents you love.",
     },
   ],
@@ -180,7 +182,7 @@ export const footer = {
   tagline: ["Fragrance by the culture,", "for the culture."],
   points: [
     { icon: "bottle", text: "Premium perfume oils" },
-    { icon: "drop", text: "Decants of original perfumes" },
+    { icon: "drop", text: "Decants of original perfumes (coming soon)" },
     { icon: "shield", text: "No counterfeits, ever" },
     { icon: "chat", text: "Order easily on WhatsApp" },
   ],
@@ -228,11 +230,11 @@ export const faq = {
   items: [
     {
       q: "What's the difference between a perfume oil and a decant?",
-      a: "Our perfume oils are our own scents in oil form, made to be dabbed on. A decant is a smaller bottle of an original designer perfume, poured straight from the real bottle so you can wear it without buying the full size.",
+      a: "Our perfume oils are our own scents in oil form, made to be dabbed on. A decant is a smaller bottle of an original designer perfume, poured straight from the real bottle so you can wear it without buying the full size. Our decants are coming soon.",
     },
     {
       q: "Are your decants really from original perfumes?",
-      a: "Yes. Every decant is poured from an original branded bottle. We never sell counterfeits or pass off copies as originals.",
+      a: "Yes. Our decants are coming soon, and every one will be poured from an original branded bottle. We never sell counterfeits or pass off copies as originals.",
     },
     {
       q: "How do I wear a perfume oil?",

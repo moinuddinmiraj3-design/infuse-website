@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import Heading from "@/components/ui/Heading";
+import Picture from "@/components/ui/Picture";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
 // Editorial brand section: story and promise on the left, a tall photo that runs to the
@@ -38,13 +39,11 @@ export default function BrandPromise() {
           </div>
         </div>
 
-        <img
-          src="/images/brand-promise-800.webp"
-          srcSet="/images/brand-promise-800.webp 800w, /images/brand-promise-1254.webp 1254w"
+        <Picture
+          src="/images/brand-promise"
+          widths={[800, 1254]}
           sizes="(min-width: 1024px) 58vw, 100vw"
           alt={brandPromise.imageAlt}
-          loading="lazy"
-          decoding="async"
           className="order-1 mx-4 aspect-[4/5] w-[calc(100%-2rem)] bg-sand object-cover object-center rounded-xl lg:order-2 lg:mx-0 lg:aspect-auto lg:h-full lg:min-h-[760px] lg:w-full lg:rounded-none lg:rounded-l-2xl"
         />
       </div>

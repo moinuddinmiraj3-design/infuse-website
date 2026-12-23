@@ -5,6 +5,7 @@ import { shopTheLook } from "@/content/home";
 import { bySlugs } from "@/data/products";
 import Heading from "@/components/ui/Heading";
 import { ArrowButton } from "@/components/ui/Carousel";
+import Picture from "@/components/ui/Picture";
 import ProductCard from "@/components/product/ProductCard";
 
 // Photo with clickable dots on the left; heading, one product at a time and a short text on the right.
@@ -25,13 +26,11 @@ export default function ShopTheLook() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 px-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 lg:px-8">
         <div className="relative">
           {/* Same 5:6 frame on every screen so the dots stay on the bottles. */}
-          <img
-            src="/images/shop-the-look-700.webp"
-            srcSet="/images/shop-the-look-700.webp 700w, /images/shop-the-look-1145.webp 1145w"
+          <Picture
+            src="/images/shop-the-look"
+            widths={[760, 1145]}
             sizes="(min-width: 1024px) 52vw, 100vw"
             alt={shopTheLook.imageAlt}
-            loading="lazy"
-            decoding="async"
             className="aspect-[5/6] w-full rounded-xl bg-sand object-cover lg:rounded-2xl"
           />
           {shopTheLook.hotspots.map((h, n) => (

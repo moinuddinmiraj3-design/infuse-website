@@ -5,6 +5,7 @@ import Link from "next/link";
 import { formatPrice, type Product } from "@/data/products";
 import { useCart } from "@/components/cart/CartProvider";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import Picture from "@/components/ui/Picture";
 import Icon from "@/components/ui/Icon";
 
 const badgeStyle: Record<NonNullable<Product["badge"]>, string> = {
@@ -24,17 +25,12 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
       <div className={`relative overflow-hidden ${boxed ? "rounded-lg" : "rounded-xl"}`}>
         <Link href={href} aria-label={product.name}>
           {product.image ? (
-            // Pre-sized WebP files (600px and 1200px wide, about 15-60 KB each). The browser picks one by screen size.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={`${product.image}-600.webp`}
-              srcSet={`${product.image}-600.webp 600w, ${product.image}-1200.webp 1200w`}
+            // Pre-sized AVIF + WebP files (640px and 1000px wide). The browser picks the best one for the screen.
+            <Picture
+              src={product.image}
+              widths={[640, 1000]}
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-              width={600}
-              height={750}
               alt={product.name}
-              loading="lazy"
-              decoding="async"
               className="aspect-[4/5] w-full bg-sand object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           ) : (

@@ -20,7 +20,7 @@ export type Product = {
   performance?: { longevity: string; projection: string };
   strength: number; // 1-5
   longevity: number; // 1-5
-  image?: string; // base path without size, e.g. "/images/products/vampire-blood" (files: -600.webp and -1200.webp)
+  image?: string; // base path without size, e.g. "/images/products/vampire-blood" (files: -640 and -1000, .avif + .webp)
   badge?: "Best Seller" | "New" | "Limited";
   inStock: boolean;
   price: number | null; // BDT, null until set

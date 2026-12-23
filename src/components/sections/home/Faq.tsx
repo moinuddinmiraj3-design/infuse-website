@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { faq } from "@/content/home";
 import Heading from "@/components/ui/Heading";
+import Picture from "@/components/ui/Picture";
 import Icon from "@/components/ui/Icon";
 
 // FAQ above the footer: questions on the left, one tall photo on the right.
@@ -45,13 +46,11 @@ export default function Faq() {
           </ul>
         </div>
 
-        <img
-          src="/images/faq-800.webp"
-          srcSet={`/images/faq-800.webp 800w, /images/faq-1254.webp 1254w`}
+        <Picture
+          src="/images/faq"
+          widths={[800, 1254]}
           sizes="(min-width: 1024px) 50vw, 100vw"
           alt={faq.imageAlt}
-          loading="lazy"
-          decoding="async"
           className="aspect-[4/3] w-full rounded-xl bg-sand object-cover object-center lg:aspect-auto lg:h-full lg:min-h-[720px] lg:rounded-2xl"
         />
       </div>

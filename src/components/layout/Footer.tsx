@@ -5,6 +5,7 @@ import { site, whatsappLink } from "@/config/site";
 import { footer } from "@/content/home";
 import { buttonClass } from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
+import Picture from "@/components/ui/Picture";
 import Logo from "./Logo";
 
 const socials = [
@@ -74,16 +75,11 @@ export default function Footer() {
       <div className="grid items-end gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-20 lg:px-8">
         <Logo className="w-full max-w-[720px] text-primary" />
         <a href={site.social.facebook} className="group block">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/footer-facebook-480.webp"
-            srcSet="/images/footer-facebook-480.webp 480w, /images/footer-facebook-960.webp 960w"
+          <Picture
+            src="/images/footer-facebook"
+            widths={[640, 1214]}
             sizes="(min-width: 1024px) 420px, 100vw"
-            width={480}
-            height={270}
             alt="Infuse perfume bottle on a chessboard"
-            loading="lazy"
-            decoding="async"
             className="aspect-[16/9] w-full rounded-xl bg-sand object-cover object-center"
           />
           <div className="mt-3 flex items-center justify-between gap-4">

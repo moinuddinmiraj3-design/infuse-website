@@ -55,7 +55,7 @@ export default function CartDrawer() {
                 <li key={product.slug} className="flex gap-4 py-4">
                   {product.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`${product.image}-600.webp`} alt="" width={80} height={96} className="h-24 w-20 shrink-0 rounded-lg bg-sand object-cover" />
+                    <img src={`${product.image}-640.webp`} alt="" width={80} height={96} className="h-24 w-20 shrink-0 rounded-lg bg-sand object-cover" />
                   ) : (
                     <ImagePlaceholder className="h-24 w-20 shrink-0 rounded-lg" />
                   )}

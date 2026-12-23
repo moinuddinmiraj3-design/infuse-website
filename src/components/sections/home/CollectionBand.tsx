@@ -2,6 +2,7 @@ import { collectionBand } from "@/content/home";
 import { bySlugs } from "@/data/products";
 import Button from "@/components/ui/Button";
 import Heading from "@/components/ui/Heading";
+import Picture from "@/components/ui/Picture";
 import ProductCard from "@/components/product/ProductCard";
 
 // Full-width photo with a heading, three framed product cards and a button on top.
@@ -11,20 +12,14 @@ export default function CollectionBand() {
     <section className="px-4 lg:px-8">
       <div className="relative overflow-hidden rounded-xl py-14 lg:rounded-2xl lg:py-20">
         {/* Separate photos for desktop (wide) and phone (tall). */}
-        <picture>
-          <source
-            media="(min-width: 1024px)"
-            srcSet="/images/trio-desktop-1280.webp 1280w, /images/trio-desktop-1945.webp 1945w"
-            sizes="100vw"
-          />
-          <img
-            src="/images/trio-mobile-720.webp"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full bg-primary-dark object-cover object-center"
-          />
-        </picture>
+        <Picture
+          src="/images/trio-desktop"
+          widths={[1280, 1945]}
+          mobile={{ src: "/images/trio-mobile", widths: [841] }}
+          sizes="100vw"
+          alt=""
+          className="absolute inset-0 h-full w-full bg-primary-dark object-cover object-center"
+        />
         <div className="relative">
           <Heading text={collectionBand.title} tone="cream" className="px-4 text-center text-[2rem] text-secondary sm:text-[40px] lg:text-[44px]" />
           {/* The trio: three fixed cards, no slider. Phones show two side by side and the third centred below. */}

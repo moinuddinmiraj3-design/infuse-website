@@ -14,7 +14,7 @@ export default function CollectionBand() {
         {/* Separate photos for desktop (wide) and phone (tall). */}
         <Picture
           src="/images/trio-desktop"
-          widths={[1280, 1945]}
+          widths={[1280, 1946]}
           mobile={{ src: "/images/trio-mobile", widths: [841] }}
           sizes="100vw"
           alt=""

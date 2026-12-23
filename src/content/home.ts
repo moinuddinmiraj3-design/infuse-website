@@ -18,14 +18,14 @@ export const hero = {
     {
       eyebrow: "Premium perfume oils",
       title: "One Dab and They'll Ask What You're Wearing",
-      cta: { label: "Shop Perfume Oils", href: "/shop?type=oils" },
+      cta: { label: "Shop Now", href: "/shop?type=oils" },
       imageNote: "Hero slide 2 image",
     },
     {
       // Decants launch later: no shop link yet, the slide teases them.
       eyebrow: "Coming soon: decants of original perfumes",
       title: "Wear the Icons Without Buying the Full Bottle",
-      cta: { label: "Shop Perfume Oils", href: "/shop?type=oils" },
+      cta: { label: "Shop Now", href: "/shop?type=oils" },
       imageNote: "Hero slide 3 image",
     },
   ],

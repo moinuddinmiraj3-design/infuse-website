@@ -227,7 +227,7 @@ export const footer = {
 // FAQ above the footer. Answers in [square brackets] are waiting on real details from Infuse.
 export const faq = {
   title: "FAQs",
-  imageNote: "Close-up portrait wearing an Infuse scent\n1:1 · 1600 × 1600 px · subject centred",
+  imageAlt: "Hand taking an Infuse perfume oil out of a leather bag",
   items: [
     {
       q: "What's the difference between a perfume oil and a decant?",

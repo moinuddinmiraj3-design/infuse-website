@@ -4,7 +4,6 @@ import { useState } from "react";
 import { faq } from "@/content/home";
 import Heading from "@/components/ui/Heading";
 import Icon from "@/components/ui/Icon";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
 // FAQ above the footer: questions on the left, one tall photo on the right.
 // One answer is open at a time; the first starts open.
@@ -46,9 +45,14 @@ export default function Faq() {
           </ul>
         </div>
 
-        <ImagePlaceholder
-          label={faq.imageNote}
-          className="aspect-[4/3] w-full rounded-xl lg:aspect-auto lg:min-h-[720px] lg:rounded-2xl"
+        <img
+          src="/images/faq-800.webp"
+          srcSet={`/images/faq-800.webp 800w, /images/faq-1254.webp 1254w`}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          alt={faq.imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full rounded-xl bg-sand object-cover object-center lg:aspect-auto lg:h-full lg:min-h-[720px] lg:rounded-2xl"
         />
       </div>
     </section>

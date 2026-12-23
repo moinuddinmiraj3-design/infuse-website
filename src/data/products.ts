@@ -14,7 +14,7 @@ export type Product = {
   notes: { top: string[]; heart: string[]; base: string[] };
   bestFor: string[];
   // Real product details, filled in as they arrive.
-  blurb?: string; // short sales line for sections like Shop the Look
+  blurb?: string; // short sales line; **text** is shown bold in the brand colour
   profile?: string; // "Fragrance Profile" line (reference, not shown as is)
   noteList?: string[]; // flat list of notes
   performance?: { longevity: string; projection: string };
@@ -60,7 +60,7 @@ export const products: Product[] = [
     { top: ["Note"], heart: ["Note"], base: ["Note"] }, { badge: "Best Seller" }),
   p("hawas-ice", "Hawas Ice", "men", "fresh", "Cool and fresh, perfect for hot days.",
     { top: ["Note"], heart: ["Note"], base: ["Note"] }, {
-      blurb: "Cool, clean and icy fresh. The one you grab for hot days, the office or the gym, when you want to smell good without trying too hard.",
+      blurb: "Icy citrus, sea air and clean musk for hot days. Lasts **6–10 hours** with **moderate to strong projection**, easy for the office or the gym.",
       profile: "Icy citrus freshness, marine accords, smooth musk, and crisp woody notes.",
       noteList: ["Citrus", "Marine", "Aquatic", "Fresh Spicy", "Musk", "Woody", "Amber", "Aromatic"],
       performance: { longevity: "6–10 Hours", projection: "Moderate to Strong" },
@@ -69,7 +69,7 @@ export const products: Product[] = [
   p("hawas-fire", "Hawas Fire", "men", "bold", "The warmer, spicier side of Hawas.",
     { top: ["Note"], heart: ["Note"], base: ["Note"] }, {
       badge: "New",
-      blurb: "Citrus up front, then smoke and warm amber that stay with you well past midnight. Made for cold evenings and nights you want remembered.",
+      blurb: "Citrus up front, then smoky woods and warm amber musk. Lasts **8–12 hours** with **strong, powerful projection**, made for winter evenings and nights out.",
       profile: "Fresh citrus energy, spicy aromatics, smoky woods, and warm amber musk.",
       noteList: ["Citrus", "Fresh Spicy", "Aromatic", "Smoky", "Amber", "Musk", "Woody", "Marine"],
       performance: { longevity: "8–12 Hours", projection: "Strong & Powerful" },
@@ -78,7 +78,7 @@ export const products: Product[] = [
   p("dior-sauvage", "Dior Sauvage", "men", "fresh", "Fresh, sharp and easy to wear every day.",
     { top: ["Note"], heart: ["Note"], base: ["Note"] }, {
       badge: "Best Seller",
-      blurb: "Bright and fresh with a warm, woody finish. Works for the office, works for dinner, and it's still there at the end of the day.",
+      blurb: "Bright citrus and spice over a warm, woody finish. Lasts **8–12 hours** with **strong, noticeable projection**, from the office to dinner in any season.",
       profile: "Bright citrus freshness, aromatic spices, smooth ambroxan warmth, and woody musk.",
       noteList: ["Bergamot", "Fresh Spicy", "Aromatic", "Woody", "Musk", "Amber", "Citrus", "Ambroxan"],
       performance: { longevity: "8–12 Hours", projection: "Strong & Noticeable" },

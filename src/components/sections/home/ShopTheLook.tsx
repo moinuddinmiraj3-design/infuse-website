@@ -80,7 +80,15 @@ export default function ShopTheLook() {
               />
             </div>
             <p className="mt-8 max-w-sm text-sm leading-relaxed text-black/80 lg:mt-5">
-              {items[i]?.blurb ?? shopTheLook.text}
+              {(items[i]?.blurb ?? shopTheLook.text).split("**").map((part, n) =>
+                n % 2 ? (
+                  <strong key={n} className="font-semibold text-primary">
+                    {part}
+                  </strong>
+                ) : (
+                  part
+                ),
+              )}
             </p>
           </div>
         </div>

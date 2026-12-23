@@ -26,7 +26,7 @@ export default function ImagePlaceholder({
           <circle cx="9" cy="10" r="1.8" />
           <path d="M3 17l5-4.5 4 3.5 3-2.5 6 5" />
         </svg>
-        {label && <span className="max-w-[16rem] text-[11px] font-medium leading-snug">{label}</span>}
+        {label && <span className="max-w-[18rem] whitespace-pre-line text-[11px] font-medium leading-snug">{label}</span>}
       </div>
     </div>
   );

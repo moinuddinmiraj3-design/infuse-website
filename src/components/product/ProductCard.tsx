@@ -39,7 +39,7 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
             />
           ) : (
             <ImagePlaceholder
-              label="Product image"
+              label={"Product image\n4:5 · 1600 × 2000 px"}
               className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-[1.04]"
             />
           )}

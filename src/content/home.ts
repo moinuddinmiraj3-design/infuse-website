@@ -1,3 +1,4 @@
+// Image notes: first line = what the photo shows, second line = the size to deliver.
 // Home page copy. Edit the words here; the layout picks them up automatically.
 // In headings, wrap a word in [square brackets] to put the highlight box behind it.
 
@@ -13,20 +14,20 @@ export const hero = {
       eyebrow: "Fragrance by the culture, for the culture",
       title: "Real Fragrance,\nand Everyone Can Tell",
       cta: { label: "Shop Now", href: "/shop" },
-      imageNote: "Hero slide 1 image",
+      imageNote: "Hero slide 1 image\nDesktop 2400 × 1000 px + Phone 1080 × 2100 px\nKeep subject centred",
     },
     {
       eyebrow: "Premium perfume oils",
       title: "One Dab and They'll Ask What You're Wearing",
       cta: { label: "Shop Now", href: "/shop?type=oils" },
-      imageNote: "Hero slide 2 image",
+      imageNote: "Hero slide 2 image\nDesktop 2400 × 1000 px + Phone 1080 × 2100 px\nKeep subject centred",
     },
     {
       // Decants launch later: no shop link yet, the slide teases them.
       eyebrow: "Coming soon: decants of original perfumes",
       title: "Wear the Icons Without Buying the Full Bottle",
       cta: { label: "Shop Now", href: "/shop?type=oils" },
-      imageNote: "Hero slide 3 image",
+      imageNote: "Hero slide 3 image\nDesktop 2400 × 1000 px + Phone 1080 × 2100 px\nKeep subject centred",
     },
   ],
 };
@@ -49,25 +50,25 @@ export const showcase = {
       icon: "shield",
       title: "Honest, Always",
       text: "We'd rather lose a sale than sell you a fake. Every bottle we send is exactly what we say it is.",
-      imageNote: "Infuse bottle held up close",
+      imageNote: "Infuse bottle held up close\n1:1 · 1200 × 1200 px · subject centred",
     },
     {
       icon: "spark",
       title: "Made for the Culture",
       text: "Scent is part of how we dress up here, from office days to weddings and dawats. We pick for those moments.",
-      imageNote: "Getting ready for an event",
+      imageNote: "Getting ready for an event\n1:1 · 1200 × 1200 px · subject centred",
     },
     {
       icon: "chat",
       title: "Real People, Real Advice",
       text: "You talk to us, not a bot. If a scent isn't right for you, we'll tell you, and point you to one that is.",
-      imageNote: "Someone chatting with Infuse on their phone",
+      imageNote: "Someone chatting with Infuse on their phone\n1:1 · 1200 × 1200 px · subject centred",
     },
     {
       icon: "glow",
       title: "Wear Your Confidence",
       text: "Fragrance speaks before you do. Every Infuse scent is chosen to make you feel more like yourself.",
-      imageNote: "Confident portrait wearing an Infuse scent",
+      imageNote: "Confident portrait wearing an Infuse scent\n1:1 · 1200 × 1200 px · subject centred",
     },
   ],
 };
@@ -79,21 +80,21 @@ export const collections = {
       text: "Fresh, woody and bold scents for every day and every night out.",
       cta: "Shop Collection",
       href: "/shop/men",
-      imageNote: "For Him collection image",
+      imageNote: "For Him collection image\n1:1 · 1600 × 1600 px · subject in the middle third",
     },
     {
       title: "For Her",
       text: "Soft florals and sweet scents that stay close and feel nice.",
       cta: "Shop Collection",
       href: "/shop/women",
-      imageNote: "For Her collection image",
+      imageNote: "For Her collection image\n1:1 · 1600 × 1600 px · subject in the middle third",
     },
     {
       title: "Combos",
       text: "Can't pick just one? Put a few together and keep a scent for every mood.",
       cta: "Shop Collection",
       href: "/shop/combos",
-      imageNote: "Combos collection image",
+      imageNote: "Combos collection image\n1:1 · 1600 × 1600 px · subject in the middle third",
     },
   ],
 };
@@ -118,7 +119,7 @@ export const brandPromise = {
   ],
   promise: "We never sell counterfeit perfumes or pass off fakes as originals.",
   cta: { label: "Discover Your Fragrance", href: "/shop" },
-  imageNote: "Brand photo (tall, editorial)",
+  imageNote: "Brand photo\n1:1 · 2000 × 2000 px · subject in the middle 60%",
 };
 
 // Comparison table under Our Promise. Each value is either a yes/no tick or a short phrase.
@@ -158,7 +159,7 @@ export const collectionBand = {
   title: "Meet the [Super Trio]",
   productSlugs: ["hawas-fire", "vampire-blood", "blueberry-musk"],
   cta: { label: "Shop the Trio", href: "/shop/combos" },
-  imageNote: "Full-width background image",
+  imageNote: "Full-width background image\nDesktop 2400 × 1000 px + Phone 1080 × 2400 px\nKeep subject centred",
 };
 
 export const reels = {
@@ -226,7 +227,7 @@ export const footer = {
 // FAQ above the footer. Answers in [square brackets] are waiting on real details from Infuse.
 export const faq = {
   title: "FAQs",
-  imageNote: "Close-up portrait wearing an Infuse scent",
+  imageNote: "Close-up portrait wearing an Infuse scent\n1:1 · 1600 × 1600 px · subject centred",
   items: [
     {
       q: "What's the difference between a perfume oil and a decant?",

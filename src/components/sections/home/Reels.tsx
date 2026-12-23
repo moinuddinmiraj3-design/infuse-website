@@ -37,7 +37,7 @@ export default function Reels() {
           return (
             <div key={r.id} className="w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3*0.75rem)/4)]">
               <div className="relative overflow-hidden rounded-t-xl">
-                <ImagePlaceholder label="Reel video (9:16)" tone="dark" className="aspect-[9/16] w-full" />
+                <ImagePlaceholder label={"Reel video\n9:16 · 1080 × 1920 px · MP4"} tone="dark" className="aspect-[9/16] w-full" />
                 <div className="absolute inset-x-3 top-3 flex items-center justify-between text-[13px] font-medium text-secondary">
                   <span>{r.handle}</span>
                   <span className="flex gap-2">

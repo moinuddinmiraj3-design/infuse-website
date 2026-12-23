@@ -80,7 +80,7 @@ export default function ShopTheLook() {
               />
             </div>
             <p className="mt-8 max-w-sm text-sm leading-relaxed text-black/80 lg:mt-5">
-              {shopTheLook.text}
+              {items[i]?.blurb ?? shopTheLook.text}
             </p>
           </div>
         </div>

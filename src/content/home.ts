@@ -140,7 +140,7 @@ export const favourites = {
 
 export const shopTheLook = {
   title: "The Scent You'll Reach For [Every Day]",
-  productSlugs: ["dior-sauvage", "hawas-ice", "khamrah"],
+  productSlugs: ["hawas-fire", "dior-sauvage", "hawas-ice"], // dot order: left bottle, front bottle, right bottle
   // Dots on the photo: x / y in percent, each linked to a product above.
   hotspots: [
     { x: 23, y: 37.5 },

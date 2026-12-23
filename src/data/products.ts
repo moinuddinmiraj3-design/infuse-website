@@ -47,6 +47,12 @@ const p = (
   strength: 3,
   longevity: 3,
   image: `/images/products/${slug}`,
+  // Every scent comes in these three sizes. Prices are null until set.
+  sizes: [
+    { label: "6 ml", price: null },
+    { label: "12 ml", price: null },
+    { label: "15 ml", price: null },
+  ],
   inStock: true,
   price: null,
   ...extra,
@@ -120,3 +126,7 @@ export const galleryOf = (p: Product) =>
 // Related products for the product page: same audience first, then the rest.
 export const relatedTo = (p: Product, n = 4) =>
   [...products.filter((x) => x.slug !== p.slug && x.for === p.for), ...products.filter((x) => x.for !== p.for)].slice(0, n);
+
+// Price for a chosen size; falls back to the product price.
+export const priceOf = (p: Product, size?: string) =>
+  p.sizes?.find((s) => s.label === size)?.price ?? p.price;

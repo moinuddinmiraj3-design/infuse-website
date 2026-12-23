@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import type { Product } from "@/data/products";
+import { priceOf, type Product } from "@/data/products";
 
-type CartItem = { product: Product; qty: number };
+// One line per product + size. key = "<slug>|<size>".
+type CartItem = { key: string; product: Product; size?: string; qty: number };
 
 type CartContextValue = {
   items: CartItem[];
@@ -12,8 +13,8 @@ type CartContextValue = {
   isOpen: boolean;
   open: () => void;
   close: () => void;
-  add: (product: Product, qty?: number) => void;
-  setQty: (slug: string, qty: number) => void;
+  add: (product: Product, qty?: number, size?: string) => void;
+  setQty: (key: string, qty: number) => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -22,18 +23,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
 
-  const add = useCallback((product: Product, qty = 1) => {
+  const add = useCallback((product: Product, qty = 1, size = product.sizes?.[0]?.label) => {
+    const key = `${product.slug}|${size ?? ""}`;
     setItems((prev) => {
-      const found = prev.find((i) => i.product.slug === product.slug);
+      const found = prev.find((i) => i.key === key);
       if (found) return prev.map((i) => (i === found ? { ...i, qty: i.qty + qty } : i));
-      return [...prev, { product, qty }];
+      return [...prev, { key, product, size, qty }];
     });
     setIsOpen(true);
   }, []);
 
-  const setQty = useCallback((slug: string, qty: number) => {
+  const setQty = useCallback((key: string, qty: number) => {
     setItems((prev) =>
-      qty <= 0 ? prev.filter((i) => i.product.slug !== slug) : prev.map((i) => (i.product.slug === slug ? { ...i, qty } : i)),
+      qty <= 0 ? prev.filter((i) => i.key !== key) : prev.map((i) => (i.key === key ? { ...i, qty } : i)),
     );
   }, []);
 
@@ -41,7 +43,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () => ({
       items,
       count: items.reduce((n, i) => n + i.qty, 0),
-      subtotal: items.reduce((n, i) => n + (i.product.price ?? 0) * i.qty, 0),
+      subtotal: items.reduce((n, i) => n + (priceOf(i.product, i.size) ?? 0) * i.qty, 0),
       isOpen,
       open: () => setIsOpen(true),
       close: () => setIsOpen(false),

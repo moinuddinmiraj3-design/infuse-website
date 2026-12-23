@@ -105,7 +105,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         </div>
         <button
           type="button"
-          onClick={() => add(product, qty)}
+          onClick={() => add(product, qty, sizes[size]?.label)}
           disabled={!product.inStock}
           className={buttonClass("primary", "flex-1 disabled:opacity-50")}
         >
@@ -113,7 +113,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         </button>
       </div>
       <a
-        href={whatsappLink(`Hi Infuse! I'd like to order ${product.name}.`)}
+        href={whatsappLink(`Hi Infuse! I'd like to order ${product.name}${sizes.length ? ` (${sizes[size].label})` : ""}.`)}
         target="_blank"
         rel="noopener noreferrer"
         className={buttonClass("outline", "mt-3 w-full gap-2")}

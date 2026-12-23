@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
-import { formatPrice } from "@/data/products";
+import { formatPrice, priceOf } from "@/data/products";
 import Icon from "@/components/ui/Icon";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { buttonClass } from "@/components/ui/Button";
@@ -51,8 +51,8 @@ export default function CartDrawer() {
         ) : (
           <>
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
-              {items.map(({ product, qty }) => (
-                <li key={product.slug} className="flex gap-4 py-4">
+              {items.map(({ key, product, size, qty }) => (
+                <li key={key} className="flex gap-4 py-4">
                   {product.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={`${product.image}-640.webp`} alt="" width={80} height={96} className="h-24 w-20 shrink-0 rounded-lg bg-sand object-cover" />
@@ -61,12 +61,15 @@ export default function CartDrawer() {
                   )}
                   <div className="flex flex-1 flex-col">
                     <p className="font-heading text-lg leading-tight text-primary">{product.name}</p>
-                    <p className="text-sm text-muted">{formatPrice(product.price)}</p>
+                    <p className="text-sm text-muted">
+                      {size && <span>{size} · </span>}
+                      {formatPrice(priceOf(product, size))}
+                    </p>
                     <div className="mt-auto flex items-center gap-3">
                       <div className="flex items-center rounded-full border border-line">
                         <button
                           aria-label={`Remove one ${product.name}`}
-                          onClick={() => setQty(product.slug, qty - 1)}
+                          onClick={() => setQty(key, qty - 1)}
                           className="p-2 text-primary"
                         >
                           <Icon name="minus" size={16} />
@@ -74,13 +77,13 @@ export default function CartDrawer() {
                         <span className="w-6 text-center text-sm font-semibold">{qty}</span>
                         <button
                           aria-label={`Add one ${product.name}`}
-                          onClick={() => setQty(product.slug, qty + 1)}
+                          onClick={() => setQty(key, qty + 1)}
                           className="p-2 text-primary"
                         >
                           <Icon name="plus" size={16} />
                         </button>
                       </div>
-                      <button onClick={() => setQty(product.slug, 0)} className="text-xs text-muted underline">
+                      <button onClick={() => setQty(key, 0)} className="text-xs text-muted underline">
                         Remove
                       </button>
                     </div>

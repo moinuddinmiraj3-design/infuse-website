@@ -12,7 +12,7 @@ type CartContextValue = {
   isOpen: boolean;
   open: () => void;
   close: () => void;
-  add: (product: Product) => void;
+  add: (product: Product, qty?: number) => void;
   setQty: (slug: string, qty: number) => void;
 };
 
@@ -22,11 +22,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
 
-  const add = useCallback((product: Product) => {
+  const add = useCallback((product: Product, qty = 1) => {
     setItems((prev) => {
       const found = prev.find((i) => i.product.slug === product.slug);
-      if (found) return prev.map((i) => (i === found ? { ...i, qty: i.qty + 1 } : i));
-      return [...prev, { product, qty: 1 }];
+      if (found) return prev.map((i) => (i === found ? { ...i, qty: i.qty + qty } : i));
+      return [...prev, { product, qty }];
     });
     setIsOpen(true);
   }, []);

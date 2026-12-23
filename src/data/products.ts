@@ -18,6 +18,7 @@ export type Product = {
   profile?: string; // "Fragrance Profile" line (reference, not shown as is)
   noteList?: string[]; // flat list of notes
   performance?: { longevity: string; projection: string };
+  sizes?: { label: string; price: number | null }[]; // e.g. [{ label: "6 ml", price: 450 }]. Empty = no size picker.
   strength: number; // 1-5
   longevity: number; // 1-5
   image?: string; // base path without size, e.g. "/images/products/vampire-blood" (files: -640 and -1000, .avif + .webp)
@@ -107,3 +108,15 @@ export const forHer = products.filter((x) => x.for === "women");
 
 export const formatPrice = (n: number | null) =>
   n === null ? "৳ —" : `৳ ${n.toLocaleString("en-IN")}`;
+
+// Product page gallery: 3 square photos per product (studio, mood, notes breakdown).
+// Files: /images/products/gallery/<slug>-<n>-<700|1254>.<avif|webp>
+export const galleryOf = (p: Product) =>
+  ["studio shot", "styled shot", "notes breakdown"].map((kind, i) => ({
+    src: `/images/products/gallery/${p.slug}-${i + 1}`,
+    alt: `${p.name} perfume oil, ${kind}`,
+  }));
+
+// Related products for the product page: same audience first, then the rest.
+export const relatedTo = (p: Product, n = 4) =>
+  [...products.filter((x) => x.slug !== p.slug && x.for === p.for), ...products.filter((x) => x.for !== p.for)].slice(0, n);

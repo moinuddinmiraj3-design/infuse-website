@@ -36,6 +36,15 @@ export default function ProductInfo({ product }: { product: Product }) {
     priced.length > 1 && Math.min(...priced) !== Math.max(...priced)
       ? `${formatPrice(Math.min(...priced))} – ${formatPrice(Math.max(...priced))}`
       : formatPrice(price);
+  const ph = productPage.placeholders;
+  const dot = (l: string[]) => l.join(" • ");
+  // Quick facts near the buy buttons, so shoppers know what they are ordering. Full details sit in the section below.
+  const facts: [string, string][] = [
+    ["Notes", product.noteList ? dot(product.noteList) : ph.notes],
+    ["Lasts", product.performance?.longevity ?? ph.longevity],
+    ["Projection", product.performance?.projection ?? ph.projection],
+    ["Best for", product.profile ? dot(product.bestFor) : ph.bestFor],
+  ];
   const a = audience[product.for];
 
   return (
@@ -56,6 +65,15 @@ export default function ProductInfo({ product }: { product: Product }) {
       <p className="mt-4 text-2xl font-semibold">{priceLabel}</p>
 
       <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
+
+      <dl className="mt-6 grid max-w-lg grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5 border-y border-line py-5 text-[14px] leading-snug">
+        {facts.map(([label, value]) => (
+          <div key={label} className="contents">
+            <dt className="font-semibold text-black/85">{label}</dt>
+            <dd className="text-black/70">{value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {sizes.length > 0 && (
         <fieldset className="mt-7">

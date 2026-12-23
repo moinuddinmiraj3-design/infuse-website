@@ -4,11 +4,12 @@ import { galleryOf, products, relatedTo } from "@/data/products";
 import { productPage } from "@/content/product";
 import ProductGallery from "@/components/product/detail/ProductGallery";
 import ProductInfo from "@/components/product/detail/ProductInfo";
+import ProductDetails from "@/components/product/detail/ProductDetails";
 import ProductCard from "@/components/product/ProductCard";
 import Heading from "@/components/ui/Heading";
 
 // One template for every product: gallery on the left, buy box on the right (sticky on desktop),
-// then related products. All pages are built ahead of time from src/data/products.ts.
+// then the details section (description open, other rows stacked), then related products. All pages are built ahead of time from src/data/products.ts.
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
@@ -34,6 +35,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <ProductInfo product={product} />
           </div>
         </div>
+      </section>
+
+      <section aria-label="Product details" className="px-4 pb-16 lg:px-8 lg:pb-24">
+        <ProductDetails product={product} />
       </section>
 
       <section className="px-4 pb-16 lg:px-8 lg:pb-28">

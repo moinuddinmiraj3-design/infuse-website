@@ -11,39 +11,31 @@ import Icon from "@/components/ui/Icon";
 
 const audience = { men: { label: "For Him", href: "/shop/men" }, women: { label: "For Her", href: "/shop/women" } };
 
-function Row({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
-  return (
-    <details open={open} className="group border-b border-line">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 outline-none focus-visible:underline [&::-webkit-details-marker]:hidden">
-        <span className="display text-lg leading-snug">{title}</span>
-        <Icon name="plus" size={20} className="shrink-0 transition-transform duration-300 group-open:rotate-45" />
-      </summary>
-      <div className="pb-6 text-[15px] leading-relaxed text-black/75">{children}</div>
-    </details>
+// **text** in a blurb is shown bold in the brand colour.
+const marked = (t: string) =>
+  t.split("**").map((part, n) =>
+    n % 2 ? (
+      <strong key={n} className="font-semibold text-primary">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
   );
-}
 
-// Right column of the product page: name, price, size, quantity, buttons and detail rows.
+// Right column of the product page: name, price, size, quantity and buttons.
 export default function ProductInfo({ product }: { product: Product }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState(0);
   const sizes = product.sizes ?? [];
   const price = sizes.length ? sizes[size].price : product.price;
-  const ph = productPage.placeholders;
   const priced = sizes.map((x) => x.price).filter((x): x is number => x !== null);
   // One price, or a "from – to" range across sizes, like "৳ 600 – ৳ 1,190".
   const priceLabel =
     priced.length > 1 && Math.min(...priced) !== Math.max(...priced)
       ? `${formatPrice(Math.min(...priced))} – ${formatPrice(Math.max(...priced))}`
       : formatPrice(price);
-  const dot = (l: string[]) => l.join(" • ");
-  const facts: [string, string][] = [
-    ["Fragrance Notes", product.noteList ? dot(product.noteList) : ph.notes],
-    ["Longevity", product.performance?.longevity ?? ph.longevity],
-    ["Projection", product.performance?.projection ?? ph.projection],
-    ["Ideal For", product.profile ? dot(product.bestFor) : ph.bestFor],
-  ];
   const a = audience[product.for];
 
   return (
@@ -59,22 +51,11 @@ export default function ProductInfo({ product }: { product: Product }) {
           {product.badge}
         </span>
       )}
-      <h1 className="display mt-3 text-[2.25rem] leading-[1.05] sm:text-[44px]">{product.name} Perfume Oil</h1>
-      <p className="mt-4 text-2xl font-semibold text-primary">{priceLabel}</p>
+      <h1 className="display mt-3 text-[2.5rem] leading-[1.02] sm:text-[52px]">{product.name}</h1>
+      <p className="mt-2 text-[13px] font-medium uppercase tracking-wide text-primary">Perfume oil</p>
+      <p className="mt-4 text-2xl font-semibold">{priceLabel}</p>
 
-      <h2 className="mt-7 font-heading text-xl font-medium tracking-[-0.02em]">
-        <span className="uppercase">{product.name}</span> – {product.tagline.replace(/\.$/, "")}
-      </h2>
-      <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-black/70">{product.profile ?? ph.description}</p>
-
-      <dl className="mt-5 max-w-xl space-y-3 text-[15px] leading-relaxed text-black/70">
-        {facts.map(([label, value]) => (
-          <div key={label}>
-            <dt className="inline font-semibold text-black/85">{label}: </dt>
-            <dd className="inline">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
 
       {sizes.length > 0 && (
         <fieldset className="mt-7">
@@ -133,10 +114,6 @@ export default function ProductInfo({ product }: { product: Product }) {
         ))}
       </ul>
 
-      <div className="mt-8 border-t border-line">
-        <Row title="How to Apply" open>{productPage.howToApply}</Row>
-        <Row title="Delivery & Payment">{productPage.delivery}</Row>
-      </div>
     </div>
   );
 }

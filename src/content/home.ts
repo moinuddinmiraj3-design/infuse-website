@@ -119,7 +119,7 @@ export const brandPromise = {
   ],
   promise: "We never sell counterfeit perfumes or pass off fakes as originals.",
   cta: { label: "Discover Your Fragrance", href: "/shop" },
-  imageNote: "Brand photo\n1:1 · 2000 × 2000 px · subject in the middle 60%",
+  imageAlt: "Infuse perfume oil bottles stacked on sandstone against a maroon backdrop",
 };
 
 // Comparison table under Our Promise. Each value is either a yes/no tick or a short phrase.

@@ -143,12 +143,12 @@ export const shopTheLook = {
   productSlugs: ["dior-sauvage", "hawas-ice", "khamrah"],
   // Dots on the photo: x / y in percent, each linked to a product above.
   hotspots: [
-    { x: 30, y: 42 },
-    { x: 55, y: 60 },
-    { x: 74, y: 35 },
+    { x: 23, y: 58 },
+    { x: 52, y: 83 },
+    { x: 74, y: 51 },
   ],
   text: "Fresh, clean and easy to wear. The kind of scent people notice without it being too much, from the morning commute to dinner plans.",
-  imageNote: "Lifestyle photo with bottles in it",
+  imageAlt: "Three Infuse perfume bottles on cream plinths against a maroon backdrop",
 };
 
 export const collectionBand = {

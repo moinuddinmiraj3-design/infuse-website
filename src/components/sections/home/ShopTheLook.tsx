@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { shopTheLook } from "@/content/home";
 import { bySlugs } from "@/data/products";
 import Heading from "@/components/ui/Heading";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { ArrowButton } from "@/components/ui/Carousel";
 import ProductCard from "@/components/product/ProductCard";
 
@@ -25,9 +24,15 @@ export default function ShopTheLook() {
     <section className="pb-16 lg:pb-28">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 px-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 lg:px-8">
         <div className="relative">
-          <ImagePlaceholder
-            label={shopTheLook.imageNote}
-            className="aspect-[4/5] w-full rounded-xl lg:aspect-[5/6] lg:rounded-2xl"
+          {/* Same 5:6 frame on every screen so the dots stay on the bottles. */}
+          <img
+            src="/images/shop-the-look-700.webp"
+            srcSet="/images/shop-the-look-700.webp 700w, /images/shop-the-look-1145.webp 1145w"
+            sizes="(min-width: 1024px) 52vw, 100vw"
+            alt={shopTheLook.imageAlt}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[5/6] w-full rounded-xl bg-sand object-cover lg:rounded-2xl"
           />
           {shopTheLook.hotspots.map((h, n) => (
             <button

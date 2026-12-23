@@ -159,7 +159,6 @@ export const collectionBand = {
   title: "Meet the [Super Trio]",
   productSlugs: ["hawas-fire", "vampire-blood", "blueberry-musk"],
   cta: { label: "Shop the Trio", href: "/shop/combos" },
-  imageNote: "Full-width background image\nDesktop 2400 × 1000 px + Phone 1080 × 2400 px\nKeep subject centred",
 };
 
 export const reels = {

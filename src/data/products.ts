@@ -60,7 +60,14 @@ const p = (
 
 export const products: Product[] = [
   p("vampire-blood", "Vampire Blood", "men", "bold", "Dark, deep and hard to forget.",
-    { top: ["Note"], heart: ["Note"], base: ["Note"] }, { badge: "Best Seller" }),
+    { top: ["Note"], heart: ["Note"], base: ["Note"] }, {
+      badge: "Best Seller",
+      blurb: "Dark berries and sweet fruit sink into warm amber and musky woods. Lasts **7–12 hours** with **strong, mysterious projection**, made for date nights and winter evenings.",
+      profile: "Dark berries and juicy fruit, warm amber, soft musk and a smooth woody base.",
+      noteList: ["Berry", "Fruity", "Amber", "Musk", "Sweet", "Woody", "Dark Floral", "Warm Spicy"],
+      performance: { longevity: "7–12 Hours", projection: "Strong & Mysterious" },
+      bestFor: ["Evening Wear", "Date Night", "Winter", "Special Occasions", "Bold Fragrance Lovers"],
+    }),
   p("blueberry-musk", "Blueberry Musk", "men", "sweet", "Juicy berries over a soft, clean musk.",
     { top: ["Note"], heart: ["Note"], base: ["Note"] }),
   p("khamrah", "Khamrah", "men", "woody", "Warm, spicy and made for evenings out.",

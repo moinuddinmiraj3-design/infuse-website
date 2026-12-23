@@ -10,8 +10,10 @@ export const productPage = {
   delivery: "[Delivery areas, time and charges to be added.] [Payment methods to be added.]",
   relatedTitle: "You May [Also Like]",
   placeholders: {
+    description: "[Description to be added]",
     notes: "[Notes to be added]",
-    performance: "[Longevity and projection to be added]",
-    bestFor: "[Best for to be added]",
+    longevity: "[To be added]",
+    projection: "[To be added]",
+    bestFor: "[To be added]",
   },
 };

@@ -59,9 +59,9 @@ export default function ProductInfo({ product }: { product: Product }) {
   const dot = (l: string[]) => l.join(" • ");
   // Quick facts near the buy buttons, so shoppers know what they are ordering. Full details sit in the section below.
   const facts: [string, string][] = [
-    ["Notes", product.noteList ? dot(product.noteList) : ph.notes],
-    ["Lasts", product.performance?.longevity ?? ph.longevity],
+    ["Lasting", product.performance?.longevity ?? ph.longevity],
     ["Projection", product.performance?.projection ?? ph.projection],
+    ["Notes", product.noteList ? dot(product.noteList) : ph.notes],
     ["Best for", product.profile ? dot(product.bestFor) : ph.bestFor],
   ];
   const a = audience[product.for];
@@ -93,7 +93,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-y border-line py-[15px] text-[14px] leading-snug">
         {facts.map(([label, value]) => (
           <div key={label} className="contents">
-            <dt className="font-semibold text-black/85">{label}</dt>
+            <dt className="flex justify-between gap-1 font-semibold text-black/85">{label}<span aria-hidden>:</span></dt>
             <dd className="text-black/70">{value}</dd>
           </div>
         ))}
@@ -102,7 +102,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       {sizes.length > 0 && (
         <fieldset className="mt-4">
           <legend className="text-sm font-semibold">Choose a size</legend>
-          <div className="mt-3 grid grid-cols-3 gap-2.5">
+          <div className="mt-5 grid grid-cols-3 gap-2.5">
             {sizes.map((s, n) => {
               const on = n === size;
               const note = productPage.sizeNotes[s.label as keyof typeof productPage.sizeNotes];
@@ -115,7 +115,7 @@ export default function ProductInfo({ product }: { product: Product }) {
                   className={`relative rounded-xl border px-2 pb-3 pt-4 text-center transition-colors ${on ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-line hover:border-black/40"}`}
                 >
                   {note?.badge && (
-                    <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-secondary">
+                    <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${on ? "bg-primary text-secondary" : "border border-line bg-cream-light text-black/70"}`}>
                       {note.badge}
                     </span>
                   )}

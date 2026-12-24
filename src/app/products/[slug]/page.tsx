@@ -48,7 +48,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <ProductMoments product={product} />
       <ProductMarquee product={product} />
       <ProductReviews />
-      <ProductFaq product={product} />
 
       <section className="px-4 pb-16 lg:px-8 lg:pb-28">
         <Heading text={productPage.relatedTitle} className="text-center text-[2rem] sm:text-[40px] lg:text-[44px]" />
@@ -58,6 +57,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           ))}
         </div>
       </section>
+
+      <ProductFaq product={product} />
     </>
   );
 }

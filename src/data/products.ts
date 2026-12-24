@@ -135,8 +135,14 @@ export const products: Product[] = [
       performance: { longevity: "6–10 Hours", projection: "Moderate & Elegant" },
       bestFor: ["Daily Wear", "Office", "Casual Outings", "Spring & Summer", "Feminine Fragrance Lovers"],
     }),
-  p("kyle-marshmallow", "Kyle Marshmallow", "women", "sweet", "Fluffy, sugary and impossible to dislike.",
-    { top: ["Note"], heart: ["Note"], base: ["Note"] }),
+  p("kayali-marshmallow", "Kayali Marshmallow", "women", "sweet", "Fluffy, sugary and impossible to dislike.",
+    { top: ["Note"], heart: ["Note"], base: ["Note"] }, {
+      blurb: "Juicy strawberry, soft marshmallow and creamy coconut on whipped vanilla. Lasts **6–10 hours** with **high, rich projection**, sweet enough for date night and easy for every day.",
+      profile: "Strawberry and crisp apple with a little citrus, then orange blossom and fluffy marshmallow, settling into coconut, sugared raspberry, vanilla and sandalwood.",
+      noteList: ["Strawberry", "Pink Lady Apple", "Citrus", "Orange Blossom", "Marshmallow", "Coconut", "Raspberry Sugar", "Vanilla", "Sandalwood"],
+      performance: { longevity: "6–10 Hours", projection: "High & Rich" },
+      bestFor: ["Daily Wear", "Casual Outings", "Evening Wear", "Date Night", "Sweet Fragrance Lovers"],
+    }),
 ];
 
 export const bestSellers = products.filter((x) => x.badge === "Best Seller");

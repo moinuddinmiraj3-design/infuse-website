@@ -70,7 +70,7 @@ export default function ProductInfo({ product }: { product: Product }) {
   const addToCart = () => add(product, qty, sizes[size]?.label);
 
   return (
-    <div className="max-w-[600px]">
+    <div>
       <div className="flex items-center justify-between gap-4">
         <nav aria-label="Breadcrumb" className="text-[13px] text-black/60">
           <Link href="/" className="hover:text-primary">Home</Link>
@@ -87,9 +87,9 @@ export default function ProductInfo({ product }: { product: Product }) {
       <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">{product.name} Perfume Oil</h1>
       <p className="mt-2 text-[22px] font-semibold">{priceLabel}</p>
 
-      <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
 
-      <dl className="mt-4 grid max-w-lg grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-y border-line py-3.5 text-[14px] leading-snug">
+      <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-y border-line py-3.5 text-[14px] leading-snug">
         {facts.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="font-semibold text-black/85">{label}</dt>

@@ -25,8 +25,13 @@ export const productPage = {
     ],
   },
   faqTitle: "{name} [FAQs]",
+  // Short notes on each size card. Words in [brackets] wait for real figures.
+  sizeNotes: {
+    "6 ml": { badge: "Try first", wear: "≈ 60 days of wear" },
+    "12 ml": { badge: "", wear: "[≈ __ days of wear]" },
+    "15 ml": { badge: "Best value", wear: "[≈ __ days of wear]" },
+  },
   placeholders: {
-    wear: "[≈ __ days of wear]",
     description: "[Description to be added]",
     notes: "[Notes to be added]",
     longevity: "[To be added]",

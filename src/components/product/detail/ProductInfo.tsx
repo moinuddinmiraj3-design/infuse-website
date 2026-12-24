@@ -90,7 +90,7 @@ export default function ProductInfo({ product }: { product: Product }) {
 
       <p className="mt-3 text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
 
-      <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-y border-line py-3.5 text-[14px] leading-snug">
+      <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-y border-line py-[15px] text-[14px] leading-snug">
         {facts.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="font-semibold text-black/85">{label}</dt>
@@ -100,7 +100,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       </dl>
 
       {sizes.length > 0 && (
-        <fieldset className="mt-6">
+        <fieldset className="mt-4">
           <legend className="text-sm font-semibold">Choose a size</legend>
           <div className="mt-3 grid grid-cols-3 gap-2.5">
             {sizes.map((s, n) => {

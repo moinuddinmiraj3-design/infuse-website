@@ -7,14 +7,14 @@ export default function ProductMarquee({ product }: { product: Product }) {
     <div className="flex shrink-0 items-center" aria-hidden={hidden}>
       {words.map((w) => (
         <span key={w} className="flex items-center whitespace-nowrap">
-          <span className="display text-[2.25rem] leading-none sm:text-[52px] lg:text-[68px]">{w}</span>
-          <span className="mx-5 h-2 w-2 rounded-full bg-primary sm:mx-8 sm:h-2.5 sm:w-2.5" />
+          <span className="display text-[2.5rem] leading-none sm:text-[60px] lg:text-[80px]">{w}</span>
+          <span className="mx-5 h-2 w-2 rounded-full bg-primary sm:mx-9 sm:h-3 sm:w-3" />
         </span>
       ))}
     </div>
   );
   return (
-    <section aria-label={`${product.name} notes`} className="overflow-hidden border-y border-line py-9 lg:py-14">
+    <section aria-label={`${product.name} notes`} className="overflow-hidden border-y border-line py-10 lg:py-16">
       <div className="flex w-max animate-marquee [animation-duration:60s]">
         {group(false)}
         {group(true)}

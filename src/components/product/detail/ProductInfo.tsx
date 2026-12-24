@@ -49,12 +49,6 @@ export default function ProductInfo({ product }: { product: Product }) {
   }, [showBar]);
   const sizes = product.sizes ?? [];
   const price = sizes.length ? sizes[size].price : product.price;
-  const priced = sizes.map((x) => x.price).filter((x): x is number => x !== null);
-  // One price, or a "from – to" range across sizes, like "৳ 600 – ৳ 1,190".
-  const priceLabel =
-    priced.length > 1 && Math.min(...priced) !== Math.max(...priced)
-      ? `${formatPrice(Math.min(...priced))} – ${formatPrice(Math.max(...priced))}`
-      : formatPrice(price);
   const ph = productPage.placeholders;
   const dot = (l: string[]) => l.join(" • ");
   // Quick facts near the buy buttons, so shoppers know what they are ordering. Full details sit in the section below.
@@ -85,7 +79,6 @@ export default function ProductInfo({ product }: { product: Product }) {
       </div>
 
       <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">{product.name} Perfume Oil</h1>
-      <p className="mt-2 text-[22px] font-semibold">{priceLabel}</p>
 
       <p className="mt-3 text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
 
@@ -99,25 +92,39 @@ export default function ProductInfo({ product }: { product: Product }) {
       </dl>
 
       {sizes.length > 0 && (
-        <fieldset className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <legend className="float-left mr-4 text-sm font-semibold">Size</legend>
-          <div className="flex flex-wrap gap-2">
-            {sizes.map((s, n) => (
-              <button
-                key={s.label}
-                type="button"
-                onClick={() => setSize(n)}
-                aria-pressed={n === size}
-                className={`h-10 rounded-full border px-5 text-sm font-medium transition-colors ${n === size ? "border-primary bg-primary text-secondary" : "border-line hover:border-black"}`}
-              >
-                {s.label}
-              </button>
-            ))}
+        <fieldset className="mt-6">
+          <legend className="text-sm font-semibold">Choose a size</legend>
+          <div className="mt-3 grid grid-cols-3 gap-2.5">
+            {sizes.map((s, n) => {
+              const on = n === size;
+              return (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => setSize(n)}
+                  aria-pressed={on}
+                  className={`rounded-xl border px-3 py-3.5 text-center transition-colors ${on ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-line hover:border-black/40"}`}
+                >
+                  <span className={`display block text-xl leading-none ${on ? "text-primary" : ""}`}>{s.label}</span>
+                  <span className="mt-1.5 block text-sm text-black/70">{formatPrice(s.price)}</span>
+                </button>
+              );
+            })}
           </div>
         </fieldset>
       )}
 
-      <div ref={buyRef} className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-3 min-[1400px]:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
+      {sizes[size] && (
+        <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <p className="display text-[34px] leading-none">{formatPrice(price)}</p>
+          <p className="text-sm text-black/60">
+            {sizes[size].label}
+            {price !== null && ` · ${formatPrice(Math.round(price / parseFloat(sizes[size].label)))} per ml`}
+          </p>
+        </div>
+      )}
+
+      <div ref={buyRef} className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3 min-[1400px]:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="flex h-12 items-center rounded-full border border-line">
           <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="flex h-12 w-11 items-center justify-center">
             <Icon name="minus" size={16} />
@@ -133,7 +140,7 @@ export default function ProductInfo({ product }: { product: Product }) {
           disabled={!product.inStock}
           className={buttonClass("primary", "px-5 disabled:opacity-50")}
         >
-          {product.inStock ? "Add to Cart" : "Sold Out"}
+          {!product.inStock ? "Sold Out" : price !== null ? `Add to Cart · ${formatPrice(price * qty)}` : "Add to Cart"}
         </button>
         <a
           href={waHref}

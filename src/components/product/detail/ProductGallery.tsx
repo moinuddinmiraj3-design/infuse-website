@@ -19,8 +19,10 @@ export default function ProductGallery({ images }: { images: Img[] }) {
     if (el) el.scrollTo({ left: el.clientWidth * next, behavior: "smooth" });
   };
 
+  // On desktop the gallery is capped by the screen height, so the big photo and the
+  // thumbnails always fit on the first screen together (photo + one row of 5 thumbs ≈ 1.2 × width).
   return (
-    <div>
+    <div className="lg:w-[min(52vw,max(440px,calc((100svh-140px)/1.2)))]">
       <div className="relative overflow-hidden rounded-2xl bg-sand">
         <div
           ref={track}
@@ -60,7 +62,7 @@ export default function ProductGallery({ images }: { images: Img[] }) {
         </span>
       </div>
 
-      <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5">
+      <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5 lg:gap-2.5">
         {images.map((img, n) => (
           <button
             key={img.src}

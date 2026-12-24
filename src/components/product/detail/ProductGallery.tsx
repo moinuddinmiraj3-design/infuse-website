@@ -19,10 +19,9 @@ export default function ProductGallery({ images }: { images: Img[] }) {
     if (el) el.scrollTo({ left: el.clientWidth * next, behavior: "smooth" });
   };
 
-  // On desktop the gallery is capped by the screen height, so the big photo and the
-  // thumbnails always fit on the first screen together (photo + one row of 5 thumbs ≈ 1.2 × width).
+  // On desktop the big photo is capped by the screen height, so it always fits on the first screen.
   return (
-    <div className="lg:w-[min(52vw,max(440px,calc((100svh-140px)/1.2)))]">
+    <div className="lg:w-[min(48vw,max(440px,calc(100svh-120px)))]">
       <div className="relative overflow-hidden rounded-2xl bg-sand">
         <div
           ref={track}

@@ -32,10 +32,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
-      <section className="px-4 pb-16 pt-6 lg:px-8 lg:pb-24 lg:pt-10">
+      <section className="px-4 pb-16 pt-4 lg:px-8 lg:pb-24 lg:pt-6">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
           <ProductGallery images={galleryOf(product)} />
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="lg:sticky lg:top-24 lg:self-start">
             <ProductInfo product={product} />
           </div>
         </div>

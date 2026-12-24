@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatPrice, type Product } from "@/data/products";
 import { productPage } from "@/content/product";
 import { useCart } from "@/components/cart/CartProvider";
@@ -28,6 +28,25 @@ export default function ProductInfo({ product }: { product: Product }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState(0);
+  const buyRef = useRef<HTMLDivElement>(null);
+  const [showBar, setShowBar] = useState(false);
+  // Show the bottom buy bar whenever the main buttons are off screen (above or below).
+  useEffect(() => {
+    const el = buyRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  // The bar has its own WhatsApp button, so the floating one hides while the bar is up.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (showBar) root.dataset.buybar = "";
+    else delete root.dataset.buybar;
+    return () => {
+      delete root.dataset.buybar;
+    };
+  }, [showBar]);
   const sizes = product.sizes ?? [];
   const price = sizes.length ? sizes[size].price : product.price;
   const priced = sizes.map((x) => x.price).filter((x): x is number => x !== null);
@@ -47,26 +66,33 @@ export default function ProductInfo({ product }: { product: Product }) {
   ];
   const a = audience[product.for];
 
+  const waHref = whatsappLink(`Hi Infuse! I'd like to order ${product.name}${sizes.length ? ` (${sizes[size].label})` : ""}.`);
+  const addToCart = () => add(product, qty, sizes[size]?.label);
+
   return (
-    <div>
-      <nav aria-label="Breadcrumb" className="text-[13px] text-black/60">
-        <Link href="/" className="hover:text-primary">Home</Link>
-        <span className="mx-2">/</span>
-        <Link href={a.href} className="hover:text-primary">{a.label}</Link>
-      </nav>
+    <div className="max-w-[600px]">
+      <div className="flex items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb" className="text-[13px] text-black/60">
+          <Link href="/" className="hover:text-primary">Home</Link>
+          <span className="mx-2">/</span>
+          <Link href={a.href} className="hover:text-primary">{a.label}</Link>
+        </nav>
+        {product.badge && (
+          <span className="rounded bg-primary px-2 py-1 text-[11px] font-semibold uppercase leading-none tracking-wide text-secondary">
+            {product.badge}
+          </span>
+        )}
+      </div>
 
-      {product.badge && (
-        <span className="mt-5 inline-block rounded bg-primary px-2 py-1 text-[11px] font-semibold uppercase leading-none tracking-wide text-secondary">
-          {product.badge}
-        </span>
-      )}
-      <h1 className="display mt-3 text-[2.5rem] leading-[1.02] sm:text-[52px]">{product.name}</h1>
-      <p className="mt-2 text-[13px] font-medium uppercase tracking-wide text-primary">Perfume oil</p>
-      <p className="mt-4 text-2xl font-semibold">{priceLabel}</p>
+      <h1 className="display mt-3 text-[2.25rem] leading-[1.02] sm:text-[44px]">{product.name}</h1>
+      <div className="mt-2 flex items-baseline gap-3">
+        <p className="text-[22px] font-semibold">{priceLabel}</p>
+        <p className="text-[13px] font-medium uppercase tracking-wide text-primary">Perfume oil</p>
+      </div>
 
-      <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
+      <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
 
-      <dl className="mt-6 grid max-w-lg grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5 border-y border-line py-5 text-[14px] leading-snug">
+      <dl className="mt-4 grid max-w-lg grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-y border-line py-3.5 text-[14px] leading-snug">
         {facts.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="font-semibold text-black/85">{label}</dt>
@@ -76,16 +102,16 @@ export default function ProductInfo({ product }: { product: Product }) {
       </dl>
 
       {sizes.length > 0 && (
-        <fieldset className="mt-7">
-          <legend className="text-sm font-semibold">Size</legend>
-          <div className="mt-3 flex flex-wrap gap-2">
+        <fieldset className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <legend className="float-left mr-4 text-sm font-semibold">Size</legend>
+          <div className="flex flex-wrap gap-2">
             {sizes.map((s, n) => (
               <button
                 key={s.label}
                 type="button"
                 onClick={() => setSize(n)}
                 aria-pressed={n === size}
-                className={`h-11 rounded-full border px-5 text-sm font-medium transition-colors ${n === size ? "border-primary bg-primary text-secondary" : "border-line hover:border-black"}`}
+                className={`h-10 rounded-full border px-5 text-sm font-medium transition-colors ${n === size ? "border-primary bg-primary text-secondary" : "border-line hover:border-black"}`}
               >
                 {s.label}
               </button>
@@ -94,7 +120,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         </fieldset>
       )}
 
-      <div className="mt-7 flex gap-3">
+      <div ref={buyRef} className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-3 min-[1400px]:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="flex h-12 items-center rounded-full border border-line">
           <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="flex h-12 w-11 items-center justify-center">
             <Icon name="minus" size={16} />
@@ -106,24 +132,24 @@ export default function ProductInfo({ product }: { product: Product }) {
         </div>
         <button
           type="button"
-          onClick={() => add(product, qty, sizes[size]?.label)}
+          onClick={addToCart}
           disabled={!product.inStock}
-          className={buttonClass("primary", "flex-1 disabled:opacity-50")}
+          className={buttonClass("primary", "px-5 disabled:opacity-50")}
         >
           {product.inStock ? "Add to Cart" : "Sold Out"}
         </button>
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonClass("outline", "col-span-2 gap-2 px-5 min-[1400px]:col-span-1")}
+        >
+          <Icon name="whatsapp" size={18} />
+          Order on WhatsApp
+        </a>
       </div>
-      <a
-        href={whatsappLink(`Hi Infuse! I'd like to order ${product.name}${sizes.length ? ` (${sizes[size].label})` : ""}.`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonClass("outline", "mt-3 w-full gap-2")}
-      >
-        <Icon name="whatsapp" size={18} />
-        Order on WhatsApp
-      </a>
 
-      <ul className="mt-6 flex flex-col gap-2.5 text-sm text-black/80 sm:flex-row sm:gap-6">
+      <ul className="mt-4 flex flex-col gap-2 text-sm text-black/80 sm:flex-row sm:gap-6">
         {productPage.trust.map((t) => (
           <li key={t.text} className="flex items-center gap-2">
             <Icon name={t.icon} size={18} className="text-primary" />
@@ -132,6 +158,24 @@ export default function ProductInfo({ product }: { product: Product }) {
         ))}
       </ul>
 
+      {/* Phones and tablets: whenever the main buttons are off screen, keep a buy bar at the bottom. */}
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream-light/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 lg:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
+        aria-hidden={!showBar}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{product.name}</p>
+            <p className="text-[13px] text-black/60">{sizes[size]?.label}{sizes[size] ? " · " : ""}{formatPrice(price)}</p>
+          </div>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" tabIndex={showBar ? 0 : -1} aria-label="Order on WhatsApp" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-black/80">
+            <Icon name="whatsapp" size={18} />
+          </a>
+          <button type="button" onClick={addToCart} disabled={!product.inStock} tabIndex={showBar ? 0 : -1} className={buttonClass("primary", "shrink-0 px-6 disabled:opacity-50")}>
+            {product.inStock ? "Add to Cart" : "Sold Out"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

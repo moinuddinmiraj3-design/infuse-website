@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/config/site";
 import Icon from "@/components/ui/Icon";
@@ -10,6 +11,7 @@ import Logo from "./Logo";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { count, open } = useCart();
+  const home = usePathname() === "/"; // only the home page has the announcement bar above the header
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -68,7 +70,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       <div
-        className={`fixed inset-x-0 bottom-0 top-[100px] z-40 bg-cream-light transition-[opacity,visibility] duration-200 lg:hidden ${menuOpen ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-x-0 bottom-0 ${home ? "top-[100px]" : "top-16"} z-40 bg-cream-light transition-[opacity,visibility] duration-200 lg:hidden ${menuOpen ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <nav className="flex flex-col px-4 py-4" aria-label="Mobile">
           {site.nav.map((item) => (

@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { announcement } from "@/content/home";
 
+// Shown on the home page only.
 export default function AnnouncementBar() {
+  const home = usePathname() === "/";
   // Repeated so the marquee loops seamlessly.
   const group = (hidden: boolean) => (
     <div className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden}>
@@ -15,6 +20,7 @@ export default function AnnouncementBar() {
       </Link>
     </div>
   );
+  if (!home) return null;
   return (
     <div className="overflow-hidden bg-primary py-2.5 text-[13px] text-secondary">
       <div className="flex w-max animate-marquee">

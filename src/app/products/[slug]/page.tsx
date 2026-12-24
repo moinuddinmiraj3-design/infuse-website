@@ -5,6 +5,10 @@ import { productPage } from "@/content/product";
 import ProductGallery from "@/components/product/detail/ProductGallery";
 import ProductInfo from "@/components/product/detail/ProductInfo";
 import ProductDetails from "@/components/product/detail/ProductDetails";
+import ProductMoments from "@/components/product/detail/ProductMoments";
+import ProductMarquee from "@/components/product/detail/ProductMarquee";
+import ProductReviews from "@/components/product/detail/ProductReviews";
+import ProductFaq from "@/components/product/detail/ProductFaq";
 import ProductCard from "@/components/product/ProductCard";
 import Heading from "@/components/ui/Heading";
 
@@ -40,6 +44,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section aria-label="Product details" className="px-4 pb-16 lg:px-8 lg:pb-24">
         <ProductDetails product={product} />
       </section>
+
+      <ProductMoments product={product} />
+      <ProductMarquee product={product} />
+      <ProductReviews />
+      <ProductFaq product={product} />
 
       <section className="px-4 pb-16 lg:px-8 lg:pb-28">
         <Heading text={productPage.relatedTitle} className="text-center text-[2rem] sm:text-[40px] lg:text-[44px]" />

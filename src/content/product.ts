@@ -9,6 +9,22 @@ export const productPage = {
     "Dab a little on your pulse points: the inside of your wrists, your neck and behind your ears. Let it sit instead of rubbing it in, so the scent stays as it should. Keep the bottle closed and away from direct sun.",
   delivery: "[Delivery areas, time and charges to be added.] [Payment methods to be added.]",
   relatedTitle: "You May [Also Like]",
+  // Three-photo band after the details. Swap the placeholders for real photos per product.
+  moments: {
+    eyebrow: "Made to be worn",
+    title: "Wear It [Your Way]",
+    imageNote: "photo {n}\n1000 × 1250 px (4:5)",
+  },
+  // Customer reviews slider. Replace with real reviews only; never invent them.
+  reviews: {
+    eyebrow: "From our customers",
+    items: [
+      { quote: "[A real customer review of this scent goes here.]", name: "[Customer name]", note: "[Verified buyer]" },
+      { quote: "[A second real customer review goes here.]", name: "[Customer name]", note: "[Verified buyer]" },
+      { quote: "[A third real customer review goes here.]", name: "[Customer name]", note: "[Verified buyer]" },
+    ],
+  },
+  faqTitle: "{name} [FAQs]",
   placeholders: {
     description: "[Description to be added]",
     notes: "[Notes to be added]",

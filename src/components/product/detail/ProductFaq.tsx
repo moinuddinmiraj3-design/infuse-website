@@ -1,8 +1,8 @@
-import type { Product } from "@/data/products";
+import { moodPhotoOf, type Product } from "@/data/products";
 import { productDetails } from "@/data/productDetails";
 import { productPage } from "@/content/product";
 import FaqBlock from "@/components/ui/FaqBlock";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import Picture from "@/components/ui/Picture";
 
 // Questions about this one scent, built from its details, in the same layout as the home page FAQ.
 export default function ProductFaq({ product }: { product: Product }) {
@@ -23,10 +23,15 @@ export default function ProductFaq({ product }: { product: Product }) {
       title={productPage.faqTitle.replace("{name}", name)}
       items={items}
       image={
-        <ImagePlaceholder
-          label={`${name} FAQ photo\n1254 × 1568 px (4:5)`}
-          className="aspect-[4/5] w-full rounded-xl lg:aspect-auto lg:h-full lg:min-h-[720px] lg:rounded-2xl"
-        />
+        // Square photo, cropped to fill the tall frame; the bottle sits in the middle so only the sides are trimmed.
+        <div className="aspect-[4/5] w-full overflow-hidden rounded-xl lg:aspect-auto lg:h-full lg:min-h-[720px] lg:rounded-2xl">
+          <Picture
+            {...moodPhotoOf(product)}
+            widths={[700, 1254]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="h-full w-full object-cover"
+          />
+        </div>
       }
     />
   );

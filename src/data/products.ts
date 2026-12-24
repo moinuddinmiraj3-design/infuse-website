@@ -175,11 +175,17 @@ export const formatPrice = (n: number | null) =>
 
 // Product page gallery: 3 square photos per product (studio, mood, notes breakdown).
 // Files: /images/products/gallery/<slug>-<n>-<700|1254>.<avif|webp>
+// Photo 2 (the styled mood shot) is not in the gallery: it is the FAQ photo instead (moodPhotoOf).
 export const galleryOf = (p: Product) =>
-  ["studio shot", "styled shot", "notes breakdown", "6 ml bottle in hand", "12 ml bottle in hand", "15 ml bottle in hand"].map((kind, i) => ({
-    src: `/images/products/gallery/${p.slug}-${i + 1}`,
+  ([[1, "studio shot"], [3, "notes breakdown"], [4, "6 ml bottle in hand"], [5, "12 ml bottle in hand"], [6, "15 ml bottle in hand"]] as const).map(([n, kind]) => ({
+    src: `/images/products/gallery/${p.slug}-${n}`,
     alt: `${p.name} perfume oil, ${kind}`,
   }));
+
+export const moodPhotoOf = (p: Product) => ({
+  src: `/images/products/gallery/${p.slug}-2`,
+  alt: `${p.name} perfume oil with its notes, styled shot`,
+});
 
 // Related products for the product page: same audience first, then the rest.
 export const relatedTo = (p: Product, n = 4) =>

@@ -26,6 +26,7 @@ export const productPage = {
   },
   faqTitle: "{name} [FAQs]",
   placeholders: {
+    wear: "[≈ __ days of wear]",
     description: "[Description to be added]",
     notes: "[Notes to be added]",
     longevity: "[To be added]",

@@ -121,10 +121,14 @@ export default function ProductInfo({ product }: { product: Product }) {
             {sizes[size].label}
             {price !== null && ` · ${formatPrice(Math.round(price / parseFloat(sizes[size].label)))} per ml`}
           </p>
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-[13px] font-semibold text-primary">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
+            {ph.wear}
+          </p>
         </div>
       )}
 
-      <div ref={buyRef} className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3 min-[1400px]:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
+      <div ref={buyRef} className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3">
         <div className="flex h-12 items-center rounded-full border border-line">
           <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="flex h-12 w-11 items-center justify-center">
             <Icon name="minus" size={16} />
@@ -146,7 +150,7 @@ export default function ProductInfo({ product }: { product: Product }) {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className={buttonClass("outline", "col-span-2 gap-2 px-5 min-[1400px]:col-span-1")}
+          className={buttonClass("outline", "col-span-2 gap-2 px-5")}
         >
           <Icon name="whatsapp" size={18} />
           Order on WhatsApp

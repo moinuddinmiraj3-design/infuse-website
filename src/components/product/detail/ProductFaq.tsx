@@ -10,17 +10,17 @@ export default function ProductFaq({ product }: { product: Product }) {
   if (!d || !product.performance) return null;
   const { name } = product;
   const items = [
-    { q: `What does ${name} smell like?`, a: d.about.join(" ") },
-    { q: `How long does ${name} last?`, a: `${product.performance.longevity} on the skin. ${d.longevity}` },
-    { q: `How strong is ${name}?`, a: `The projection is ${product.performance.projection.toLowerCase().replace("&", "and")}. ${d.projection}` },
-    { q: `When should I wear ${name}?`, a: d.idealFor },
+    { q: "What does it smell like?", a: d.about.join(" ") },
+    { q: "How long does it last?", a: `${product.performance.longevity} on the skin. ${d.longevity}` },
+    { q: "How strong is it?", a: `The projection is ${product.performance.projection.toLowerCase().replace("&", "and")}. ${d.projection}` },
+    { q: "When should I wear it?", a: d.idealFor },
     { q: "Is this the original designer perfume?", a: `No. ${name} Perfume Oil is our own perfume oil, made to be dabbed on. It isn't poured from an original branded bottle, and we never sell it as one. Decants of original perfumes are coming soon.` },
     { q: "How do I apply a perfume oil?", a: productPage.howToApply },
   ];
   return (
     <FaqBlock
       id="product-faq"
-      title={productPage.faqTitle.replace("{name}", name)}
+      title={productPage.faqTitle}
       items={items}
       image={
         // Square photo, cropped to fill the tall frame; the bottle sits in the middle so only the sides are trimmed.

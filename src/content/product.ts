@@ -25,7 +25,7 @@ export const productPage = {
       { quote: "[A third real customer review goes here.]", name: "[Customer name]", note: "[Verified buyer]" },
     ],
   },
-  faqTitle: "{name} [FAQs]",
+  faqTitle: "What People [Ask Most]",
   // Short notes on each size card. Words in [brackets] wait for real figures.
   sizeNotes: {
     "6 ml": { badge: "Try first", wear: "≈ 60 days of wear" },

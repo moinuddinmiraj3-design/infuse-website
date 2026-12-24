@@ -70,7 +70,7 @@ export default function ProductInfo({ product }: { product: Product }) {
   const addToCart = () => add(product, qty, sizes[size]?.label);
 
   return (
-    <div>
+    <div className="max-w-[600px]">
       <div className="flex items-center justify-between gap-4">
         <nav aria-label="Breadcrumb" className="text-[13px] text-black/60">
           <Link href="/" className="hover:text-primary">Home</Link>

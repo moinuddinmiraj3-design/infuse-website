@@ -119,7 +119,7 @@ export const products: Product[] = [
       performance: { longevity: "6–10 Hours", projection: "Moderate & Elegant" },
       bestFor: ["Day & Night", "All Seasons", "Daily Wear", "Office", "Evening Outings", "Elegant Lifestyle"],
     }),
-  p("ultra-male", "Ultra Male", "men", "sweet", "Bold, sweet and built to get noticed.",
+  p("ultra-male", "JPG Ultra Male", "men", "sweet", "Bold, sweet and built to get noticed.",
     { top: ["Note"], heart: ["Note"], base: ["Note"] }, {
       blurb: "Sweet vanilla and juicy fruit lifted by lavender and warm cinnamon. Lasts **7–10 hours** with **strong, rich projection**, made for winter nights and date nights.",
       profile: "Juicy fruit and fresh lavender up front, warm cinnamon spice in the heart, then a soft, powdery vanilla finish.",
@@ -127,7 +127,7 @@ export const products: Product[] = [
       performance: { longevity: "7–10 Hours", projection: "Strong & Rich" },
       bestFor: ["Night", "Winter", "Evening Wear", "Special Occasions", "Date Night", "Gourmand Fragrance Lovers"],
     }),
-  p("le-male-elixir", "Le Male Elixir", "men", "woody", "Rich and warm with a honeyed edge.",
+  p("le-male-elixir", "JPG Le Male Elixir", "men", "woody", "Rich and warm with a honeyed edge.",
     { top: ["Note"], heart: ["Note"], base: ["Note"] }, {
       blurb: "Golden honey and rich vanilla with lavender, warm amber and a smooth tobacco finish. Lasts **8–12 hours** with **strong, rich projection**, made for winter nights and date nights.",
       profile: "Fresh lavender and a green lift up front, golden honey and amber in the heart, then deep vanilla and smooth tobacco.",

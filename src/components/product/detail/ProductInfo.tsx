@@ -84,11 +84,8 @@ export default function ProductInfo({ product }: { product: Product }) {
         )}
       </div>
 
-      <h1 className="display mt-3 text-[2.25rem] leading-[1.02] sm:text-[44px]">{product.name}</h1>
-      <div className="mt-2 flex items-baseline gap-3">
-        <p className="text-[22px] font-semibold">{priceLabel}</p>
-        <p className="text-[13px] font-medium uppercase tracking-wide text-primary">Perfume oil</p>
-      </div>
+      <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">{product.name} Perfume Oil</h1>
+      <p className="mt-2 text-[22px] font-semibold">{priceLabel}</p>
 
       <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
 

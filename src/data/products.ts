@@ -176,7 +176,7 @@ export const formatPrice = (n: number | null) =>
 // Product page gallery: 3 square photos per product (studio, mood, notes breakdown).
 // Files: /images/products/gallery/<slug>-<n>-<700|1254>.<avif|webp>
 export const galleryOf = (p: Product) =>
-  ["studio shot", "styled shot", "notes breakdown"].map((kind, i) => ({
+  ["studio shot", "styled shot", "notes breakdown", "6 ml bottle in hand", "12 ml bottle in hand", "15 ml bottle in hand"].map((kind, i) => ({
     src: `/images/products/gallery/${p.slug}-${i + 1}`,
     alt: `${p.name} perfume oil, ${kind}`,
   }));

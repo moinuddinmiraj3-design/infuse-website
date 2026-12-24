@@ -12,11 +12,19 @@ export default function ProductGallery({ images }: { images: Img[] }) {
   const [i, setI] = useState(0);
   const track = useRef<HTMLDivElement>(null);
 
+  const thumbs = useRef<HTMLDivElement>(null);
+
   const show = (n: number) => {
     const next = (n + images.length) % images.length;
     setI(next);
     const el = track.current;
     if (el) el.scrollTo({ left: el.clientWidth * next, behavior: "smooth" });
+    // Keep the active thumbnail in view when the row scrolls.
+    const row = thumbs.current;
+    const t = row?.children[next] as HTMLElement | undefined;
+    if (row && t && (t.offsetLeft < row.scrollLeft || t.offsetLeft + t.offsetWidth > row.scrollLeft + row.clientWidth)) {
+      row.scrollTo({ left: t.offsetLeft, behavior: "smooth" });
+    }
   };
 
   return (
@@ -60,7 +68,8 @@ export default function ProductGallery({ images }: { images: Img[] }) {
         </span>
       </div>
 
-      <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-5 lg:gap-2.5">
+      {/* One row of thumbnails that scrolls sideways when there are more than fit. */}
+      <div ref={thumbs} className="no-scrollbar relative mt-3 flex snap-x gap-3 overflow-x-auto lg:gap-2.5">
         {images.map((img, n) => (
           <button
             key={img.src}
@@ -68,7 +77,7 @@ export default function ProductGallery({ images }: { images: Img[] }) {
             onClick={() => show(n)}
             aria-label={`Show photo ${n + 1}`}
             aria-current={n === i}
-            className={`overflow-hidden rounded-lg border-2 transition-colors ${n === i ? "border-primary" : "border-transparent hover:border-line"}`}
+            className={`w-[calc((100%-2.25rem)/4)] shrink-0 snap-start overflow-hidden rounded-lg border-2 transition-colors sm:w-[calc((100%-3rem)/5)] lg:w-[calc((100%-0.625rem*4)/5)] ${n === i ? "border-primary" : "border-transparent hover:border-line"}`}
           >
             <Picture
               src={img.src}

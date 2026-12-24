@@ -1,6 +1,7 @@
 // Product page copy shared by every product. Product-specific details live in src/data/products.ts.
 // Words in [brackets] inside answers are placeholders waiting for real details.
 export const productPage = {
+  waHelp: { lead: "Not sure which size?", link: "Ask us on WhatsApp" },
   trust: [
     { icon: "shield", text: "No counterfeits, ever" },
     { icon: "chat", text: "Real people, real advice on WhatsApp" },

@@ -129,12 +129,12 @@ export default function ProductInfo({ product }: { product: Product }) {
       )}
 
       <div ref={buyRef} className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-3">
-        <div className="flex h-12 items-center rounded-full border border-line">
-          <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="flex h-12 w-11 items-center justify-center">
+        <div className="flex h-14 items-center rounded-full border border-line">
+          <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="flex h-14 w-11 items-center justify-center">
             <Icon name="minus" size={16} />
           </button>
           <span className="w-6 text-center text-[15px] font-medium" aria-live="polite">{qty}</span>
-          <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity" className="flex h-12 w-11 items-center justify-center">
+          <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity" className="flex h-14 w-11 items-center justify-center">
             <Icon name="plus" size={16} />
           </button>
         </div>
@@ -142,20 +142,19 @@ export default function ProductInfo({ product }: { product: Product }) {
           type="button"
           onClick={addToCart}
           disabled={!product.inStock}
-          className={buttonClass("primary", "px-5 disabled:opacity-50")}
+          className={buttonClass("primary", "!h-14 px-5 text-[17px] disabled:opacity-50")}
         >
           {!product.inStock ? "Sold Out" : price !== null ? `Add to Cart · ${formatPrice(price * qty)}` : "Add to Cart"}
         </button>
-        <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonClass("outline", "col-span-2 gap-2 px-5")}
-        >
-          <Icon name="whatsapp" size={18} />
-          Order on WhatsApp
-        </a>
       </div>
+
+      <p className="mt-3 text-center text-[13px] text-black/60">
+        {productPage.waHelp.lead}{" "}
+        <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-black/80 underline underline-offset-2 hover:text-primary">
+          <Icon name="whatsapp" size={13} />
+          {productPage.waHelp.link}
+        </a>
+      </p>
 
       <ul className="mt-4 flex flex-col gap-2 text-sm text-black/80 sm:flex-row sm:gap-6">
         {productPage.trust.map((t) => (
@@ -176,9 +175,6 @@ export default function ProductInfo({ product }: { product: Product }) {
             <p className="truncate text-sm font-semibold">{product.name}</p>
             <p className="text-[13px] text-black/60">{sizes[size]?.label}{sizes[size] ? " · " : ""}{formatPrice(price)}</p>
           </div>
-          <a href={waHref} target="_blank" rel="noopener noreferrer" tabIndex={showBar ? 0 : -1} aria-label="Order on WhatsApp" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-black/80">
-            <Icon name="whatsapp" size={18} />
-          </a>
           <button type="button" onClick={addToCart} disabled={!product.inStock} tabIndex={showBar ? 0 : -1} className={buttonClass("primary", "shrink-0 px-6 disabled:opacity-50")}>
             {product.inStock ? "Add to Cart" : "Sold Out"}
           </button>

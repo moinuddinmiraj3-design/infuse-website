@@ -14,7 +14,6 @@ export const productPage = {
   howTo: {
     eyebrow: "How to use",
     title: "How to Apply [Perfume Oil]",
-    imageNote: "Step {n} photo\n1000 × 1250 px (4:5)",
     steps: [
       { title: "Pulse points first", text: "Dab a drop on the inside of each wrist, where warm skin helps the scent open up." },
       { title: "Rub gently", text: "Press your wrists together lightly to spread the oil. A soft touch is all it needs." },

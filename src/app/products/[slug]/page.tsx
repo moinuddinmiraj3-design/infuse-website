@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { galleryOf, products, relatedTo } from "@/data/products";
 import { productPage } from "@/content/product";
 import ProductGallery from "@/components/product/detail/ProductGallery";
+import AlignToGallery from "@/components/product/detail/AlignToGallery";
 import ProductInfo from "@/components/product/detail/ProductInfo";
 import ProductDetails from "@/components/product/detail/ProductDetails";
 import ProductMoments from "@/components/product/detail/ProductMoments";
@@ -35,9 +36,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section className="px-4 pb-16 pt-4 lg:px-8 lg:pb-24 lg:pt-6">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
           <ProductGallery images={galleryOf(product)} />
-          <div className="lg:sticky lg:top-24 lg:self-start">
+          <AlignToGallery>
             <ProductInfo product={product} />
-          </div>
+          </AlignToGallery>
         </div>
       </section>
 

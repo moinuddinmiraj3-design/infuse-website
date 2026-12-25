@@ -29,7 +29,7 @@ export default function ProductGallery({ images }: { images: Img[] }) {
 
   return (
     <div>
-      <div className="relative overflow-hidden rounded-2xl bg-sand">
+      <div data-gallery-main className="relative overflow-hidden rounded-2xl bg-sand">
         <div
           ref={track}
           onScroll={(e) => {

@@ -156,10 +156,10 @@ export default function ProductInfo({ product }: { product: Product }) {
         </a>
       </p>
 
-      <ul className="mt-4 flex flex-col gap-2 text-sm text-black/80 sm:flex-row sm:gap-6">
+      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-black/80 sm:gap-x-6">
         {productPage.trust.map((t) => (
           <li key={t.text} className="flex items-center gap-2">
-            <Icon name={t.icon} size={18} className="text-primary" />
+            <Icon name={t.icon} size={18} className="shrink-0 text-primary" />
             {t.text}
           </li>
         ))}

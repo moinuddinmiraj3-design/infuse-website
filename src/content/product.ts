@@ -3,8 +3,10 @@
 export const productPage = {
   waHelp: { lead: "Not sure which size?", link: "Ask us on WhatsApp" },
   trust: [
-    { icon: "shield", text: "No counterfeits, ever" },
-    { icon: "chat", text: "Real people, real advice on WhatsApp" },
+    { icon: "shield", text: "Genuine, never fake" },
+    { icon: "timer", text: "Poured fresh for you" },
+    { icon: "truck", text: "Delivered to your door" },
+    { icon: "bottle", text: "Packed leak-proof" },
   ],
   howToApply:
     "Dab a little on your pulse points: the inside of your wrists, your neck and behind your ears. Let it sit instead of rubbing it in, so the scent stays as it should. Keep the bottle closed and away from direct sun.",

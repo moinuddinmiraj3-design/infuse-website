@@ -1,5 +1,5 @@
 // Product catalogue.
-// PLACEHOLDER DATA: prices, sizes, notes, moods and the men/women split are not final.
+// PLACEHOLDER DATA: notes, moods and the men/women split are not final.
 // Replace them with the real product content when it's ready.
 
 export type Gender = "men" | "women";
@@ -47,14 +47,14 @@ const p = (
   strength: 3,
   longevity: 3,
   image: `/images/products/${slug}`,
-  // Every scent comes in these three sizes. Prices are null until set.
+  // Every scent comes in these three sizes, at the same prices.
   sizes: [
-    { label: "6 ml", price: null },
-    { label: "12 ml", price: null },
-    { label: "15 ml", price: null },
+    { label: "6 ml", price: 490 },
+    { label: "12 ml", price: 890 },
+    { label: "15 ml", price: 1090 },
   ],
   inStock: true,
-  price: null,
+  price: 490,
   ...extra,
 });
 
@@ -190,6 +190,13 @@ export const moodPhotoOf = (p: Product) => ({
 // Related products for the product page: same audience first, then the rest.
 export const relatedTo = (p: Product, n = 4) =>
   [...products.filter((x) => x.slug !== p.slug && x.for === p.for), ...products.filter((x) => x.for !== p.for)].slice(0, n);
+
+// Card price: "৳ 490 – ৳ 1,090" across sizes, or the one price.
+export const priceRange = (p: Product) => {
+  const all = (p.sizes ?? []).map((x) => x.price).filter((x): x is number => x !== null);
+  if (all.length < 2 || Math.min(...all) === Math.max(...all)) return formatPrice(all[0] ?? p.price);
+  return `${formatPrice(Math.min(...all))} – ${formatPrice(Math.max(...all))}`;
+};
 
 // Price for a chosen size; falls back to the product price.
 export const priceOf = (p: Product, size?: string) =>

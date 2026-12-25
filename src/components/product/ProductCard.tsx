@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { formatPrice, type Product } from "@/data/products";
+import { formatPrice, priceRange, type Product } from "@/data/products";
 import { useCart } from "@/components/cart/CartProvider";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import Picture from "@/components/ui/Picture";
@@ -78,7 +78,7 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
           </Link>
         </h3>
         <p className="mt-0.5 text-sm text-black">
-          {formatPrice(product.price)}
+          {priceRange(product)}
           {product.compareAtPrice ? (
             <span className="ml-1.5 text-muted line-through">{formatPrice(product.compareAtPrice)}</span>
           ) : null}

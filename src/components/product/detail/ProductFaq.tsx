@@ -23,8 +23,8 @@ export default function ProductFaq({ product }: { product: Product }) {
       title={productPage.faqTitle}
       items={items}
       image={
-        // Fixed height on desktop so opening an answer never resizes (zooms) the photo. Square photo, cropped to fill the tall frame; the bottle sits in the middle so only the sides are trimmed.
-        <div className="aspect-[4/5] w-full overflow-hidden rounded-xl lg:aspect-auto lg:h-[860px] lg:rounded-2xl">
+        // Desktop: one fixed height (--faq-h, see FaqBlock); opening answers never changes it. Square photo, cropped to fill the tall frame; the bottle sits in the middle so only the sides are trimmed.
+        <div className="aspect-[4/5] w-full overflow-hidden rounded-xl lg:aspect-auto lg:h-[var(--faq-h,720px)] lg:rounded-2xl">
           <Picture
             {...moodPhotoOf(product)}
             widths={[700, 1254]}

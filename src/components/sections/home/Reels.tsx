@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { reels } from "@/content/home";
-import { products, formatPrice } from "@/data/products";
+import { products, priceRange } from "@/data/products";
 import Heading from "@/components/ui/Heading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Carousel from "@/components/ui/Carousel";
@@ -50,7 +50,7 @@ export default function Reels() {
                 <ImagePlaceholder className="h-14 w-12 shrink-0 rounded-md" />
                 <Link href={`/products/${p.slug}`} className="min-w-0 flex-1">
                   <p className="text-sm font-medium leading-tight">{p.name}</p>
-                  <p className="text-sm">{formatPrice(p.price)}</p>
+                  <p className="text-sm">{priceRange(p)}</p>
                 </Link>
                 <button
                   onClick={() => add(p)}

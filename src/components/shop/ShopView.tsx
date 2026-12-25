@@ -1,80 +1,83 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { products, type Gender, type Mood } from "@/data/products";
+import { products, type Gender } from "@/data/products";
+import { groups, applyFilters, type Picked } from "@/data/shopFilters";
 import { shop } from "@/content/shop";
 import ProductCard from "@/components/product/ProductCard";
 import Heading from "@/components/ui/Heading";
 import Icon from "@/components/ui/Icon";
 
-type For = "all" | Gender;
 type Sort = (typeof shop.sorts)[number]["id"];
 
-// Shop page: filters in a sticky sidebar on desktop (a slide-up panel on phones),
-// sort on the right of the top bar, product grid in the brand's card style.
-export default function ShopView({ preset = "all" }: { preset?: For }) {
-  const [who, setWho] = useState<For>(preset);
-  const [moods, setMoods] = useState<Mood[]>([]);
-  const [inStock, setInStock] = useState(false);
+// Shop page: sort and the picked filters run across the top. Below, the filter sidebar
+// (a slide-up panel on phones) and its divider start level with the first row of photos.
+export default function ShopView({ preset = "all" }: { preset?: "all" | Gender }) {
+  const start: Picked = preset === "all" ? {} : { for: [preset] };
+  const [picked, setPicked] = useState<Picked>(start);
+  const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(groups.map((g) => [g.id, g.open])));
   const [sort, setSort] = useState<Sort>("featured");
   const [panel, setPanel] = useState(false);
 
   const list = useMemo(() => {
-    const out = products.filter(
-      (p) => (who === "all" || p.for === who) && (moods.length === 0 || moods.includes(p.mood)) && (!inStock || p.inStock),
-    );
+    const out = applyFilters(products, picked);
     if (sort === "az") out.sort((a, b) => a.name.localeCompare(b.name));
     if (sort === "za") out.sort((a, b) => b.name.localeCompare(a.name));
     if (sort === "best") out.sort((a, b) => Number(b.badge === "Best Seller") - Number(a.badge === "Best Seller"));
     return out;
-  }, [who, moods, inStock, sort]);
+  }, [picked, sort]);
 
-  const toggleMood = (m: Mood) => setMoods((x) => (x.includes(m) ? x.filter((y) => y !== m) : [...x, m]));
-  const active = (who !== preset ? 1 : 0) + moods.length + (inStock ? 1 : 0);
-  const clear = () => {
-    setWho(preset);
-    setMoods([]);
-    setInStock(false);
-  };
-  const head = shop[who];
-
-  const chip = (on: boolean) =>
-    `h-10 rounded-full border px-4 text-[14px] font-medium transition-colors ${on ? "border-primary bg-primary text-secondary" : "border-line bg-transparent text-black hover:border-primary"}`;
+  const toggle = (g: string, o: string) =>
+    setPicked((x) => {
+      const on = x[g] ?? [];
+      return { ...x, [g]: on.includes(o) ? on.filter((y) => y !== o) : [...on, o] };
+    });
+  // On For Him / For Her the gender is the page itself, so its filter is hidden.
+  const shown = preset === "all" ? groups : groups.filter((g) => g.id !== "for");
+  const chips = shown.flatMap((g) => g.options.filter((o) => picked[g.id]?.includes(o.id)).map((o) => ({ g: g.id, o })));
+  const clear = () => setPicked(start);
+  const gender = picked.for?.length === 1 ? (picked.for[0] as Gender) : "all";
+  const head = shop[gender];
 
   const filters = (
-    <div className="space-y-8">
-      <fieldset>
-        <legend className="font-heading text-[17px] font-medium tracking-[-0.03em]">Shop for</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {(["all", "men", "women"] as const).map((w) => (
-            <button key={w} type="button" aria-pressed={who === w} onClick={() => setWho(w)} className={chip(who === w)}>
-              {w === "all" ? "All" : w === "men" ? "Him" : "Her"}
+    <div className="divide-y divide-line">
+      {shown.map((g) => (
+        <fieldset key={g.id} className="py-5 first:pt-0">
+          <legend className="contents">
+            <button
+              type="button"
+              aria-expanded={open[g.id]}
+              onClick={() => setOpen((x) => ({ ...x, [g.id]: !x[g.id] }))}
+              className="flex w-full items-center justify-between font-heading text-[17px] font-medium tracking-[-0.03em]"
+            >
+              <span>
+                {g.label}
+                {picked[g.id]?.length ? <span className="ml-1.5 text-primary">({picked[g.id].length})</span> : null}
+              </span>
+              <Icon name={open[g.id] ? "minus" : "plus"} size={16} />
             </button>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="font-heading text-[17px] font-medium tracking-[-0.03em]">Mood</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {shop.moods.map((m) => (
-            <button key={m.id} type="button" aria-pressed={moods.includes(m.id)} onClick={() => toggleMood(m.id)} className={chip(moods.includes(m.id))}>
-              {m.label}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="font-heading text-[17px] font-medium tracking-[-0.03em]">Availability</legend>
-        <label className="mt-3 flex cursor-pointer items-center gap-3 text-[15px]">
-          <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} className="h-5 w-5 accent-[#5B0301]" />
-          In stock only
-        </label>
-      </fieldset>
-      {active > 0 && (
-        <button type="button" onClick={clear} className="text-[14px] font-medium text-primary underline underline-offset-2">
-          Clear filters
-        </button>
-      )}
+          </legend>
+          {open[g.id] && (
+            <div className="mt-3.5 flex flex-wrap gap-2">
+              {g.options.map((o) => {
+                const on = picked[g.id]?.includes(o.id) ?? false;
+                return (
+                  <button
+                    key={o.id}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggle(g.id, o.id)}
+                    className={`h-9 rounded-full border px-3.5 text-[14px] font-medium transition-colors ${on ? "border-primary bg-primary text-secondary" : "border-line text-black hover:border-primary"}`}
+                  >
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </fieldset>
+      ))}
     </div>
   );
 
@@ -83,34 +86,54 @@ export default function ShopView({ preset = "all" }: { preset?: For }) {
       <div className="mx-auto max-w-2xl text-center">
         <Heading as="h1" text={head.title} className="text-[2.4rem] sm:text-[48px] lg:text-[60px]" />
         <p className="mt-3 text-[15px] leading-relaxed text-black/70 lg:text-base">{head.text}</p>
+        {preset !== "all" && (
+          <Link href="/shop" className="mt-3 inline-block text-[14px] font-medium text-primary underline underline-offset-2">
+            Shop all
+          </Link>
+        )}
       </div>
 
-      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:mt-14 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
-        <aside className="hidden lg:block">
-          <div className="sticky top-28">{filters}</div>
+      <div className="mt-10 flex items-start justify-between gap-3 lg:mt-14">
+        <button type="button" onClick={() => setPanel(true)} className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-line px-5 text-[14px] font-medium lg:hidden">
+          Filters{chips.length ? ` (${chips.length})` : ""}
+        </button>
+        <div className="hidden min-h-11 flex-wrap items-center gap-2 lg:flex">
+          {chips.map(({ g, o }) => (
+            <button key={g + o.id} type="button" onClick={() => toggle(g, o.id)} className="flex h-9 items-center gap-1.5 rounded-full bg-secondary px-3.5 text-[14px] font-medium hover:bg-primary hover:text-secondary" aria-label={`Remove ${o.label}`}>
+              {o.label}
+              <Icon name="close" size={14} />
+            </button>
+          ))}
+          {chips.length > 0 && (
+            <button type="button" onClick={clear} className="ml-1 text-[14px] font-medium text-primary underline underline-offset-2">
+              Clear all
+            </button>
+          )}
+        </div>
+        <label className="flex shrink-0 items-center gap-2 text-[14px]">
+          <span className="hidden text-black/60 sm:inline">Sort by</span>
+          <span className="relative">
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 appearance-none rounded-full border border-line bg-transparent pl-5 pr-11 text-[14px] font-medium outline-none hover:border-primary focus-visible:border-primary">
+              {shop.sorts.map((s) => (
+                <option key={s.id} value={s.id}>{s.label}</option>
+              ))}
+            </select>
+            <Icon name="chevronRight" size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rotate-90" />
+          </span>
+        </label>
+      </div>
+
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
+        <aside className="hidden border-r border-line pr-8 lg:block">
+          <div className="pb-6">
+            <p className="mb-5 font-heading text-[22px] font-medium leading-none tracking-[-0.04em]">Filters</p>
+            {filters}
+          </div>
         </aside>
 
-        <div>
-          <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
-            <button type="button" onClick={() => setPanel(true)} className="flex h-11 items-center gap-2 rounded-full border border-line px-5 text-[14px] font-medium lg:hidden">
-              Filters{active > 0 ? ` (${active})` : ""}
-            </button>
-            <span className="hidden lg:block" />
-            <label className="flex items-center gap-2 text-[14px]">
-              <span className="hidden text-black/60 sm:inline">Sort by</span>
-              <span className="relative">
-                <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 appearance-none rounded-full border border-line bg-transparent pl-5 pr-11 text-[14px] font-medium outline-none hover:border-primary focus-visible:border-primary">
-                  {shop.sorts.map((s) => (
-                    <option key={s.id} value={s.id}>{s.label}</option>
-                  ))}
-                </select>
-                <Icon name="chevronRight" size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rotate-90" />
-              </span>
-            </label>
-          </div>
-
+        <div className="lg:pl-10">
           {list.length ? (
-            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3 lg:gap-y-10">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3 lg:gap-y-10">
               {list.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
@@ -127,17 +150,24 @@ export default function ShopView({ preset = "all" }: { preset?: For }) {
       {/* Phones and tablets: filters slide up from the bottom */}
       <div className={`fixed inset-0 z-50 lg:hidden ${panel ? "" : "pointer-events-none"}`} aria-hidden={!panel}>
         <div onClick={() => setPanel(false)} className={`absolute inset-0 bg-black/40 transition-opacity ${panel ? "opacity-100" : "opacity-0"}`} />
-        <div role="dialog" aria-label="Filters" className={`absolute inset-x-0 bottom-0 rounded-t-2xl bg-cream-light px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 transition-transform duration-300 ${panel ? "translate-y-0" : "translate-y-full"}`}>
-          <div className="mb-6 flex items-center justify-between">
+        <div role="dialog" aria-label="Filters" className={`absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-2xl bg-cream-light transition-transform duration-300 ${panel ? "translate-y-0" : "translate-y-full"}`}>
+          <div className="flex items-center justify-between px-4 pb-4 pt-5">
             <p className="font-heading text-[22px] font-medium tracking-[-0.04em]">Filters</p>
-            <button type="button" onClick={() => setPanel(false)} aria-label="Close filters" className="p-2">
-              <Icon name="close" size={22} />
+            <div className="flex items-center gap-3">
+              {chips.length > 0 && (
+                <button type="button" onClick={clear} className="text-[14px] font-medium text-primary underline underline-offset-2">Clear all</button>
+              )}
+              <button type="button" onClick={() => setPanel(false)} aria-label="Close filters" className="p-2">
+                <Icon name="close" size={22} />
+              </button>
+            </div>
+          </div>
+          <div className="overflow-y-auto px-4">{filters}</div>
+          <div className="border-t border-line px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+            <button type="button" onClick={() => setPanel(false)} className="h-12 w-full rounded-full bg-primary font-heading text-base font-medium tracking-[-0.04em] text-secondary">
+              Show scents
             </button>
           </div>
-          {filters}
-          <button type="button" onClick={() => setPanel(false)} className="mt-8 h-12 w-full rounded-full bg-primary font-heading text-base font-medium tracking-[-0.04em] text-secondary">
-            Show scents
-          </button>
         </div>
       </div>
     </section>

@@ -3,12 +3,6 @@ export const shop = {
   all: { title: "Shop [All Scents]", text: "Perfume oils for him and her. Filter by mood and find the one that feels like you." },
   men: { title: "Shop [For Him]", text: "From fresh everyday scents to warm, bold evening oils." },
   women: { title: "Shop [For Her]", text: "Soft florals and sweet scents that stay close all day." },
-  moods: [
-    { id: "fresh", label: "Fresh" },
-    { id: "sweet", label: "Sweet" },
-    { id: "woody", label: "Woody" },
-    { id: "bold", label: "Bold" },
-  ],
   sorts: [
     { id: "featured", label: "Featured" },
     { id: "best", label: "Best sellers first" },

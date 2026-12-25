@@ -204,15 +204,17 @@ export const footer = {
       title: "Company",
       links: [
         { label: "About Infuse", href: "/about" },
+        { label: "Our promise", href: "/our-promise" },
+        { label: "Loyalty card", href: "/loyalty-card" },
         { label: "Privacy policy", href: "/privacy-policy" },
-        { label: "Terms of service", href: "/terms" },
+        { label: "Terms & conditions", href: "/terms" },
       ],
     },
     {
       title: "Help",
       links: [
         { label: "Shipping & delivery", href: "/delivery" },
-        { label: "Returns & refunds", href: "/refund-policy" },
+        { label: "Returns & exchanges", href: "/refund-policy" },
         { label: "FAQ", href: "/faq" },
         { label: "Contact us", href: "/contact" },
       ],
@@ -250,7 +252,7 @@ export const faq = {
     },
     {
       q: "What payment methods do you accept?",
-      a: "[Add the payment methods you accept.]",
+      a: "Cash on Delivery, with no extra COD fee. The delivery charge is paid in advance through bKash, and you pay the rest when your parcel arrives.",
     },
   ],
 };

@@ -10,14 +10,14 @@ export default function Faq() {
       items={faq.items}
       image={
         // Wrapper keeps the photo in the right-hand column (a <picture> on its own spills into the grid).
-        // Fixed height on desktop so opening an answer never resizes the photo.
-        <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-sand lg:aspect-auto lg:h-[780px] lg:rounded-2xl">
+        // Desktop: one fixed height (--faq-h, see FaqBlock); opening answers never changes it.
+        <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-sand lg:aspect-auto lg:h-[var(--faq-h,720px)] lg:rounded-2xl">
           <Picture
             src="/images/faq"
             widths={[800, 1254]}
             sizes="(min-width: 1024px) 50vw, 100vw"
             alt={faq.imageAlt}
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover"
           />
         </div>
       }

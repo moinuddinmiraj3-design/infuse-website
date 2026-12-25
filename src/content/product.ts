@@ -41,7 +41,7 @@ export const productPage = {
         quote: "There's something about Khamrah that makes it stand out. It's warm, sweet, and has a really distinctive character. Especially during colder days, this is the kind of fragrance I naturally reach for." },
       { lang: "bn", products: ["dior-sauvage"], bought: "Dior Sauvage", name: "Junaid Siddiqui", city: "Dhaka",
         quote: "Dior Sauvage-এর fragrance profile আমার বেশ পছন্দের। Fresh, masculine আর খুব একটা overpowering না। Daily use থেকে শুরু করে বাইরে যাওয়ার জন্যও সুন্দর একটা choice।" },
-      { lang: "en", products: ["ultra-male", "gucci-flora"], bought: "JPG Ultra Male + Gucci Flora", name: "Hasna Hena Ishrat", city: "Dhaka",
+      { lang: "en", products: ["ultra-male", "gucci-flora"], bought: "JPG Ultra Male + Gucci Flora", name: "Hasna Hena Israt", city: "Dhaka",
         quote: "I got JPG Ultra Male and Gucci Flora together, and I really liked both. JPG Ultra Male has that warm, sweet masculine vibe, while Gucci Flora feels soft, fresh, and floral. Loved how different they are from each other. Definitely happy with both choices!" },
       { lang: "en", products: ["hawas-fire", "hawas-ice"], bought: "Hawas Fire + Hawas Ice", name: "Mohmudullah Siddik", city: "Naogaon",
         quote: "I honestly like having both because they offer two completely different moods. Hawas Fire feels bold and energetic, while Hawas Ice has that fresh, clean character. A great combination when you don't want to stick to just one type of fragrance." },

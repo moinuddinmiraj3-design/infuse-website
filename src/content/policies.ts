@@ -41,6 +41,7 @@ export const delivery: Policy = {
       blocks: [
         {
           list: [
+            "Delivery charge: ৳80 inside Dhaka and ৳140 outside Dhaka.",
             "Cash on Delivery comes with no additional COD fee.",
             "Delivery charges must be paid in advance through bKash.",
             "The remaining product amount can be paid to the delivery representative upon receiving the parcel.",
@@ -345,7 +346,7 @@ export const terms: Policy = {
         {
           list: [
             "Cash on Delivery (COD) is available across our delivery areas, with no additional COD fee.",
-            "The delivery charge must be paid in advance through bKash. The rest of the product amount is paid to the delivery representative when you receive your parcel.",
+            "The delivery charge is ৳80 inside Dhaka and ৳140 outside Dhaka, paid in advance through bKash. The rest of the product amount is paid to the delivery representative when you receive your parcel.",
             "Customers with a history of unsuccessful deliveries, parcel refusals or unresponsive behaviour may need to pay the full amount in advance before their order is dispatched.",
           ],
         },

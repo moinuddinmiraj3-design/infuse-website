@@ -27,6 +27,7 @@ export const faqPage = {
     {
       title: "Delivery",
       items: [
+        { q: "How much is delivery?", a: "৳80 inside Dhaka and ৳140 outside Dhaka, paid in advance through bKash. Delivery usually takes 48 to 72 hours after your order is confirmed." },
         { q: "If I've already paid the delivery charge, do I pay it again?", a: "No. Once the delivery charge is paid, there's nothing more to pay for delivery when the parcel arrives." },
         { q: "What happens if I refuse the parcel or can't be reached?", a: "Once an order is dispatched, we expect you to receive it. Refusing a parcel or being unreachable during delivery may mean Cash on Delivery isn't offered on your future orders." },
       ],

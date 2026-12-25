@@ -248,7 +248,7 @@ export const faq = {
     },
     {
       q: "How long does delivery take?",
-      a: "[Add delivery areas, charges and how long delivery takes inside and outside Dhaka.]",
+      a: "Delivery usually takes 48 to 72 hours after your order is confirmed, anywhere in Bangladesh. The charge is ৳80 inside Dhaka and ৳140 outside Dhaka, paid in advance through bKash.",
     },
     {
       q: "What payment methods do you accept?",

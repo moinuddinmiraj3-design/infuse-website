@@ -10,7 +10,7 @@ export const productPage = {
   ],
   howToApply:
     "Dab a little on your pulse points: the inside of your wrists, your neck and behind your ears. Let it sit instead of rubbing it in, so the scent stays as it should. Keep the bottle closed and away from direct sun.",
-  delivery: "[Delivery areas, time and charges to be added.] [Payment methods to be added.]",
+  delivery: "Delivery anywhere in Bangladesh, usually within 48 to 72 hours after your order is confirmed. ৳80 inside Dhaka, ৳140 outside Dhaka, paid in advance through bKash. Pay for the perfume in cash when it arrives, with no extra COD fee.",
   relatedTitle: "You May [Also Like]",
   // How-to-apply band after the details: one photo per step, same on every product page.
   howTo: {

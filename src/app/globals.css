@@ -76,14 +76,29 @@ body {
   letter-spacing: 0;
 }
 
-/* Reviews: each new quote fades and rises in softly instead of swapping instantly. */
+/* Reviews: each word of the new quote rises from behind its own mask, so every line slides up into place. */
+.review-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.15em 0;
+  margin: -0.15em 0;
+}
+.review-rise {
+  display: inline-block;
+  animation: review-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+@keyframes review-rise {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
 @keyframes review-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 .review-fade {
-  animation: review-in 0.45s ease-out both;
+  animation: review-in 0.5s ease-out 0.3s both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .review-fade { animation-duration: 0.01s; }
+  .review-rise, .review-fade { animation-duration: 0.01s; animation-delay: 0s; }
 }

@@ -21,8 +21,8 @@ export default function FaqBlock({
 
   return (
     <section className="px-4 pb-16 lg:px-8 lg:pb-28">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2 lg:gap-8">
-        <div className="flex flex-col justify-center lg:px-10 lg:py-12 xl:px-20">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-2 lg:gap-8">
+        <div className="flex flex-col lg:px-10 lg:py-12 xl:px-20">
           <Heading text={title} className="text-center text-[2.4rem] sm:text-[48px] lg:text-[56px]" />
 
           <ul className="mt-6 lg:mt-8">

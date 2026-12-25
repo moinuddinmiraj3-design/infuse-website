@@ -14,7 +14,7 @@ export default function Faq() {
           widths={[800, 1254]}
           sizes="(min-width: 1024px) 50vw, 100vw"
           alt={faq.imageAlt}
-          className="aspect-[4/3] w-full rounded-xl bg-sand object-cover object-center lg:aspect-auto lg:h-full lg:min-h-[720px] lg:rounded-2xl"
+          className="aspect-[4/3] w-full rounded-xl bg-sand object-cover object-center lg:aspect-auto lg:h-[860px] lg:rounded-2xl"
         />
       }
     />

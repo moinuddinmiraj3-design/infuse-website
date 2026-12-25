@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <ProductDetails product={product} />
       </section>
 
-      <ProductMoments product={product} />
+      <ProductMoments />
       <ProductMarquee product={product} />
       <ProductReviews />
 

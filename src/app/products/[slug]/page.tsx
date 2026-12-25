@@ -47,7 +47,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <ProductMoments />
       <ProductMarquee product={product} />
-      <ProductReviews />
+      <ProductReviews slug={product.slug} />
 
       <section className="px-4 pb-16 lg:px-8 lg:pb-28">
         <Heading text={productPage.relatedTitle} className="text-center text-[2rem] sm:text-[40px] lg:text-[44px]" />

@@ -4,9 +4,9 @@ export const productPage = {
   waHelp: { lead: "Not sure which size?", link: "Ask us on WhatsApp" },
   trust: [
     { icon: "shield", text: "Genuine, never fake" },
-    { icon: "timer", text: "Poured fresh for you" },
-    { icon: "truck", text: "Delivered to your door" },
-    { icon: "bottle", text: "Packed leak-proof" },
+    { icon: "timer", text: "Poured fresh" },
+    { icon: "truck", text: "Home delivery" },
+    { icon: "bottle", text: "Leak-proof pack" },
   ],
   howToApply:
     "Dab a little on your pulse points: the inside of your wrists, your neck and behind your ears. Let it sit instead of rubbing it in, so the scent stays as it should. Keep the bottle closed and away from direct sun.",
@@ -60,9 +60,9 @@ export const productPage = {
   faqTitle: "What People [Ask Most]",
   // Short notes on each size card. Words in [brackets] wait for real figures.
   sizeNotes: {
-    "6 ml": { badge: "Try first", wear: "≈ 60 days of wear" },
-    "12 ml": { badge: "", wear: "[≈ __ days of wear]" },
-    "15 ml": { badge: "Best value", wear: "[≈ __ days of wear]" },
+    "6 ml": { badge: "Try first", wear: "≈ 45 days of wear" },
+    "12 ml": { badge: "", wear: "≈ 90 days of wear" },
+    "15 ml": { badge: "Best value", wear: "≈ 120 days of wear" },
   },
   placeholders: {
     description: "[Description to be added]",

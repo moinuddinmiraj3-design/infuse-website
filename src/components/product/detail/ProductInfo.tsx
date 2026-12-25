@@ -156,9 +156,9 @@ export default function ProductInfo({ product }: { product: Product }) {
         </a>
       </p>
 
-      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-black/80 sm:gap-x-6">
+      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-black/80 sm:gap-x-6 xl:flex xl:flex-nowrap xl:justify-between xl:gap-x-3">
         {productPage.trust.map((t) => (
-          <li key={t.text} className="flex items-center gap-2">
+          <li key={t.text} className="flex items-center gap-2 xl:whitespace-nowrap">
             <Icon name={t.icon} size={18} className="shrink-0 text-primary" />
             {t.text}
           </li>

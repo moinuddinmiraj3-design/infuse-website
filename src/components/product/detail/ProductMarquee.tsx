@@ -7,8 +7,8 @@ export default function ProductMarquee({ product }: { product: Product }) {
     <div className="flex shrink-0 items-center" aria-hidden={hidden}>
       {words.map((w) => (
         <span key={w} className="flex items-center whitespace-nowrap">
-          <span className="display text-[2.5rem] leading-none sm:text-[60px] lg:text-[80px]">{w}</span>
-          <span className="mx-5 h-2 w-2 rounded-full bg-primary sm:mx-9 sm:h-3 sm:w-3" />
+          <span className="display text-[2.5rem] leading-none text-primary sm:text-[60px] lg:text-[80px]">{w}</span>
+          <span className="mx-5 h-2 w-2 rounded-full bg-black sm:mx-9 sm:h-3 sm:w-3" />
         </span>
       ))}
     </div>

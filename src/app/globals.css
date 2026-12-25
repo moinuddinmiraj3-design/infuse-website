@@ -79,10 +79,15 @@ body {
 /* Reviews: each word of the new quote rises from behind its own mask, so every line slides up into place. */
 .review-mask {
   display: inline-block;
-  overflow: hidden;
   vertical-align: top;
-  padding: 0.15em 0;
-  margin: -0.15em 0;
+  padding: 0.2em 0.1em;
+  margin: -0.2em -0.1em;
+  /* Clips only while the word rises, then lets go so no letter tops or tails are ever cut. */
+  animation: review-unclip 0.85s linear both;
+}
+@keyframes review-unclip {
+  0%, 99% { clip-path: inset(0); }
+  100% { clip-path: none; }
 }
 .review-rise {
   display: inline-block;
@@ -100,5 +105,5 @@ body {
   animation: review-in 0.5s ease-out 0.3s both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .review-rise, .review-fade { animation-duration: 0.01s; animation-delay: 0s; }
+  .review-mask, .review-rise, .review-fade { animation-duration: 0.01s; animation-delay: 0s; }
 }

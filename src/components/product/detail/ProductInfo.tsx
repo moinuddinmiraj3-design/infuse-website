@@ -172,7 +172,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       >
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{product.name}</p>
+            <p className="text-sm font-semibold leading-tight">{product.name}</p>
             <p className="text-[13px] text-black/60">{sizes[size]?.label}{sizes[size] ? " · " : ""}{formatPrice(price)}</p>
           </div>
           <button type="button" onClick={addToCart} disabled={!product.inStock} tabIndex={showBar ? 0 : -1} className={buttonClass("primary", "shrink-0 px-6 disabled:opacity-50")}>

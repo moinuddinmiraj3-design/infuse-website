@@ -47,6 +47,8 @@ export const productPage = {
         quote: "I honestly like having both because they offer two completely different moods. Hawas Fire feels bold and energetic, while Hawas Ice has that fresh, clean character. A great combination when you don't want to stick to just one type of fragrance." },
       { lang: "bn", products: ["hawas-fire", "vampire-blood", "blueberry-musk"], bought: "Hawas Fire + Vampire Blood + Blueberry Musk", name: "Imrul Kayes", city: "Dhaka",
         quote: "তিনটা fragrance-ই তিন রকম। একটা fresh, একটা একটু intense, আরেকটা sweet side-এর। একই ধরনের scent বারবার ব্যবহার করতে হয় না, এই ব্যাপারটাই combo-টা আমার কাছে interesting মনে হয়েছে।" },
+      { lang: "en", products: ["ultra-male"], bought: "JPG Ultra Male", name: "Ashfaque Uddin", city: "Dhaka",
+        quote: "If you enjoy sweet, attention-grabbing fragrances, this is definitely worth exploring. JPG Ultra Male has that playful yet masculine character. I think its warm, sweet profile works particularly well during winter." },
       { lang: "en", products: ["khamrah"], bought: "Khamrah", name: "Imran Shah", city: "Dhaka",
         quote: "Khamrah has that rich, warm sweetness that makes it feel especially comforting in winter. I usually prefer fragrances with a little more depth during colder weather, and this one fits that mood perfectly." },
       { lang: "en", products: ["hawas-fire", "vampire-blood", "blueberry-musk"], bought: "Hawas Fire + Vampire Blood + Blueberry Musk", name: "Supan Saha", city: "Dhaka",

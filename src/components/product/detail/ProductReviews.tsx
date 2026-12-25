@@ -19,7 +19,7 @@ export default function ProductReviews({ slug }: { slug: string }) {
   return (
     <section className="px-4 py-16 text-center lg:px-8 lg:py-28">
       <Eyebrow className="justify-center" icon={<Icon name="star" size={16} className="text-primary" />}>{eyebrow}</Eyebrow>
-      <blockquote className="mx-auto mt-8 flex min-h-[19rem] max-w-4xl flex-col justify-end sm:min-h-[17rem]" aria-live="polite">
+      <blockquote key={i} className="review-fade mx-auto mt-8 max-w-4xl" aria-live="polite">
         <p lang={r.lang} className="display text-[1.5rem] leading-[1.3] sm:text-[30px] lg:text-[36px]">“{r.quote}”</p>
         <footer className="mt-8">
           <p className="text-[15px] font-semibold">{r.name}, {r.city}</p>

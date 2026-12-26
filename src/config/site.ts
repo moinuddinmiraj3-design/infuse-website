@@ -2,8 +2,7 @@
 export const site = {
   name: "Infuse Fragrance",
   copyrightYear: 2026,
-  // TODO: add the WhatsApp number with country code, no + or spaces, e.g. "8801XXXXXXXXX"
-  whatsappNumber: "",
+  whatsappNumber: "8801611828164",
   whatsappMessage: "Hi Infuse! I need help choosing a perfume.",
   social: {
     facebook: "#",

@@ -33,7 +33,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
-      <section className="px-4 pb-16 pt-4 lg:px-8 lg:pb-24 lg:pt-6">
+      <section className="px-4 pb-16 pt-4 lg:px-8 lg:pb-28 lg:pt-6">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1fr)] lg:gap-14 xl:gap-20">
           <ProductGallery images={galleryOf(product)} />
           <AlignToGallery>
@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </section>
 
-      <section aria-label="Product details" className="px-4 pb-16 lg:px-8 lg:pb-24">
+      <section aria-label="Product details" className="px-4 pb-16 lg:px-8 lg:pb-28">
         <ProductDetails product={product} />
       </section>
 

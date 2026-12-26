@@ -23,6 +23,14 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M5 20c1.2-3.5 3.8-5 7-5s5.8 1.5 7 5" />
     </>
   ),
+  phone: <path d="M6.6 3.5h2.6l1.5 4-2 1.3a11 11 0 0 0 5.5 5.5l1.3-2 4 1.5v2.6a2 2 0 0 1-2.1 2A16 16 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z" strokeLinejoin="round" />,
+  pin: (
+    <>
+      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" strokeLinejoin="round" />
+      <circle cx="12" cy="10" r="2.3" />
+    </>
+  ),
+  note: <path d="M5 4.5h14v15H5zM8.5 9h7M8.5 12.5h7M8.5 16h4" strokeLinejoin="round" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   eye: (

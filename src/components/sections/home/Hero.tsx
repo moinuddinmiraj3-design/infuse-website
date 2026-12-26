@@ -29,7 +29,10 @@ export default function Hero() {
   return (
     <section className="px-4 lg:px-8" aria-roledescription="carousel" aria-label="Featured">
       <div className="relative h-[78svh] min-h-[520px] overflow-hidden rounded-2xl lg:rounded-[20px] lg:h-[calc(100svh-110px)] lg:min-h-[640px]">
-        {slides.map((s, n) => (
+        {slides.map((s, n) => {
+          // The first slide's title is the page's main heading (one h1 for search engines).
+          const Title = n === 0 ? "h1" : "h2";
+          return (
           <div
             key={n}
             role="group"
@@ -42,20 +45,21 @@ export default function Hero() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-16 flex flex-col items-center px-4 text-center sm:bottom-20">
               <Eyebrow light className="mb-3">{s.eyebrow}</Eyebrow>
-              <h2 className="display text-balance max-w-[22ch] text-[clamp(1.6rem,7.8vw,1.9rem)] leading-[1.06] sm:text-[60px] sm:max-w-[22ch] lg:max-w-[24ch] lg:text-[76px]">
+              <Title className="display text-balance max-w-[22ch] text-[clamp(1.6rem,7.8vw,1.9rem)] leading-[1.06] sm:text-[60px] sm:max-w-[22ch] lg:max-w-[24ch] lg:text-[76px]">
                 {/* "\n" in a title forces the line break; every hook is written to sit on two lines */}
                 {s.title.split("\n").map((line, k) => (
                   <span key={k} className="block text-secondary">
                     {line}
                   </span>
                 ))}
-              </h2>
+              </Title>
               <Button href={s.cta.href} variant="cream" className="mt-8">
                 {s.cta.label}
               </Button>
             </div>
           </div>
-        ))}
+          );
+        })}
 
         <div className="absolute bottom-5 right-5 flex items-center gap-3 text-secondary">
           <button onClick={() => go(-1)} aria-label="Previous slide" className="p-1 hover:opacity-70">

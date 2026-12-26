@@ -73,7 +73,6 @@ export const delivery: Policy = {
         { p: "Customers with a history of unsuccessful deliveries may be required to make full advance payment for subsequent orders." },
       ],
     },
-    // 05–10: drafted with the reference site's practices as a starting point. Infuse to confirm the times and rules.
     {
       n: "05",
       heading: "How long it takes",
@@ -119,6 +118,13 @@ export const delivery: Policy = {
         { p: "We deliver everywhere in Bangladesh. We don't ship outside Bangladesh at the moment." },
       ],
     },
+    {
+      n: "11",
+      heading: "Shop pickup",
+      blocks: [
+        { p: "We're an online store for now, so pickup isn't available yet. Our first Infuse store is on the way, and we'll add pickup details here as soon as it opens." },
+      ],
+    },
   ],
 };
 
@@ -150,7 +156,7 @@ export const returns: Policy = {
       n: "02",
       heading: "Return & exchange policy",
       blocks: [
-        { sub: "Returns", p: "If a product arrives damaged or defective, INFUSE FRAGRANCE will arrange an appropriate return solution after verifying the complaint and supporting video evidence within the 7-day window." },
+        { sub: "Returns", p: "If a product arrives damaged or defective, Infuse Fragrance will arrange an appropriate return solution after verifying the complaint and supporting video evidence within the 7-day window." },
         { sub: "Exchanges", p: "If an incorrect product is delivered due to an error on our end, we will arrange an exchange at no additional product cost after verification." },
         { sub: "Please note", p: "" },
         {
@@ -230,7 +236,7 @@ export const promise: Policy = {
   label: "Our promise",
   title: "No Fake Perfumes. [Just the Real Fragrance Experience.]",
   eyebrow: "Brand announcement",
-  intro: "At INFUSE FRAGRANCE, we believe fragrance is more than just a scent. It's an expression of personality, confidence and culture. That's why we are committed to offering two fragrance experiences.",
+  intro: "At Infuse Fragrance, we believe fragrance is more than just a scent. It's an expression of personality, confidence and culture. That's why we are committed to offering two fragrance experiences.",
   related: { label: "Shipping & delivery", href: "/delivery" },
   sections: [
     {
@@ -248,11 +254,11 @@ export const promise: Policy = {
       heading: "Our promise",
       blocks: [
         { p: "We do not sell counterfeit perfumes or present fake products as originals." },
-        { p: "Whether you choose our premium perfume oils or decants of original fragrances, we want you to shop with confidence and enjoy your fragrance journey with INFUSE FRAGRANCE." },
+        { p: "Whether you choose our premium perfume oils or decants of original fragrances, we want you to shop with confidence and enjoy your fragrance journey with Infuse Fragrance." },
       ],
     },
   ],
-  closing: { thanks: "Discover your fragrance. Express your culture.", tagline: "Welcome to INFUSE FRAGRANCE. Fragrance By The Culture, For The Culture." },
+  closing: { thanks: "Discover your fragrance. Express your culture.", tagline: "Welcome to Infuse Fragrance. Fragrance by the culture, for the culture." },
 };
 
 export const loyalty: Policy = {
@@ -260,7 +266,7 @@ export const loyalty: Policy = {
   label: "Loyalty card",
   title: "Loyalty Card [Terms & Conditions]",
   eyebrow: "A note of gratitude",
-  intro: "At INFUSE FRAGRANCE, we appreciate every customer who chooses to be part of our fragrance journey. As a token of our gratitude, we offer a complimentary 6ML perfume gift with every fourth qualifying order.",
+  intro: "At Infuse Fragrance, we appreciate every customer who chooses to be part of our fragrance journey. As a token of our gratitude, we offer a complimentary 6 ml perfume gift with every fourth qualifying order.",
   related: { label: "Shipping & delivery", href: "/delivery" },
   sections: [
     {
@@ -268,9 +274,9 @@ export const loyalty: Policy = {
       blocks: [
         {
           list: [
-            "Place 3 successful orders with INFUSE FRAGRANCE.",
+            "Place 3 successful orders with Infuse Fragrance.",
             "Complete your first, second and third orders.",
-            "Receive a complimentary 6ML perfume gift with your fourth qualifying order.",
+            "Receive a complimentary 6 ml perfume gift with your fourth qualifying order.",
             "Continue enjoying the same reward cycle with every 3 additional successful orders.",
           ],
         },
@@ -283,7 +289,7 @@ export const loyalty: Policy = {
       n: "04",
       heading: "Reward eligibility",
       blocks: [
-        { p: "After completing 3 successful orders, customers will receive one complimentary 6ML perfume gift with their fourth qualifying order." },
+        { p: "After completing 3 successful orders, customers will receive one complimentary 6 ml perfume gift with their fourth qualifying order." },
         { p: "The reward cycle will repeat after every 3 additional successful orders." },
       ],
     },
@@ -291,20 +297,20 @@ export const loyalty: Policy = {
       n: "05",
       heading: "Customer's choice of gift",
       blocks: [
-        { p: "Customers are free to choose their preferred 6ML fragrance as their complimentary loyalty gift." },
+        { p: "Customers are free to choose their preferred 6 ml fragrance as their complimentary loyalty gift." },
         { p: "If the selected fragrance is temporarily out of stock, customers will have two options:" },
-        { list: ["Wait until their preferred fragrance becomes available again.", "Choose another 6ML fragrance from our currently available collection."] },
-        { p: "INFUSE FRAGRANCE will provide an updated list of available fragrances to help customers make their selection." },
+        { list: ["Wait until their preferred fragrance becomes available again.", "Choose another 6 ml fragrance from our currently available collection."] },
+        { p: "Infuse Fragrance will provide an updated list of available fragrances to help customers make their selection." },
       ],
     },
-    { n: "06", heading: "Gift delivery", blocks: [{ p: "The complimentary 6ML perfume gift will be included with the customer's qualifying fourth order." }] },
+    { n: "06", heading: "Gift delivery", blocks: [{ p: "The complimentary 6 ml perfume gift will be included with the customer's qualifying fourth order." }] },
     { n: "07", heading: "No cash alternative", blocks: [{ p: "The complimentary gift cannot be exchanged for cash or converted into a monetary discount." }] },
-    { n: "08", heading: "Order verification", blocks: [{ p: "INFUSE FRAGRANCE reserves the right to verify previous order records before issuing any loyalty reward." }] },
+    { n: "08", heading: "Order verification", blocks: [{ p: "Infuse Fragrance reserves the right to verify previous order records before issuing any loyalty reward." }] },
   ],
   closing: {
     thanks: "A little gift. A lot of gratitude.",
-    text: "Your trust means everything to us. Thank you for choosing INFUSE FRAGRANCE and being part of our journey.",
-    tagline: "Fragrance By The Culture, For The Culture.",
+    text: "Your trust means everything to us. Thank you for choosing Infuse Fragrance and being part of our journey.",
+    tagline: "Fragrance by the culture, for the culture.",
   },
 };
 
@@ -314,14 +320,14 @@ export const terms: Policy = {
   label: "Terms & conditions",
   title: "Terms [& Conditions]",
   eyebrow: "Shopping with Infuse",
-  intro: "These terms cover every order placed with INFUSE FRAGRANCE. Please read them, along with our shipping, returns and loyalty card policies, before you order.",
+  intro: "These terms cover every order placed with Infuse Fragrance. Please read them, along with our shipping, returns and loyalty card policies, before you order.",
   related: { label: "Privacy policy", href: "/privacy-policy" },
   sections: [
     {
       n: "01",
       heading: "Who we are",
       blocks: [
-        { p: "This website is run by INFUSE FRAGRANCE, a fragrance brand in Bangladesh. When you place an order with us, you agree to these terms and to the policies linked on this page." },
+        { p: "This website is run by Infuse Fragrance, an online fragrance brand in Bangladesh. When you place an order with us, you agree to these terms and to the policies linked on this page." },
       ],
     },
     {
@@ -331,7 +337,7 @@ export const terms: Policy = {
         { p: "We offer two fragrance experiences:" },
         {
           list: [
-            "Premium perfume oils: our own perfume oils, made to be dabbed on. They are not original designer perfumes, and we never sell them as such.",
+            "Premium perfume oils: carefully selected, premium-quality perfume oils. They are not original designer perfumes, and we never sell them as such.",
             "Decants of original perfumes: smaller bottles poured from original branded perfumes. Our decants are coming soon.",
           ],
         },
@@ -418,7 +424,7 @@ export const terms: Policy = {
       n: "11",
       heading: "Our content",
       blocks: [
-        { p: "The INFUSE FRAGRANCE name, logo, product photos and text on this website belong to us. Please don't copy or reuse them without our written permission." },
+        { p: "The Infuse Fragrance name, logo, product photos and text on this website belong to us. Please don't copy or reuse them without our written permission." },
       ],
     },
     {
@@ -431,7 +437,7 @@ export const terms: Policy = {
     {
       n: "13",
       heading: "Questions",
-      blocks: [{ p: "If anything here is unclear, message us on WhatsApp before you order and we'll explain." }],
+      blocks: [{ p: "If anything here is unclear, ask us before you order and we'll explain. Message us on WhatsApp or call +880 1611-828164, or email infusefragrancebd@gmail.com. We reply every day, 9 AM to 11 PM." }],
     },
   ],
 };
@@ -521,7 +527,7 @@ export const privacy: Policy = {
       n: "08",
       heading: "Your choices",
       blocks: [
-        { p: "You can ask us to show, correct or delete the personal information we hold about you by messaging us on WhatsApp. If we delete your order history, any loyalty card progress linked to it will be lost." },
+        { p: "You can ask us to show, correct or delete the personal information we hold about you by messaging us on WhatsApp or emailing infusefragrancebd@gmail.com. If we delete your order history, any loyalty card progress linked to it will be lost." },
       ],
     },
     {
@@ -539,7 +545,7 @@ export const privacy: Policy = {
     {
       n: "11",
       heading: "Contact us",
-      blocks: [{ p: "For any question about your information, message us on WhatsApp." }],
+      blocks: [{ p: "For any question about your information: Message us on WhatsApp or call +880 1611-828164, or email infusefragrancebd@gmail.com. We reply every day, 9 AM to 11 PM." }],
     },
   ],
 };

@@ -7,7 +7,7 @@ import Picture from "@/components/ui/Picture";
 export default function ProductMoments() {
   const h = productPage.howTo;
   return (
-    <section className="pb-16 lg:pb-24">
+    <section className="pb-16 lg:pb-28">
       <div className="px-4 text-center">
         <Eyebrow className="justify-center">{h.eyebrow}</Eyebrow>
         <Heading text={h.title} className="mt-3 text-[2.1rem] sm:text-[44px] lg:text-[48px]" />

@@ -50,7 +50,6 @@ export default function Header() {
 
         {/* Right: actions */}
         <div className="flex items-center justify-end gap-0.5">
-          <span className="mr-2 hidden text-[13px] font-medium text-black lg:inline">BDT ৳</span>
           <Link href="/search" aria-label="Search" className="hidden p-2 text-black hover:text-primary sm:block">
             <Icon name="search" size={21} />
           </Link>

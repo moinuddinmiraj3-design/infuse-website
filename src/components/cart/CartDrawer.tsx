@@ -31,7 +31,7 @@ export default function CartDrawer() {
       <aside
         role="dialog"
         aria-label="Your cart"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-cream-light shadow-2xl transition-transform duration-300 ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-cream-light transition-[transform,box-shadow] duration-300 ${isOpen ? "translate-x-0 shadow-2xl" : "translate-x-full shadow-none"}`}
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="text-xl font-medium text-primary">Your cart ({count})</h2>
@@ -96,7 +96,7 @@ export default function CartDrawer() {
                 <span>Subtotal</span>
                 <span className="font-semibold">{formatPrice(subtotal || null)}</span>
               </div>
-              <p className="mb-4 text-xs text-muted">Delivery is calculated at checkout.</p>
+              <p className="mb-4 text-xs text-muted">Delivery: ৳80 inside Dhaka, ৳140 outside Dhaka. Cash on delivery.</p>
               <Link href="/checkout" onClick={close} className={buttonClass("primary", "w-full")}>
                 Checkout
               </Link>

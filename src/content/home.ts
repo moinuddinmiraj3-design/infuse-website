@@ -192,8 +192,8 @@ export const footer = {
     {
       title: "Shop",
       links: [
-        { label: "Best sellers", href: "/shop?sort=best" },
-        { label: "New in", href: "/shop?sort=new" },
+        { label: "Best sellers", href: "/shop/best-sellers" },
+        { label: "New in", href: "/shop/new-in" },
         { label: "For him", href: "/shop/men" },
         { label: "For her", href: "/shop/women" },
         { label: "Combos", href: "/shop/combos" },

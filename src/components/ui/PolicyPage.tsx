@@ -11,7 +11,7 @@ import Icon from "@/components/ui/Icon";
 // then one readable column of numbered sections, and a short help block at the end.
 export default function PolicyPage({ policy }: { policy: Policy }) {
   return (
-    <article className="px-4 pb-20 pt-6 lg:px-8 lg:pb-28 lg:pt-10">
+    <article className="px-4 pb-16 pt-6 lg:px-8 lg:pb-28 lg:pt-10">
       <nav aria-label="Breadcrumb" className="mx-auto max-w-3xl text-[13px] text-black/60">
         <Link href="/" className="hover:text-primary">Home</Link>
         <span className="mx-2">/</span>

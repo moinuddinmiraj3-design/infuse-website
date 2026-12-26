@@ -1,10 +1,10 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { priceOf, type Product } from "@/data/products";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { priceOf, products, type Product } from "@/data/products";
 
 // One line per product + size. key = "<slug>|<size>".
-type CartItem = { key: string; product: Product; size?: string; qty: number };
+export type CartItem = { key: string; product: Product; size?: string; qty: number };
 
 type CartContextValue = {
   items: CartItem[];
@@ -15,13 +15,41 @@ type CartContextValue = {
   close: () => void;
   add: (product: Product, qty?: number, size?: string) => void;
   setQty: (key: string, qty: number) => void;
+  clear: () => void;
+  hydrated: boolean;
 };
+
+// The cart is kept in the browser, so it survives a reload or a closed tab.
+const STORE = "infuse-cart";
 
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const loaded = useRef(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE) ?? "[]") as { slug: string; size?: string; qty: number }[];
+      const restored = saved.flatMap(({ slug, size, qty }) => {
+        const product = products.find((p) => p.slug === slug);
+        return product && qty > 0 ? [{ key: `${slug}|${size ?? ""}`, product, size, qty }] : [];
+      });
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reading browser storage after mount
+      if (restored.length) setItems(restored);
+    } catch {}
+    loaded.current = true;
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded.current) return;
+    try {
+      localStorage.setItem(STORE, JSON.stringify(items.map(({ product, size, qty }) => ({ slug: product.slug, size, qty }))));
+    } catch {}
+  }, [items]);
 
   const add = useCallback((product: Product, qty = 1, size = product.sizes?.[0]?.label) => {
     const key = `${product.slug}|${size ?? ""}`;
@@ -49,8 +77,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       close: () => setIsOpen(false),
       add,
       setQty,
+      clear: () => setItems([]),
+      hydrated,
     }),
-    [items, isOpen, add, setQty],
+    [items, isOpen, add, setQty, hydrated],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -13,8 +13,11 @@ type Sort = (typeof shop.sorts)[number]["id"];
 
 // Shop page: sort and the picked filters run across the top. Below, the filter sidebar
 // (a slide-up panel on phones) and its divider start level with the first row of photos.
-export default function ShopView({ preset = "all" }: { preset?: "all" | Gender }) {
-  const start: Picked = preset === "all" ? {} : { for: [preset] };
+type Preset = "all" | Gender | "best" | "new";
+const highlight = (p: Preset): p is "best" | "new" => p === "best" || p === "new";
+
+export default function ShopView({ preset = "all" }: { preset?: Preset }) {
+  const start: Picked = preset === "all" ? {} : highlight(preset) ? { pick: [preset] } : { for: [preset] };
   const [picked, setPicked] = useState<Picked>(start);
   const [open, setOpen] = useState<Record<string, boolean>>(() => Object.fromEntries(groups.map((g) => [g.id, g.open])));
   const [sort, setSort] = useState<Sort>("featured");
@@ -33,12 +36,13 @@ export default function ShopView({ preset = "all" }: { preset?: "all" | Gender }
       const on = x[g] ?? [];
       return { ...x, [g]: on.includes(o) ? on.filter((y) => y !== o) : [...on, o] };
     });
-  // On For Him / For Her the gender is the page itself, so its filter is hidden.
-  const shown = preset === "all" ? groups : groups.filter((g) => g.id !== "for");
+  // On For Him / For Her the gender is the page itself, and on Best sellers / New in the
+  // highlight is, so that filter group is hidden.
+  const shown = preset === "all" ? groups : groups.filter((g) => g.id !== (highlight(preset) ? "pick" : "for"));
   const chips = shown.flatMap((g) => g.options.filter((o) => picked[g.id]?.includes(o.id)).map((o) => ({ g: g.id, o })));
   const clear = () => setPicked(start);
   const gender = picked.for?.length === 1 ? (picked.for[0] as Gender) : "all";
-  const head = shop[gender];
+  const head = highlight(preset) ? shop[preset] : shop[gender];
 
   const filters = (
     <div className="divide-y divide-line">
@@ -82,7 +86,7 @@ export default function ShopView({ preset = "all" }: { preset?: "all" | Gender }
   );
 
   return (
-    <section className="px-4 pb-16 pt-8 lg:px-8 lg:pb-24 lg:pt-12">
+    <section className="px-4 pb-16 pt-8 lg:px-8 lg:pb-28 lg:pt-12">
       <div className="mx-auto max-w-2xl text-center">
         <Heading as="h1" text={head.title} className="text-[2.4rem] sm:text-[48px] lg:text-[60px]" />
         <p className="mt-3 text-[15px] leading-relaxed text-black/70 lg:text-base">{head.text}</p>

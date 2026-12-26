@@ -46,7 +46,13 @@ export const about = {
   peers: {
     eyebrow: "How we see others",
     title: "Peers, Not [Competitors]",
-    text: "We don't see other fragrance sellers as competitors. We learn from their work, we respect their knowledge, and we hold ourselves to the same standard of quality, head to head.",
+    text: "We don't see other fragrance sellers as competitors. Here's how we treat them:",
+    items: [
+      "Learn from their work.",
+      "Respect their knowledge.",
+      "Hold ourselves to the same standard of quality, head to head.",
+    ],
+    link: { label: "Shop our scents", href: "/shop" },
   },
   vision: {
     eyebrow: "Where we're going",

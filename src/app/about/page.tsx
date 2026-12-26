@@ -80,7 +80,7 @@ export default function AboutPage() {
           <Heading text={principles.title} className="mt-3 text-[2.1rem] sm:text-[44px] lg:text-[48px]" />
         </div>
         <div className="mx-auto mt-12 grid max-w-6xl gap-4 lg:mt-14 lg:grid-cols-2 lg:gap-6">
-          <div className="rounded-2xl border border-line p-7 lg:p-10">
+          <div className="flex flex-col rounded-2xl border border-line p-7 lg:p-10">
             <Eyebrow>{wont.eyebrow}</Eyebrow>
             <Heading as="h3" text={wont.title} className="mt-3 text-[26px] sm:text-[30px]" />
             <ul className="mt-6 space-y-3">
@@ -91,14 +91,25 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-            <Link href="/our-promise" className="mt-6 inline-block text-[15px] font-medium text-primary underline underline-offset-2">
+            <Link href="/our-promise" className="mt-6 self-start pt-0 lg:mt-auto lg:pt-6 inline-block text-[15px] font-medium text-primary underline underline-offset-2">
               Read our promise
             </Link>
           </div>
-          <div className="rounded-2xl border border-line p-7 lg:p-10">
+          <div className="flex flex-col rounded-2xl border border-line p-7 lg:p-10">
             <Eyebrow>{peers.eyebrow}</Eyebrow>
             <Heading as="h3" text={peers.title} className="mt-3 text-[26px] sm:text-[30px]" />
             <p className="mt-6 text-[15px] leading-relaxed text-black/80 sm:text-base">{peers.text}</p>
+            <ul className="mt-3 space-y-3">
+              {peers.items.map((x) => (
+                <li key={x} className="flex gap-3 text-[15px] leading-relaxed text-black/80 sm:text-base">
+                  <Icon name="check" size={18} className="mt-0.5 shrink-0 text-primary" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href={peers.link.href} className="mt-6 self-start pt-0 lg:mt-auto lg:pt-6 inline-block text-[15px] font-medium text-primary underline underline-offset-2">
+              {peers.link.label}
+            </Link>
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@ import Button, { buttonClass } from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Heading from "@/components/ui/Heading";
 import Icon from "@/components/ui/Icon";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import Picture from "@/components/ui/Picture";
 
 export const metadata: Metadata = {
   title: "About Us | Infuse Fragrance",
@@ -26,12 +26,26 @@ export default function AboutPage() {
           <Heading as="h1" text={hero.title} className="mt-3 whitespace-pre-line text-[2.5rem] sm:text-[56px] lg:text-[64px]" />
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-black/75 sm:text-base">{hero.text}</p>
         </div>
-        <ImagePlaceholder label={hero.image} className="aspect-[4/5] rounded-[20px] sm:aspect-[2560/1100]" />
+        <Picture
+          src="/images/about-hero"
+          widths={[1400, 2000, 2800]}
+          mobile={{ src: "/images/about-hero-mobile", widths: [800, 1200] }}
+          sizes="calc(100vw - 64px)"
+          alt="Two Infuse perfume oil bottles on a wooden tray with a loyalty thank-you card"
+          eager
+          className="aspect-[4/5] w-full rounded-[20px] bg-sand object-cover lg:aspect-[2800/1200]"
+        />
       </section>
 
       <section className="px-4 py-16 lg:px-8 lg:py-28">
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:justify-center lg:gap-20 xl:grid-cols-[minmax(0,520px)_minmax(0,600px)] xl:gap-24">
-          <ImagePlaceholder label={story.image} className="aspect-[4/5] rounded-2xl" />
+          <Picture
+            src="/images/about-story"
+            widths={[800, 1122]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            alt="Infuse Fragrance newspaper ad reading No fake perfumes, just the real fragrance experience"
+            className="aspect-[4/5] w-full rounded-2xl bg-sand object-cover"
+          />
           <div className="max-w-xl xl:max-w-none">
             <Eyebrow>{story.eyebrow}</Eyebrow>
             <Heading text={story.title} className="mt-3 text-[2.1rem] sm:text-[44px] lg:text-[48px]" />

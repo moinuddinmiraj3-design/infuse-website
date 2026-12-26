@@ -38,15 +38,6 @@ export default function ProductInfo({ product }: { product: Product }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  // The bar has its own WhatsApp button, so the floating one hides while the bar is up.
-  useEffect(() => {
-    const root = document.documentElement;
-    if (showBar) root.dataset.buybar = "";
-    else delete root.dataset.buybar;
-    return () => {
-      delete root.dataset.buybar;
-    };
-  }, [showBar]);
   const sizes = product.sizes ?? [];
   const price = sizes.length ? sizes[size].price : product.price;
   const priced = sizes.map((x) => x.price).filter((x): x is number => x !== null);

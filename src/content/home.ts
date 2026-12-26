@@ -166,12 +166,12 @@ export const reels = {
   title: "Infuse in [Real Life]",
   // Each reel links to a product. Replace with real videos later.
   items: [
-    { id: 1, handle: "@infuse.fragrance", productSlug: "khamrah" },
-    { id: 2, handle: "@infuse.fragrance", productSlug: "vampire-blood" },
-    { id: 3, handle: "@infuse.fragrance", productSlug: "gucci-flora" },
-    { id: 4, handle: "@infuse.fragrance", productSlug: "dior-sauvage" },
-    { id: 5, handle: "@infuse.fragrance", productSlug: "pink-chiffon" },
-    { id: 6, handle: "@infuse.fragrance", productSlug: "hawas-ice" },
+    { id: 1, handle: "@infuse_fragrance", productSlug: "khamrah" },
+    { id: 2, handle: "@infuse_fragrance", productSlug: "vampire-blood" },
+    { id: 3, handle: "@infuse_fragrance", productSlug: "gucci-flora" },
+    { id: 4, handle: "@infuse_fragrance", productSlug: "dior-sauvage" },
+    { id: 5, handle: "@infuse_fragrance", productSlug: "pink-chiffon" },
+    { id: 6, handle: "@infuse_fragrance", productSlug: "hawas-ice" },
   ],
 };
 

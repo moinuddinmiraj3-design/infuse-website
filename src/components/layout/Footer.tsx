@@ -36,12 +36,13 @@ export default function Footer() {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-2.5">
-            {socials.map((s) => (
+            {socials.filter((s) => s.href !== "#").map((s) => (
               <a
                 key={s.name}
                 href={s.href}
                 aria-label={s.label}
-                {...(s.name === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex h-12 w-12 items-center justify-center rounded-full border border-line text-black transition-colors hover:border-primary hover:text-primary"
               >
                 <Icon name={s.name} size={20} />
@@ -74,7 +75,7 @@ export default function Footer() {
       {/* Logo + one Facebook image, Teddy-style */}
       <div className="grid items-end gap-10 px-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-20 lg:px-8">
         <Logo className="w-full max-w-[720px] text-primary" />
-        <a href={site.social.facebook} className="group block">
+        <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="group block">
           <Picture
             src="/images/footer-facebook"
             widths={[640, 1214]}

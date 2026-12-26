@@ -5,8 +5,8 @@ export const site = {
   whatsappNumber: "8801611828164",
   whatsappMessage: "Hi Infuse! I need help choosing a perfume.",
   social: {
-    facebook: "#",
-    instagram: "#",
+    facebook: "https://www.facebook.com/profile.php?id=61596601527662",
+    instagram: "https://www.instagram.com/infuse_fragrance/",
     tiktok: "#",
   },
   nav: [

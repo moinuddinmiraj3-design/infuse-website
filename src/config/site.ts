@@ -7,7 +7,7 @@ export const site = {
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61596601527662",
     instagram: "https://www.instagram.com/infuse_fragrance/",
-    tiktok: "#",
+    tiktok: "https://www.tiktok.com/@infusefragrance",
   },
   nav: [
     { label: "Shop", href: "/shop" },

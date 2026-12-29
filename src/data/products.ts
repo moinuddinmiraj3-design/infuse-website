@@ -252,9 +252,10 @@ export const combos: Product[] = [
 
 // A trio the customer picks themselves. The slug carries the picks ("trio:khamrah,swy,swy"),
 // so the cart can rebuild it after a reload. Returns null if a pick isn't one of our scents.
+// Its photo (cart and checkout only): /images/products/build-your-trio-640, three plain bottles.
 export const customTrio = (picks: string[]): Product | null =>
   picks.length === 3 && picks.every((s) => products.some((x) => x.slug === s))
-    ? { ...combo(`trio:${picks.join(",")}`, "Your Trio", picks, trioOffer.prices), image: undefined }
+    ? { ...combo(`trio:${picks.join(",")}`, "Your Trio", picks, trioOffer.prices), image: "/images/products/build-your-trio" }
     : null;
 
 // Everything that can go in the cart.

@@ -8,6 +8,8 @@ import { useCart } from "@/components/cart/CartProvider";
 import { whatsappLink } from "@/config/site";
 import { buttonClass } from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
+import Picture from "@/components/ui/Picture";
+import TrioBuilder from "@/components/product/TrioBuilder";
 
 const audience = { men: { label: "For Him", href: "/shop/men" }, women: { label: "For Her", href: "/shop/women" } };
 
@@ -34,6 +36,7 @@ export default function ProductInfo({ product }: { product: Product }) {
   const sizeRef = useRef<HTMLFieldSetElement>(null);
   const buyRef = useRef<HTMLDivElement>(null);
   const [showBar, setShowBar] = useState(false);
+  const [trioOpen, setTrioOpen] = useState(false);
   // Show the bottom buy bar whenever the main buttons are off screen (above or below).
   useEffect(() => {
     const el = buyRef.current;
@@ -232,6 +235,49 @@ export default function ProductInfo({ product }: { product: Product }) {
           {productPage.waHelp.link}
         </a>
       </p>
+
+      {/* Single scents: start a trio with this one already in it. */}
+      {!product.items && sizes.length === 3 && (() => {
+        const n = size ?? 2;
+        const price = trioOffer.prices[n]!;
+        const save = (sizes[n].price ?? 0) * 3 - price;
+        const ml = sizes[n].label.split(" ")[0];
+        return (
+          <div className="mt-4 rounded-xl border border-line p-4">
+            <div className="flex items-center gap-3">
+              <div className="flex shrink-0 items-center gap-1.5" aria-hidden>
+                {product.image ? (
+                  <Picture src={product.image} widths={[640]} sizes="40px" alt="" className="h-12 w-10 rounded-md bg-sand object-cover" />
+                ) : (
+                  <span className="h-12 w-10 rounded-md bg-sand" />
+                )}
+                {[0, 1].map((k) => (
+                  <span key={k} className="flex h-12 w-10 items-center justify-center rounded-md border border-dashed border-black/25 text-black/35">
+                    <Icon name="plus" size={14} />
+                  </span>
+                ))}
+              </div>
+              <div className="min-w-0 text-[14px] leading-snug">
+                <p className="font-semibold">Make it a Trio <span className="font-normal text-black/55">· 1 of 3</span></p>
+                <p className="text-black/70">
+                  {size === null ? (
+                    <>Add any 2 more scents in the same size and save up to {formatPrice(save)}<span className="font-semibold text-primary"> + free delivery</span>.</>
+                  ) : (
+                    <>
+                      Add 2 more {ml} ml scents: all 3 for {formatPrice(price)}, save {formatPrice(save)}
+                      {n === 2 && <span className="font-semibold text-primary"> + free delivery</span>}.
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+            <button type="button" onClick={() => setTrioOpen(true)} className={buttonClass("outline", "mt-3 !h-11 w-full text-[15px]")}>
+              Build a Trio with {product.name}
+            </button>
+          </div>
+        );
+      })()}
+      {trioOpen && <TrioBuilder modal initialPicks={[product.slug]} initialSize={size} onClose={() => setTrioOpen(false)} />}
 
       <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-black/80 sm:gap-x-6 xl:flex xl:flex-nowrap xl:justify-between xl:gap-x-3">
         {productPage.trust.map((t) => (

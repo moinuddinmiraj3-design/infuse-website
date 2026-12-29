@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { customTrio, formatPrice, products, trioOffer, type Product } from "@/data/products";
 import { productPage } from "@/content/product";
 import { useCart } from "@/components/cart/CartProvider";
@@ -29,10 +30,16 @@ const freeText = trioOffer.freeDelivery === "all" ? "Free delivery" : "Free deli
 
 // Build-your-own trio: pick one size, then any 3 scents (the same scent can be picked twice).
 // Buy box on the right (sticky on desktop), the scents to pick from on the left.
-export default function TrioBuilder() {
+// modal: shown over a product page, opened with that scent (and its chosen size) already in.
+export default function TrioBuilder({
+  initialPicks = [],
+  initialSize = null,
+  modal = false,
+  onClose,
+}: { initialPicks?: string[]; initialSize?: number | null; modal?: boolean; onClose?: () => void } = {}) {
   const { add } = useCart();
-  const [size, setSize] = useState<number | null>(null);
-  const [picks, setPicks] = useState<string[]>([]);
+  const [size, setSize] = useState<number | null>(initialSize);
+  const [picks, setPicks] = useState<string[]>(initialPicks);
   const [hint, setHint] = useState<string | null>(null);
   const sizeRef = useRef<HTMLFieldSetElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -45,6 +52,19 @@ export default function TrioBuilder() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
+  // Over a product page: lock the page behind and close on Escape.
+  useEffect(() => {
+    if (!modal) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose?.();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [modal, onClose]);
 
   const chosen = size === null ? null : sizes[size];
   const full = picks.length === 3;
@@ -71,18 +91,27 @@ export default function TrioBuilder() {
     if (trio) {
       add(trio, 1, chosen.label);
       setPicks([]);
+      onClose?.();
     }
   };
   const cta = !chosen ? "Choose a size" : !full ? `Pick ${3 - picks.length} more scent${3 - picks.length === 1 ? "" : "s"}` : `Add to Cart · ${formatPrice(chosen.price)}`;
 
   const buyBox = (
     <div className="max-w-[600px]">
-      <nav aria-label="Breadcrumb" className="text-[13px] text-black/60">
-        <Link href="/" className="hover:text-primary">Home</Link>
-        <span className="mx-2">/</span>
-        <Link href="/shop/combos" className="hover:text-primary">Combos</Link>
-      </nav>
-      <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">Build Your Trio</h1>
+      {modal ? (
+        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-black/55">Trio Combo · Save up to {formatPrice(sizes[2].regular - sizes[2].price)}</p>
+      ) : (
+        <nav aria-label="Breadcrumb" className="text-[13px] text-black/60">
+          <Link href="/" className="hover:text-primary">Home</Link>
+          <span className="mx-2">/</span>
+          <Link href="/shop/combos" className="hover:text-primary">Combos</Link>
+        </nav>
+      )}
+      {modal ? (
+        <h2 id="trio-title" className="display mt-2 text-[1.75rem] leading-[1.05] sm:text-[34px]">Build Your Trio</h2>
+      ) : (
+        <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">Build Your Trio</h1>
+      )}
       <p aria-live="polite" className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-2 text-[22px] font-semibold">
         {chosen ? formatPrice(chosen.price) : `${formatPrice(sizes[0].price)} – ${formatPrice(sizes[2].price)}`}
         {chosen && (
@@ -161,7 +190,7 @@ export default function TrioBuilder() {
         </button>
       </div>
 
-      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-black/80 sm:gap-x-6 xl:flex xl:flex-nowrap xl:justify-between xl:gap-x-3">
+      <ul className={`mt-4 grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-black/80 sm:gap-x-6 xl:flex xl:flex-nowrap xl:justify-between xl:gap-x-3 ${modal ? "hidden" : "grid"}`}>
         {productPage.trust.map((t) => (
           <li key={t.text} className="flex items-center gap-2 xl:whitespace-nowrap">
             <Icon name={t.icon} size={18} className="shrink-0 text-primary" />
@@ -199,11 +228,11 @@ export default function TrioBuilder() {
     );
   };
 
-  return (
+  const body = (
     <>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.88fr)] lg:gap-14 xl:gap-20">
         <div className="lg:order-2">
-          <div className="lg:sticky lg:top-24">{buyBox}</div>
+          <div className={`lg:sticky ${modal ? "lg:top-0" : "lg:top-24"}`}>{buyBox}</div>
         </div>
         <div ref={gridRef} className="scroll-mt-24 lg:order-1">
           <p className="font-heading text-[20px] font-medium tracking-[-0.03em] sm:text-[22px]">Tap a scent to add it</p>
@@ -214,7 +243,7 @@ export default function TrioBuilder() {
 
       {/* Phones and tablets: a buy bar at the bottom while the main button is off screen. */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream-light/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 lg:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
+        className={`fixed inset-x-0 bottom-0 ${modal ? "z-[80]" : "z-40"} border-t border-line bg-cream-light/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 lg:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
         aria-hidden={!showBar}
       >
         <div className="flex items-center gap-3">
@@ -228,5 +257,22 @@ export default function TrioBuilder() {
         </div>
       </div>
     </>
+  );
+
+  if (!modal) return body;
+  // Rendered on <body>, so no parent layout (sticky or transformed columns) can sit above it.
+  return createPortal(
+    <div className="fixed inset-0 z-[70] flex bg-black/45 p-0 sm:p-4 lg:p-8" role="dialog" aria-modal="true" aria-labelledby="trio-title" onClick={onClose}>
+      <div
+        className="relative mx-auto flex h-full w-full max-w-[1200px] flex-col overflow-hidden bg-cream-light sm:rounded-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm hover:text-primary sm:right-4 sm:top-4">
+          <Icon name="close" size={18} />
+        </button>
+        <div className="flex-1 overflow-y-auto px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-8 lg:pt-8">{body}</div>
+      </div>
+    </div>,
+    document.body,
   );
 }

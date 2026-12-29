@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart, type CartItem } from "@/components/cart/CartProvider";
 import { formatPrice, priceOf } from "@/data/products";
-import { areaOf, checkout as c, confirmed as done, deliveryAreas, districts, type AreaId } from "@/content/checkout";
+import { areaOf, checkout as c, confirmed as done, deliveryAreas, districts, metroChoice, type AreaId } from "@/content/checkout";
 import { whatsappLink } from "@/config/site";
 import { buttonClass } from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -237,7 +237,8 @@ export default function CheckoutView() {
   const { items, subtotal, clear, hydrated } = useCart();
   const [order, setOrder] = useState<Order | null>(null);
   const [district, setDistrict] = useState("");
-  const area: AreaId | null = district ? areaOf(district) : null;
+  const [metro, setMetro] = useState<AreaId | null>(null);
+  const area: AreaId | null = areaOf(district, metro);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [ready, setReady] = useState(false);
   const [saved, setSaved] = useState<Profile>(emptyProfile);
@@ -289,6 +290,7 @@ export default function CheckoutView() {
     if (!get("name")) next.name = "Please enter your name.";
     if (!validPhone(get("phone"))) next.phone = "Enter an 11-digit mobile number, like 01XXXXXXXXX.";
     if (!district) next.district = "Choose your district.";
+    else if (!area) next.metro = metroChoice.error;
     if (get("address").length < 10) next.address = "Please add your full address so the courier can find you.";
     setErrors(next);
     if (Object.keys(next).length) {
@@ -404,7 +406,8 @@ export default function CheckoutView() {
                   value={district}
                   onChange={(e) => {
                     setDistrict(e.target.value);
-                    setErrors(({ district: _gone, ...rest }) => rest);
+                    setMetro(null);
+                    setErrors(({ district: _gone, metro: _m, ...rest }) => rest);
                   }}
                   className={`${field} appearance-none pr-11${district ? "" : " text-black/40"}${ring("district")}`}
                 >
@@ -415,10 +418,40 @@ export default function CheckoutView() {
                 </select>
                 <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 fill-none stroke-black/60" strokeWidth={1.8}><path d="M6 9l6 6 6-6" /></svg>
               </Field>
+              {district === "Dhaka" && (
+                <fieldset id="f-metro" tabIndex={-1} className="-mt-1 outline-none">
+                  <legend className="mb-2 text-[14px] font-medium">{metroChoice.label}</legend>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {(["inside", "outside"] as const).map((id) => (
+                      <label
+                        key={id}
+                        className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-[14px] leading-snug transition-colors ${metro === id ? "border-primary bg-primary/5" : errors.metro ? "border-primary/60" : "border-line hover:border-black/30"}`}
+                      >
+                        <input
+                          type="radio"
+                          name="metro"
+                          value={id}
+                          checked={metro === id}
+                          onChange={() => {
+                            setMetro(id);
+                            setErrors(({ metro: _m, ...rest }) => rest);
+                          }}
+                          className="mt-0.5 accent-[#5B0301]"
+                        />
+                        <span>
+                          {metroChoice[id]}
+                          <span className="mt-0.5 block font-semibold">{formatPrice(deliveryAreas.find((a) => a.id === id)!.charge)}</span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                  {errors.metro && <p className="mt-2 text-[13px] text-primary">{errors.metro}</p>}
+                </fieldset>
+              )}
               {area && (
                 <p className="-mt-2 flex items-center gap-2 text-[14px] text-black/70">
                   <Icon name="truck" size={18} className="text-primary" />
-                  Delivery charge to {district}: <span className="font-semibold text-black">{formatPrice(charge)}</span>
+                  Delivery charge ({deliveryAreas.find((a) => a.id === area)?.label}): <span className="font-semibold text-black">{formatPrice(charge)}</span>
                 </p>
               )}
               <Field id="note" label={c.note} optional>

@@ -96,7 +96,7 @@ export default function CartDrawer() {
                 <span>Subtotal</span>
                 <span className="font-semibold">{formatPrice(subtotal || null)}</span>
               </div>
-              <p className="mb-4 text-xs text-muted">Delivery: ৳80 inside Dhaka, ৳140 outside Dhaka. Cash on delivery.</p>
+              <p className="mb-4 text-xs text-muted">Delivery: ৳80 inside Dhaka Metro, ৳140 outside Dhaka Metro. Cash on delivery.</p>
               <Link href="/checkout" onClick={close} className={buttonClass("primary", "w-full")}>
                 Checkout
               </Link>

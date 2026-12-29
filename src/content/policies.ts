@@ -41,7 +41,7 @@ export const delivery: Policy = {
       blocks: [
         {
           list: [
-            "Delivery charge: ৳80 inside Dhaka and ৳140 outside Dhaka.",
+            "Delivery charge: ৳80 inside Dhaka Metro and ৳140 outside Dhaka Metro.",
             "Cash on Delivery comes with no additional COD fee.",
             "Delivery charges must be paid in advance through bKash.",
             "The remaining product amount can be paid to the delivery representative upon receiving the parcel.",
@@ -77,7 +77,7 @@ export const delivery: Policy = {
       n: "05",
       heading: "How long it takes",
       blocks: [
-        { p: "Delivery usually takes 48 to 72 hours after your order is confirmed, inside and outside Dhaka." },
+        { p: "Delivery usually takes 48 to 72 hours after your order is confirmed, inside and outside Dhaka Metro." },
         { p: "This is an estimate, not a guarantee. Eid, public holidays, heavy rain or flooding and courier backlogs can add a few days. If we know of a delay, we'll tell you when we confirm your order." },
       ],
     },
@@ -352,7 +352,7 @@ export const terms: Policy = {
         {
           list: [
             "Cash on Delivery (COD) is available across our delivery areas, with no additional COD fee.",
-            "The delivery charge is ৳80 inside Dhaka and ৳140 outside Dhaka, paid in advance through bKash. The rest of the product amount is paid to the delivery representative when you receive your parcel.",
+            "The delivery charge is ৳80 inside Dhaka Metro and ৳140 outside Dhaka Metro, paid in advance through bKash. The rest of the product amount is paid to the delivery representative when you receive your parcel.",
             "Customers with a history of unsuccessful deliveries, parcel refusals or unresponsive behaviour may need to pay the full amount in advance before their order is dispatched.",
           ],
         },

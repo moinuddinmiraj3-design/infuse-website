@@ -1,12 +1,13 @@
 // Checkout copy. Delivery and payment rules come from the Shipping & delivery policy.
 export const deliveryAreas = [
-  { id: "inside", label: "Inside Dhaka", charge: 80 },
-  { id: "outside", label: "Outside Dhaka", charge: 140 },
+  { id: "inside", label: "Inside Dhaka Metro", charge: 80 },
+  { id: "outside", label: "Outside Dhaka Metro", charge: 140 },
 ] as const;
 
 export type AreaId = (typeof deliveryAreas)[number]["id"];
 
-// All 64 districts of Bangladesh. Dhaka gets the inside-Dhaka charge, the rest outside.
+// All 64 districts of Bangladesh. Only Dhaka district can be inside Dhaka Metro, so a Dhaka
+// customer also picks inside or outside the metro area; every other district is outside.
 export const districts = [
   "Bagerhat", "Bandarban", "Barguna", "Barishal", "Bhola", "Bogura", "Brahmanbaria", "Chandpur",
   "Chapai Nawabganj", "Chattogram", "Chuadanga", "Cox's Bazar", "Cumilla", "Dhaka", "Dinajpur", "Faridpur",
@@ -18,7 +19,16 @@ export const districts = [
   "Satkhira", "Shariatpur", "Sherpur", "Sirajganj", "Sunamganj", "Sylhet", "Tangail", "Thakurgaon",
 ];
 
-export const areaOf = (district: string): AreaId => (district === "Dhaka" ? "inside" : "outside");
+export const areaOf = (district: string, metro: AreaId | null): AreaId | null =>
+  district === "Dhaka" ? metro : district ? "outside" : null;
+
+// Shown only when the district is Dhaka.
+export const metroChoice = {
+  label: "Is your address inside Dhaka Metro?",
+  inside: "Inside Dhaka Metro",
+  outside: "Outside Dhaka Metro",
+  error: "Tell us if your address is inside Dhaka Metro.",
+};
 
 export const checkout = {
   label: "Checkout",

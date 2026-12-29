@@ -27,9 +27,11 @@ const marked = (t: string) =>
 export default function ProductInfo({ product }: { product: Product }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
-  const [size, setSize] = useState(0);
-  // Until the shopper taps a size, the heading shows the range; after that, that size's price.
-  const [picked, setPicked] = useState(false);
+  // No size is chosen when the page opens: the heading shows the price range, and Add to Cart
+  // asks for a size first. Once a size is tapped, its own price shows everywhere.
+  const [size, setSize] = useState<number | null>(null);
+  const [needSize, setNeedSize] = useState(false);
+  const sizeRef = useRef<HTMLFieldSetElement>(null);
   const buyRef = useRef<HTMLDivElement>(null);
   const [showBar, setShowBar] = useState(false);
   // Show the bottom buy bar whenever the main buttons are off screen (above or below).
@@ -41,12 +43,15 @@ export default function ProductInfo({ product }: { product: Product }) {
     return () => io.disconnect();
   }, []);
   const sizes = product.sizes ?? [];
-  const price = sizes.length ? sizes[size].price : product.price;
+  const chosen = size === null ? undefined : sizes[size];
+  const price = sizes.length ? (chosen?.price ?? null) : product.price;
   const priced = sizes.map((x) => x.price).filter((x): x is number => x !== null);
   // One price, or a "from – to" range across sizes, like "৳ 600 – ৳ 1,190".
   const priceLabel =
-    !picked && priced.length > 1 && Math.min(...priced) !== Math.max(...priced)
-      ? `${formatPrice(Math.min(...priced))} – ${formatPrice(Math.max(...priced))}`
+    sizes.length && !chosen
+      ? priced.length > 1 && Math.min(...priced) !== Math.max(...priced)
+        ? `${formatPrice(Math.min(...priced))} – ${formatPrice(Math.max(...priced))}`
+        : formatPrice(priced[0] ?? null)
       : formatPrice(price);
   const ph = productPage.placeholders;
   const dot = (l: string[]) => l.join(" • ");
@@ -59,8 +64,15 @@ export default function ProductInfo({ product }: { product: Product }) {
   ];
   const a = audience[product.for];
 
-  const waHref = whatsappLink(`Hi Infuse! I'd like to order ${product.name}${sizes.length ? ` (${sizes[size].label})` : ""}.`);
-  const addToCart = () => add(product, qty, sizes[size]?.label);
+  const waHref = whatsappLink(`Hi Infuse! I'd like to order ${product.name}${chosen ? ` (${chosen.label})` : ""}.`);
+  const addToCart = () => {
+    if (sizes.length && !chosen) {
+      setNeedSize(true);
+      sizeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    add(product, qty, chosen?.label);
+  };
 
   return (
     <div className="max-w-[600px]">
@@ -93,7 +105,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       </dl>
 
       {sizes.length > 0 && (
-        <fieldset className="mt-4">
+        <fieldset ref={sizeRef} className="mt-4 scroll-mt-24">
           <legend className="text-sm font-semibold">Choose a size</legend>
           <div className="mt-5 grid grid-cols-3 gap-2.5">
             {sizes.map((s, n) => {
@@ -105,10 +117,10 @@ export default function ProductInfo({ product }: { product: Product }) {
                   type="button"
                   onClick={() => {
                     setSize(n);
-                    setPicked(true);
+                    setNeedSize(false);
                   }}
                   aria-pressed={on}
-                  className={`relative rounded-xl border px-2 pb-3 pt-4 text-center transition-colors ${on ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-line hover:border-black/40"}`}
+                  className={`relative rounded-xl border px-2 pb-3 pt-4 text-center transition-colors ${on ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : needSize ? "border-primary/60 hover:border-primary" : "border-line hover:border-black/40"}`}
                 >
                   {note?.badge && (
                     <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${on ? "bg-primary text-secondary" : "border border-line bg-cream-light text-black/70"}`}>
@@ -121,6 +133,9 @@ export default function ProductInfo({ product }: { product: Product }) {
               );
             })}
           </div>
+          {needSize && (
+            <p role="alert" className="mt-3 text-[13px] font-medium text-primary">Please choose a size to add this to your cart.</p>
+          )}
         </fieldset>
       )}
 
@@ -169,7 +184,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold leading-tight">{product.name}</p>
-            <p className="text-[13px] text-black/60">{sizes[size]?.label}{sizes[size] ? " · " : ""}{formatPrice(price)}</p>
+            <p className="text-[13px] text-black/60">{chosen ? `${chosen.label} · ${formatPrice(price)}` : priceLabel}</p>
           </div>
           <button type="button" onClick={addToCart} disabled={!product.inStock} tabIndex={showBar ? 0 : -1} className={buttonClass("primary", "shrink-0 px-6 disabled:opacity-50")}>
             {product.inStock ? "Add to Cart" : "Sold Out"}

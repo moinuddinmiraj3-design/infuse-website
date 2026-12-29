@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { priceOf, products, type Product } from "@/data/products";
+import { findInCatalogue, priceOf, type Product } from "@/data/products";
 
 // One line per product + size. key = "<slug>|<size>".
 export type CartItem = { key: string; product: Product; size?: string; qty: number };
@@ -34,7 +34,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) ?? "[]") as { slug: string; size?: string; qty: number }[];
       const restored = saved.flatMap(({ slug, size, qty }) => {
-        const product = products.find((p) => p.slug === slug);
+        const product = findInCatalogue(slug);
         return product && qty > 0 ? [{ key: `${slug}|${size ?? ""}`, product, size, qty }] : [];
       });
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reading browser storage after mount

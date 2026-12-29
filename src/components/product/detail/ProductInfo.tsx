@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { formatPrice, type Product } from "@/data/products";
+import { formatPrice, hasFreeDelivery, itemsOf, trioOffer, type Product } from "@/data/products";
 import { productPage } from "@/content/product";
 import { useCart } from "@/components/cart/CartProvider";
 import { whatsappLink } from "@/config/site";
@@ -56,13 +56,24 @@ export default function ProductInfo({ product }: { product: Product }) {
   const ph = productPage.placeholders;
   const dot = (l: string[]) => l.join(" • ");
   // Quick facts near the buy buttons, so shoppers know what they are ordering. Full details sit in the section below.
-  const facts: [string, string][] = [
-    ["Lasting", product.performance?.longevity ?? ph.longevity],
-    ["Projection", product.performance?.projection ?? ph.projection],
-    ["Notes", product.noteList ? dot(product.noteList) : ph.notes],
-    ["Best for", product.profile ? dot(product.bestFor) : ph.bestFor],
+  const inside = itemsOf(product);
+  const factsOf = (x: Product): [string, string][] => [
+    ["Lasting", x.performance?.longevity ?? ph.longevity],
+    ["Projection", x.performance?.projection ?? ph.projection],
+    ["Notes", x.noteList ? dot(x.noteList) : ph.notes],
+    ["Best for", x.profile ? dot(x.bestFor) : ph.bestFor],
   ];
-  const a = audience[product.for];
+  const factList = (x: Product, cls: string) => (
+    <dl className={`grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 text-[14px] leading-snug ${cls}`}>
+      {factsOf(x).map(([label, value]) => (
+        <div key={label} className="contents">
+          <dt className="flex justify-between gap-1 font-semibold text-black/85">{label}<span aria-hidden>:</span></dt>
+          <dd className="text-black/70">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const a = product.items ? { label: "Combos", href: "/shop/combos" } : audience[product.for];
 
   const waHref = whatsappLink(`Hi Infuse! I'd like to order ${product.name}${chosen ? ` (${chosen.label})` : ""}.`);
   const addToCart = () => {
@@ -89,28 +100,83 @@ export default function ProductInfo({ product }: { product: Product }) {
         )}
       </div>
 
-      <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">{product.name} Perfume Oil</h1>
+      <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">{product.items ? product.name : `${product.name} Perfume Oil`}</h1>
 
-      <p aria-live="polite" className="mt-2 text-[22px] font-semibold">{priceLabel}</p>
+      <p aria-live="polite" className="mt-2 flex flex-wrap items-baseline gap-x-2.5 text-[22px] font-semibold">
+        {priceLabel}
+        {chosen?.regular && chosen.price !== null && chosen.regular > chosen.price && (
+          <>
+            <span className="text-[16px] font-medium text-black/45 line-through">{formatPrice(chosen.regular)}</span>
+            <span className="rounded bg-primary px-2 py-1 text-[12px] font-semibold leading-none text-secondary">Save {formatPrice(chosen.regular - chosen.price)}</span>
+          </>
+        )}
+        {chosen && hasFreeDelivery(product, chosen.label) && (
+          <span className="rounded border border-primary px-2 py-[3px] text-[12px] font-semibold leading-none text-primary">
+            {trioOffer.freeDelivery === "all" ? "Free delivery" : "Free delivery in Dhaka Metro"}
+          </span>
+        )}
+      </p>
 
-      <p className="mt-3 text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
-
-      <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1.5 border-y border-line py-[15px] text-[14px] leading-snug">
-        {facts.map(([label, value]) => (
-          <div key={label} className="contents">
-            <dt className="flex justify-between gap-1 font-semibold text-black/85">{label}<span aria-hidden>:</span></dt>
-            <dd className="text-black/70">{value}</dd>
+      {product.items ? (
+        // A combo: the perfumes side by side in one compact table (name, lasting, projection, notes,
+        // best for), so both scents are clear and Add to Cart still sits on the first screen.
+        // The full write-up of each perfume is in the details rows further down the page.
+        <>
+          <p className="mt-3 text-[15px] leading-relaxed text-black/75">
+            {product.blurb ? marked(product.blurb) : `${inside.length} perfume oils in one order: ${product.tagline}.`}
+            {inside.length === 3 && (
+              <>
+                {" "}
+                <Link href={`/combos/${trioOffer.slug}`} className="font-medium text-primary underline underline-offset-2">Or pick your own 3</Link>
+              </>
+            )}
+          </p>
+          <div
+            className="mt-4 grid gap-x-4 gap-y-2 border-y border-line py-[15px] text-[13px] leading-snug sm:text-[14px]"
+            style={{ gridTemplateColumns: `auto repeat(${inside.length}, minmax(0, 1fr))` }}
+          >
+            <span />
+            {inside.map((x) => (
+              <Link key={x.slug} href={`/products/${x.slug}`} className="font-heading text-[15px] font-medium tracking-[-0.02em] hover:text-primary sm:text-[16px]">
+                {x.name}
+              </Link>
+            ))}
+            {(
+              [
+                ["Lasting", (x: Product) => x.performance?.longevity ?? ph.longevity],
+                ["Projection", (x: Product) => x.performance?.projection ?? ph.projection],
+                ["Notes", (x: Product) => (x.noteList ? x.noteList.slice(0, 3).join(" • ") : ph.notes)],
+                ["Best for", (x: Product) => (x.profile ? x.bestFor.slice(0, 2).join(" • ") : ph.bestFor)],
+              ] as const
+            ).map(([label, get]) => (
+              <div key={label} className="contents">
+                <span className="font-semibold text-black/85">{label}</span>
+                {inside.map((x) => (
+                  <span key={x.slug} className="text-black/70">{get(x)}</span>
+                ))}
+              </div>
+            ))}
           </div>
-        ))}
-      </dl>
+        </>
+      ) : (
+        <>
+          <p className="mt-3 text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
+          {factList(product, "mt-4 border-y border-line py-[15px]")}
+        </>
+      )}
 
       {sizes.length > 0 && (
         <fieldset ref={sizeRef} className="mt-4 scroll-mt-24">
-          <legend className="text-sm font-semibold">Choose a size</legend>
+          <legend className="text-sm font-semibold">{chosen ? <>Size: <span className="font-normal text-black/70">{chosen.label}</span></> : "Choose a size"}</legend>
           <div className="mt-5 grid grid-cols-3 gap-2.5">
             {sizes.map((s, n) => {
               const on = n === size;
-              const note = productPage.sizeNotes[s.label as keyof typeof productPage.sizeNotes];
+              // Combos: only the biggest set carries a badge, the same "Best value" as the 15 ml bottle.
+              // A combo's wear is the single bottle's days times the bottles in the set (6 ml + 6 ml = 2 × 45 days).
+              const single = productPage.sizeNotes[(product.items ? `${s.label.split(" ")[0]} ml` : s.label) as keyof typeof productPage.sizeNotes];
+              const note = product.items
+                ? { badge: n === sizes.length - 1 ? "Best value" : "", wear: single?.wear && single.wear.replace(/\d+/, (d) => String(Number(d) * inside.length)) }
+                : single;
               return (
                 <button
                   key={s.label}
@@ -120,15 +186,15 @@ export default function ProductInfo({ product }: { product: Product }) {
                     setNeedSize(false);
                   }}
                   aria-pressed={on}
-                  className={`relative rounded-xl border px-2 pb-3 pt-4 text-center transition-colors ${on ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : needSize ? "border-primary/60 hover:border-primary" : "border-line hover:border-black/40"}`}
+                  className={`relative flex flex-col items-center justify-center rounded-xl border px-2 text-center transition-colors pb-3 pt-4 ${on ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : needSize ? "border-primary/60 hover:border-primary" : "border-line hover:border-black/40"}`}
                 >
                   {note?.badge && (
                     <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${on ? "bg-primary text-secondary" : "border border-line bg-cream-light text-black/70"}`}>
                       {note.badge}
                     </span>
                   )}
-                  <span className={`block text-[15px] font-semibold leading-none ${on ? "text-primary" : ""}`}>{s.label}</span>
-                  {note?.wear && <span className="mt-1.5 block text-[12px] text-black/60">{note.wear}</span>}
+                  <span className={`block whitespace-nowrap font-semibold leading-none ${s.label.length > 10 ? "text-[13px] sm:text-[15px]" : "text-[15px]"} ${on ? "text-primary" : ""}`}>{s.label}</span>
+                  {note?.wear && <span className="mt-1.5 block whitespace-nowrap text-[11px] text-black/60 sm:text-[12px]">{note.wear}</span>}
                 </button>
               );
             })}
@@ -160,7 +226,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       </div>
 
       <p className="mt-3 text-center text-[13px] text-black/60">
-        {productPage.waHelp.lead}{" "}
+        {product.items ? "Questions about this combo?" : productPage.waHelp.lead}{" "}
         <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-black/80 underline underline-offset-2 hover:text-primary">
           <Icon name="whatsapp" size={13} />
           {productPage.waHelp.link}

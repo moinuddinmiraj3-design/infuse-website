@@ -3,7 +3,7 @@ import { productPage } from "@/content/product";
 import { productDetails } from "@/data/productDetails";
 import Icon from "@/components/ui/Icon";
 
-function Row({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
+export function Row({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
   return (
     <details open={open} className="group border-b border-line">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 outline-none focus-visible:underline sm:py-6 [&::-webkit-details-marker]:hidden">

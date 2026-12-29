@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
-import { formatPrice, priceOf } from "@/data/products";
+import { formatPrice, hasFreeDelivery, priceOf, trioOffer } from "@/data/products";
 import Icon from "@/components/ui/Icon";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { buttonClass } from "@/components/ui/Button";
@@ -61,6 +61,7 @@ export default function CartDrawer() {
                   )}
                   <div className="flex flex-1 flex-col">
                     <p className="font-heading text-lg leading-tight text-primary">{product.name}</p>
+                    {product.items && <p className="text-[13px] leading-snug text-black/60">{product.tagline}</p>}
                     <p className="text-sm text-muted">
                       {size && <span>{size} · </span>}
                       {formatPrice(priceOf(product, size))}
@@ -96,7 +97,13 @@ export default function CartDrawer() {
                 <span>Subtotal</span>
                 <span className="font-semibold">{formatPrice(subtotal || null)}</span>
               </div>
-              <p className="mb-4 text-xs text-muted">Delivery: ৳80 inside Dhaka Metro, ৳140 outside Dhaka Metro. Cash on delivery.</p>
+              <p className="mb-4 text-xs text-muted">
+                {items.some((i) => hasFreeDelivery(i.product, i.size))
+                  ? trioOffer.freeDelivery === "all"
+                    ? "Free delivery with your 15 ml Trio. Cash on delivery."
+                    : "Free delivery inside Dhaka Metro with your 15 ml Trio, ৳140 outside. Cash on delivery."
+                  : "Delivery: ৳80 inside Dhaka Metro, ৳140 outside Dhaka Metro. Cash on delivery."}
+              </p>
               <Link href="/checkout" onClick={close} className={buttonClass("primary", "w-full")}>
                 Checkout
               </Link>

@@ -18,14 +18,15 @@ export type Product = {
   profile?: string; // "Fragrance Profile" line (reference, not shown as is)
   noteList?: string[]; // flat list of notes
   performance?: { longevity: string; projection: string };
-  sizes?: { label: string; price: number | null }[]; // e.g. [{ label: "6 ml", price: 450 }]. Empty = no size picker.
+  sizes?: { label: string; price: number | null; regular?: number }[]; // e.g. [{ label: "6 ml", price: 450 }]. Empty = no size picker.
   strength: number; // 1-5
   longevity: number; // 1-5
   image?: string; // base path without size, e.g. "/images/products/vampire-blood" (files: -640 and -1000, .avif + .webp)
-  badge?: "Best Seller" | "New" | "Limited";
+  badge?: "Best Seller" | "New" | "Limited" | "Our Pick";
   inStock: boolean;
   price: number | null; // BDT, null until set
   compareAtPrice?: number | null;
+  items?: string[]; // combos only: the slugs of the perfumes inside
 };
 
 const p = (
@@ -201,3 +202,73 @@ export const priceRange = (p: Product) => {
 // Price for a chosen size; falls back to the product price.
 export const priceOf = (p: Product, size?: string) =>
   p.sizes?.find((s) => s.label === size)?.price ?? p.price;
+
+// Combos: two or three of our scents sold together. Name and contents are final;
+// a price still waiting for real details is null (shows as "৳ —").
+// Each size's regular price is the bottles bought one by one, so the saving is always real.
+const combo = (slug: string, name: string, items: string[], prices: (number | null)[] = [null, null, null]): Product => ({
+  slug,
+  name,
+  items,
+  for: "men",
+  mood: "bold",
+  tagline: items.map((i) => products.find((x) => x.slug === i)?.name ?? i).join(" + "),
+  notes: { top: [], heart: [], base: [] },
+  bestFor: [],
+  strength: 3,
+  longevity: 3,
+  // Every bottle in a combo is the same size. Prices to come.
+  // Duos read "6 ml + 6 ml"; trios "6 + 6 + 6 ml" so the label still fits its button.
+  sizes: ["6", "12", "15"].map((ml, n) => ({
+    label: items.length === 2 ? `${ml} ml + ${ml} ml` : `${items.map(() => ml).join(" + ")} ml`,
+    price: prices[n],
+    regular: items.reduce((sum, i) => sum + (products.find((x) => x.slug === i)?.sizes?.[n]?.price ?? 0), 0),
+  })),
+  inStock: true,
+  price: null,
+  // Card photo (4:5 crop of the combo shot): /images/products/<slug>-640|1000
+  image: `/images/products/${slug}`,
+});
+
+// Trio Combo offer: any 3 scents, all the same size. Prices are final (Moin, 30 Dec 2026):
+// 6 ml ৳1,350 (৳120 off), 12 ml ৳2,350 (৳320 off), 15 ml ৳2,770 (৳500 off) + free delivery.
+// freeDelivery: where the 15 ml trio's free delivery applies ("all" = anywhere in Bangladesh).
+export const trioOffer = {
+  slug: "build-your-trio",
+  prices: [1350, 2350, 2770] as (number | null)[],
+  freeDelivery: "all" as "all" | "inside",
+};
+
+export const combos: Product[] = [
+  {
+    ...combo("super-trio", "Super Trio", ["vampire-blood", "hawas-fire", "blueberry-musk"], trioOffer.prices),
+    badge: "Our Pick",
+    // Our own pick: one bottle for each part of the week (from each scent's "Best for").
+    blurb: "Our pick of three, one for each part of your week: **Blueberry Musk** for every day, **Hawas Fire** for evenings out and **Vampire Blood** for date nights.",
+  },
+  combo("hawas-combo", "Hawas Combo", ["hawas-ice", "hawas-fire"], [900, 1580, 1790]),
+  combo("blood-and-fire", "Blood & Fire", ["vampire-blood", "hawas-fire"], [900, 1580, 1790]),
+];
+
+// A trio the customer picks themselves. The slug carries the picks ("trio:khamrah,swy,swy"),
+// so the cart can rebuild it after a reload. Returns null if a pick isn't one of our scents.
+export const customTrio = (picks: string[]): Product | null =>
+  picks.length === 3 && picks.every((s) => products.some((x) => x.slug === s))
+    ? { ...combo(`trio:${picks.join(",")}`, "Your Trio", picks, trioOffer.prices), image: undefined }
+    : null;
+
+// Everything that can go in the cart.
+export const catalogue = [...products, ...combos];
+export const findInCatalogue = (slug: string) =>
+  slug.startsWith("trio:") ? customTrio(slug.slice(5).split(",")) : (catalogue.find((p) => p.slug === slug) ?? null);
+
+// Any 15 ml trio (ready-made or picked) comes with free delivery.
+export const hasFreeDelivery = (p: Product, size?: string) => (p.items?.length ?? 0) === 3 && !!size?.startsWith("15");
+
+export const hrefOf = (p: Product) =>
+  p.slug.startsWith("trio:") ? `/combos/${trioOffer.slug}` : p.items ? `/combos/${p.slug}` : `/products/${p.slug}`;
+export const itemsOf = (p: Product) => bySlugs(p.items ?? []);
+
+// Biggest saving across a combo's sizes, for "Save up to ৳ 300" on cards.
+export const bestSaving = (p: Product) =>
+  Math.max(0, ...(p.sizes ?? []).map((x) => (x.price !== null && x.regular ? x.regular - x.price : 0)));

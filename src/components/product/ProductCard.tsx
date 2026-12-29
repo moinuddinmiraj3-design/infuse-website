@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { formatPrice, priceRange, type Product } from "@/data/products";
+import { bestSaving, formatPrice, hrefOf, priceRange, type Product } from "@/data/products";
 import { useCart } from "@/components/cart/CartProvider";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import Picture from "@/components/ui/Picture";
@@ -12,13 +12,16 @@ const badgeStyle: Record<NonNullable<Product["badge"]>, string> = {
   "Best Seller": "bg-primary text-secondary",
   New: "bg-secondary text-primary",
   Limited: "bg-black text-white",
+  "Our Pick": "bg-primary text-secondary",
 };
 
 // Teddy-style card: square-cornered image on a sand background, small square badges,
 // centred name and price. "boxed" adds a cream frame for use on top of photos.
 export default function ProductCard({ product, boxed = false }: { product: Product; boxed?: boolean }) {
   const { add } = useCart();
-  const href = `/products/${product.slug}`;
+  const href = hrefOf(product);
+  // Trios come with free delivery on the 15 ml size: say so on the card, not only at checkout.
+  const freeDelivery = (product.items?.length ?? 0) === 3;
 
   return (
     <article className={`group flex flex-col ${boxed ? "rounded-xl bg-cream-light p-2.5" : ""}`}>
@@ -40,10 +43,16 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
             />
           )}
         </Link>
-        <div className="absolute left-2.5 top-2.5 flex gap-1">
+        <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1 sm:flex-row">
           {product.badge && (
-            <span className={`rounded px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide ${badgeStyle[product.badge]}`}>
+            <span className={`whitespace-nowrap rounded px-1.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-wide ${badgeStyle[product.badge]}`}>
               {product.badge}
+            </span>
+          )}
+          {freeDelivery && (
+            <span className="flex items-center gap-1 whitespace-nowrap rounded bg-cream-light px-1.5 py-[3px] text-[10px] font-semibold uppercase leading-none tracking-wide text-primary">
+              <Icon name="truck" size={12} />
+              Free delivery
             </span>
           )}
           {!product.inStock && (
@@ -77,12 +86,19 @@ export default function ProductCard({ product, boxed = false }: { product: Produ
             {product.name}
           </Link>
         </h3>
+        {product.items && <p className="mt-0.5 text-[13px] text-black/60">{product.tagline}</p>}
         <p className="mt-0.5 text-sm text-black">
           {priceRange(product)}
           {product.compareAtPrice ? (
             <span className="ml-1.5 text-muted line-through">{formatPrice(product.compareAtPrice)}</span>
           ) : null}
         </p>
+        {product.items && bestSaving(product) > 0 && (
+          <p className="mt-1 text-[12px] font-semibold text-primary">
+            <span className="whitespace-nowrap">Save up to {formatPrice(bestSaving(product))}</span>
+            {freeDelivery && <span className="whitespace-nowrap"> + free delivery</span>}
+          </p>
+        )}
       </div>
     </article>
   );

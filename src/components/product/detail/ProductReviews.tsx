@@ -22,9 +22,12 @@ const Masked = ({ text, on }: { text: string; on: boolean }) => (
   </>
 );
 
-export default function ProductReviews({ slug }: { slug: string }) {
+// A combo passes its perfumes: reviews of the whole set come first, then reviews of any one of them.
+export default function ProductReviews({ slug, slugs = [slug] }: { slug: string; slugs?: string[] }) {
   const { eyebrow, items: all } = productPage.reviews;
-  const items = [...all.filter((r) => r.products.includes(slug)), ...all.filter((r) => !r.products.includes(slug))];
+  const rank = (r: (typeof all)[number]) =>
+    slugs.every((x) => r.products.includes(x as never)) ? 0 : slugs.some((x) => r.products.includes(x as never)) ? 1 : 2;
+  const items = [...all].sort((a, b) => rank(a) - rank(b));
   const [i, setI] = useState(0);
   const [moved, setMoved] = useState(false);
   if (items.length === 0) return null;

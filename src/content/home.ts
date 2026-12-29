@@ -158,7 +158,7 @@ export const collectionBand = {
   // Our most-loved combo: three scents sold together.
   title: "Meet the [Super Trio]",
   productSlugs: ["hawas-fire", "vampire-blood", "blueberry-musk"],
-  cta: { label: "Shop the Trio", href: "/shop/combos" },
+  cta: { label: "Shop the Trio", href: "/combos/super-trio" },
 };
 
 export const reels = {

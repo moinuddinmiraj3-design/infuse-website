@@ -3,8 +3,10 @@
 import { useRef, useState } from "react";
 import Picture from "@/components/ui/Picture";
 import Icon from "@/components/ui/Icon";
+import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
-type Img = { src: string; alt: string };
+// No src = photo not uploaded yet: a placeholder shows the label (size to export at) instead.
+type Img = { src?: string; alt: string; label?: string };
 
 // Product page gallery: one big square photo with round arrows, thumbnails underneath.
 // Phones can also swipe the big photo.
@@ -40,15 +42,19 @@ export default function ProductGallery({ images }: { images: Img[] }) {
           className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
         >
           {images.map((img, n) => (
-            <div key={img.src} className="w-full shrink-0 snap-start">
-              <Picture
-                src={img.src}
-                widths={[700, 1254]}
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                alt={img.alt}
-                eager={n === 0}
-                className="aspect-square w-full object-cover"
-              />
+            <div key={img.src ?? n} className="w-full shrink-0 snap-start">
+              {img.src ? (
+                <Picture
+                  src={img.src}
+                  widths={[700, 1254]}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt={img.alt}
+                  eager={n === 0}
+                  className="aspect-square w-full object-cover"
+                />
+              ) : (
+                <ImagePlaceholder label={img.label} className="aspect-square w-full" />
+              )}
             </div>
           ))}
         </div>
@@ -72,20 +78,18 @@ export default function ProductGallery({ images }: { images: Img[] }) {
       <div ref={thumbs} className="no-scrollbar relative mt-3 flex snap-x gap-3 overflow-x-auto lg:gap-2.5">
         {images.map((img, n) => (
           <button
-            key={img.src}
+            key={img.src ?? n}
             type="button"
             onClick={() => show(n)}
             aria-label={`Show photo ${n + 1}`}
             aria-current={n === i}
             className={`w-[calc((100%-2.25rem)/4)] shrink-0 snap-start overflow-hidden rounded-lg border-2 transition-colors sm:w-[calc((100%-3rem)/5)] lg:w-[calc((100%-0.625rem*4)/5)] ${n === i ? "border-primary" : "border-transparent hover:border-line"}`}
           >
-            <Picture
-              src={img.src}
-              widths={[240]}
-              sizes="120px"
-              alt=""
-              className="aspect-square w-full bg-sand object-cover"
-            />
+            {img.src ? (
+              <Picture src={img.src} widths={[240]} sizes="120px" alt="" className="aspect-square w-full bg-sand object-cover" />
+            ) : (
+              <ImagePlaceholder className="aspect-square w-full" />
+            )}
           </button>
         ))}
       </div>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart, type CartItem } from "@/components/cart/CartProvider";
-import { formatPrice, priceOf } from "@/data/products";
+import { formatPrice, hasFreeDelivery, priceOf, trioOffer } from "@/data/products";
 import { areaOf, checkout as c, confirmed as done, deliveryAreas, districts, metroChoice, type AreaId } from "@/content/checkout";
 import { whatsappLink } from "@/config/site";
 import { buttonClass } from "@/components/ui/Button";
@@ -46,7 +46,7 @@ const validPhone = (v: string) => /^01[3-9]\d{8}$/.test(cleanPhone(v));
 const toLines = (items: CartItem[]): Line[] =>
   items.map(({ product, size, qty }) => ({
     slug: product.slug,
-    name: product.name,
+    name: product.items ? `${product.name}: ${product.tagline}` : product.name,
     size,
     qty,
     price: priceOf(product, size) ?? 0,
@@ -147,7 +147,7 @@ function Totals({ subtotal, charge }: { subtotal: number; charge: number | null 
       </div>
       <div className={row}>
         <span className="text-black/70">Delivery</span>
-        <span>{charge === null ? "Choose your area" : formatPrice(charge)}</span>
+        <span className={charge === 0 ? "font-semibold text-primary" : ""}>{charge === null ? "Choose your area" : charge === 0 ? "Free" : formatPrice(charge)}</span>
       </div>
       <div className="flex items-baseline justify-between border-t border-line pt-4">
         <span className="font-heading text-[20px] font-medium tracking-[-0.04em]">Total</span>
@@ -173,8 +173,8 @@ function Confirmed({ order, onDone }: { order: Order; onDone: () => void }) {
         <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-black/75 sm:text-base">{done.intro}</p>
       </header>
 
-      <ol className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3 lg:gap-6">
-        {done.steps.map((s, i) => (
+      <ol className={`mx-auto grid max-w-6xl gap-4 lg:gap-6 ${order.charge > 0 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        {done.steps.filter((s) => order.charge > 0 || s !== done.steps[1]).map((s, i) => (
           <li key={s.title} className={box}>
             <span className="font-heading text-[15px] font-medium text-primary">0{i + 1}</span>
             <h2 className={`${boxTitle} mt-3`}>{s.title}</h2>
@@ -280,7 +280,11 @@ export default function CheckoutView() {
   if (!ready || !hydrated || !account.ready) return <div className="min-h-[60vh]" />;
   if (order && items.length === 0) return <Confirmed order={order} onDone={finish} />;
 
-  const charge = deliveryAreas.find((a) => a.id === area)?.charge ?? null;
+  // A 15 ml trio in the cart makes delivery free (everywhere, or inside Dhaka Metro only, per trioOffer).
+  const freeTrio = items.some((i) => hasFreeDelivery(i.product, i.size));
+  const free = freeTrio && (trioOffer.freeDelivery === "all" || area === "inside");
+  const areaCharge = deliveryAreas.find((a) => a.id === area)?.charge ?? null;
+  const charge = areaCharge === null ? null : free ? 0 : areaCharge;
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -451,7 +455,11 @@ export default function CheckoutView() {
               {area && (
                 <p className="-mt-2 flex items-center gap-2 text-[14px] text-black/70">
                   <Icon name="truck" size={18} className="text-primary" />
-                  Delivery charge ({deliveryAreas.find((a) => a.id === area)?.label}): <span className="font-semibold text-black">{formatPrice(charge)}</span>
+                  {charge === 0 ? (
+                    <span className="font-semibold text-primary">Free delivery with your 15 ml Trio</span>
+                  ) : (
+                    <>Delivery charge ({deliveryAreas.find((a) => a.id === area)?.label}): <span className="font-semibold text-black">{formatPrice(charge)}</span></>
+                  )}
                 </p>
               )}
               <Field id="note" label={c.note} optional>
@@ -470,7 +478,9 @@ export default function CheckoutView() {
                 {c.cod}
               </p>
               <p className="mt-2 pl-8 text-[14px] leading-relaxed text-black/70">
-                {c.codText(charge === null ? "৳80 or ৳140" : formatPrice(charge), formatPrice(subtotal))}
+                {charge === 0 || (charge === null && freeTrio && trioOffer.freeDelivery === "all")
+                  ? c.codFree(formatPrice(subtotal))
+                  : c.codText(charge === null ? "৳80 or ৳140" : formatPrice(charge), formatPrice(subtotal))}
               </p>
             </div>
           </section>

@@ -48,6 +48,8 @@ export const checkout = {
   cod: "Cash on delivery",
   codText: (charge: string, rest: string) =>
     `Pay the delivery charge (${charge}) in advance by bKash, then pay the rest (${rest}) to the delivery rider when your parcel arrives. We'll call to confirm your order and share the bKash details.`,
+  codFree: (total: string) =>
+    `Delivery is free with your 15 ml Trio, so there's nothing to pay in advance. Pay the full amount (${total}) to the delivery rider when your parcel arrives. We'll call to confirm your order.`,
   agree: "By placing your order, you agree to our",
   cta: "Place order",
   summary: "Order summary",

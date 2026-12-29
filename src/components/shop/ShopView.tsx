@@ -97,11 +97,11 @@ export default function ShopView({ preset = "all" }: { preset?: Preset }) {
         )}
       </div>
 
-      <div className="mt-10 flex items-start justify-between gap-3 lg:mt-14">
+      <div className="mt-8 flex items-center justify-between gap-3 lg:mt-10">
         <button type="button" onClick={() => setPanel(true)} className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-line px-5 text-[14px] font-medium lg:hidden">
           Filters{chips.length ? ` (${chips.length})` : ""}
         </button>
-        <div className="hidden min-h-11 flex-wrap items-center gap-2 lg:flex">
+        <div className="hidden min-h-9 flex-wrap items-center gap-2 lg:flex">
           {chips.map(({ g, o }) => (
             <button key={g + o.id} type="button" onClick={() => toggle(g, o.id)} className="flex h-9 items-center gap-1.5 rounded-full bg-secondary px-3.5 text-[14px] font-medium hover:bg-primary hover:text-secondary" aria-label={`Remove ${o.label}`}>
               {o.label}
@@ -114,20 +114,22 @@ export default function ShopView({ preset = "all" }: { preset?: Preset }) {
             </button>
           )}
         </div>
-        <label className="flex shrink-0 items-center gap-2 text-[14px]">
+        <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-[14px]">
           <span className="hidden text-black/60 sm:inline">Sort by</span>
-          <span className="relative">
-            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-11 appearance-none rounded-full border border-line bg-transparent pl-5 pr-11 text-[14px] font-medium outline-none hover:border-primary focus-visible:border-primary">
+          {/* The select sits invisibly over its own label, so the control is only as wide as the chosen option. */}
+          <span className="group relative flex h-9 items-center gap-1 font-semibold has-[:focus-visible]:underline has-[:focus-visible]:underline-offset-4 hover:text-primary">
+            {shop.sorts.find((s) => s.id === sort)?.label}
+            <Icon name="chevronRight" size={16} className="rotate-90" />
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort by" className="absolute inset-0 cursor-pointer appearance-none opacity-0">
               {shop.sorts.map((s) => (
                 <option key={s.id} value={s.id}>{s.label}</option>
               ))}
             </select>
-            <Icon name="chevronRight" size={16} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rotate-90" />
           </span>
         </label>
       </div>
 
-      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
         <aside className="hidden border-r border-line pr-8 lg:block">
           <div className="pb-6">
             <p className="mb-5 font-heading text-[22px] font-medium leading-none tracking-[-0.04em]">Filters</p>

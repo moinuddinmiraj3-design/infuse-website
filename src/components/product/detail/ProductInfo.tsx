@@ -28,6 +28,8 @@ export default function ProductInfo({ product }: { product: Product }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState(0);
+  // Until the shopper taps a size, the heading shows the range; after that, that size's price.
+  const [picked, setPicked] = useState(false);
   const buyRef = useRef<HTMLDivElement>(null);
   const [showBar, setShowBar] = useState(false);
   // Show the bottom buy bar whenever the main buttons are off screen (above or below).
@@ -43,7 +45,7 @@ export default function ProductInfo({ product }: { product: Product }) {
   const priced = sizes.map((x) => x.price).filter((x): x is number => x !== null);
   // One price, or a "from – to" range across sizes, like "৳ 600 – ৳ 1,190".
   const priceLabel =
-    priced.length > 1 && Math.min(...priced) !== Math.max(...priced)
+    !picked && priced.length > 1 && Math.min(...priced) !== Math.max(...priced)
       ? `${formatPrice(Math.min(...priced))} – ${formatPrice(Math.max(...priced))}`
       : formatPrice(price);
   const ph = productPage.placeholders;
@@ -77,7 +79,7 @@ export default function ProductInfo({ product }: { product: Product }) {
 
       <h1 className="display mt-3 text-[2rem] leading-[1.05] sm:text-[40px]">{product.name} Perfume Oil</h1>
 
-      <p className="mt-2 text-[22px] font-semibold">{priceLabel}</p>
+      <p aria-live="polite" className="mt-2 text-[22px] font-semibold">{priceLabel}</p>
 
       <p className="mt-3 text-[15px] leading-relaxed text-black/75">{marked(product.blurb ?? product.tagline)}</p>
 
@@ -101,7 +103,10 @@ export default function ProductInfo({ product }: { product: Product }) {
                 <button
                   key={s.label}
                   type="button"
-                  onClick={() => setSize(n)}
+                  onClick={() => {
+                    setSize(n);
+                    setPicked(true);
+                  }}
                   aria-pressed={on}
                   className={`relative rounded-xl border px-2 pb-3 pt-4 text-center transition-colors ${on ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-line hover:border-black/40"}`}
                 >

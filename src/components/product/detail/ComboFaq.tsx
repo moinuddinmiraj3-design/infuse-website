@@ -4,7 +4,7 @@ import { productPage } from "@/content/product";
 import FaqBlock from "@/components/ui/FaqBlock";
 import Picture from "@/components/ui/Picture";
 
-// FAQ photo made for each combo (Moin's Figma): /images/products/gallery/<slug>-faq-<700|1254>. Others use the first scent's mood shot.
+// FAQ photo made for each combo (Moin's Figma, square 1:1 so the near-square desktop box trims almost nothing): /images/products/gallery/<slug>-faq-<700|1254>. Others use the first scent's mood shot.
 const faqPhoto: Record<string, string> = {
   "super-trio": "Blueberry Musk, Hawas Fire and Vampire Blood on a chessboard",
   "blood-and-fire": "Hawas Fire and Vampire Blood on piano keys",

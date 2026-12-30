@@ -29,13 +29,16 @@ export async function generateMetadata({ params }: PageProps<"/combos/[slug]">):
 // Combo gallery (Moin's order): 1 = the clean shot, 2 = the same shot with the names written on,
 // 3 = a combo-specific shot where one exists (THIRD), else a placeholder. Files: /images/products/gallery/<slug>-<n>-<240|700|1254>.<avif|webp>
 const THIRD: Record<string, string> = { "hawas-combo": "Ice or Fire? Take both: ৳390 off, with how long each one lasts" };
-const photos = (slug: string, name: string) => [
-  { src: `/images/products/gallery/${slug}-1`, alt: `${name}: the bottles together` },
-  { src: `/images/products/gallery/${slug}-2`, alt: `${name}: the bottles together, with their names` },
-  THIRD[slug]
-    ? { src: `/images/products/gallery/${slug}-3`, alt: `${name}: ${THIRD[slug]}` }
-    : { alt: `${name}, in the box`, label: "Combo photo: in the box\n1:1 · 1254 × 1254 px" },
-];
+const photos = (slug: string, name: string) => {
+  const named = { src: `/images/products/gallery/${slug}-2`, alt: `${name}: the bottles together, with their names` };
+  return [
+    { src: `/images/products/gallery/${slug}-1`, alt: `${name}: the bottles together` },
+    // With an offer shot, it goes second and the named shot moves to third (Moin's order).
+    ...(THIRD[slug]
+      ? [{ src: `/images/products/gallery/${slug}-3`, alt: `${name}: ${THIRD[slug]}` }, named]
+      : [named, { alt: `${name}, in the box`, label: "Combo photo: in the box\n1:1 · 1254 × 1254 px" }]),
+  ];
+};
 
 export default async function ComboPage({ params }: PageProps<"/combos/[slug]">) {
   const combo = find((await params).slug);

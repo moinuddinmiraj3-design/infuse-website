@@ -28,7 +28,10 @@ export async function generateMetadata({ params }: PageProps<"/combos/[slug]">):
 
 // Combo gallery (Moin's order): 1 = the clean shot, 2 = the same shot with the names written on,
 // 3 = a combo-specific shot where one exists (THIRD), else a placeholder. Files: /images/products/gallery/<slug>-<n>-<240|700|1254>.<avif|webp>
-const THIRD: Record<string, string> = { "hawas-combo": "Ice or Fire? Take both, ৳390 off" };
+const THIRD: Record<string, string> = {
+  "hawas-combo": "Ice or Fire? Take both, ৳390 off",
+  "blood-and-fire": "Date or hangout, Hawas Fire and Vampire Blood, ৳390 off",
+};
 const photos = (slug: string, name: string) => {
   const named = { src: `/images/products/gallery/${slug}-2`, alt: `${name}: the bottles together, with their names` };
   return [

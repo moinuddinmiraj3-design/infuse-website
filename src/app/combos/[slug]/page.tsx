@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/combos/[slug]">):
 const THIRD: Record<string, string> = {
   "hawas-combo": "Ice or Fire? Take both, ৳390 off",
   "blood-and-fire": "Date or hangout, Hawas Fire and Vampire Blood, ৳390 off",
+  "super-trio": "Blueberry Musk, Hawas Fire and Vampire Blood on a chessboard, ৳500 off with free delivery",
 };
 const photos = (slug: string, name: string) => {
   const named = { src: `/images/products/gallery/${slug}-2`, alt: `${name}: the bottles together, with their names` };

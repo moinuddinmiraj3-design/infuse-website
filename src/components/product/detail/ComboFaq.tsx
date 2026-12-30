@@ -4,6 +4,13 @@ import { productPage } from "@/content/product";
 import FaqBlock from "@/components/ui/FaqBlock";
 import Picture from "@/components/ui/Picture";
 
+// FAQ photo made for each combo (Moin's Figma): /images/products/gallery/<slug>-faq-<700|1254>. Others use the first scent's mood shot.
+const faqPhoto: Record<string, string> = {
+  "super-trio": "Blueberry Musk, Hawas Fire and Vampire Blood on a chessboard",
+  "blood-and-fire": "Hawas Fire and Vampire Blood on piano keys",
+  "hawas-combo": "Hawas Ice and Hawas Fire on a rock, wrapped in red rope",
+};
+
 // Combo questions, answered from the details of each perfume in the set. Same layout as the product FAQ.
 export default function ComboFaq({ combo }: { combo: Product }) {
   const inside = itemsOf(combo).filter((p) => productDetails[p.slug] && p.performance);
@@ -24,7 +31,7 @@ export default function ComboFaq({ combo }: { combo: Product }) {
       items={items}
       image={
         <div className="aspect-[4/5] w-full overflow-hidden rounded-xl lg:aspect-auto lg:h-[var(--faq-h,720px)] lg:rounded-2xl">
-          <Picture {...moodPhotoOf(inside[0])} widths={[700, 1254]} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full object-cover" />
+          <Picture {...(faqPhoto[combo.slug] ? { src: `/images/products/gallery/${combo.slug}-faq`, alt: faqPhoto[combo.slug] } : moodPhotoOf(inside[0]))} widths={[700, 1254]} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full object-cover" />
         </div>
       }
     />
